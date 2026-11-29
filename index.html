@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.42.76</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.42.78</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -1302,10 +1302,10 @@ function wdPlus(d){try{if(!d||!d.units)return d;const p=JSON.parse($('wdplusjson
 const stcJ=id=>{try{const el=document.getElementById(id);return el?JSON.parse(el.textContent):null}catch(e){return null}};
 let STCA=null,GDX=null,STCM=null;const stcAll=()=>{if(!STCA){const v=stcJ('stcjson');if(!v)return {};STCA=v}return STCA};
 const gdxAll=()=>GDX||(GDX=stcJ('gdxjson'))||{u1:[],u2:[],mc:[]};const stcMed=w=>{if(!STCM)STCM=stcJ('stcmedia')||{};return STCM[String(w).toLowerCase()]||null};
-const STC_PLAN={'민채':[['st','📗 초등 Starter'],['gbN','📘 중학 기본']],'민지':[['psN','📙 중학 필수'],['skN','🔤 중학 숙어']]}; // 11/29: 민지는 초등·중학 기본 테스트 안 함 (기본은 바로 스펠링)
+const STC_PLAN={'민채':[['st','📗 초등 Starter'],['gbN','📘 중학 기본']],'민지':[['skN','🔤 중학 숙어']]}; // 11/29: 민지는 초등·중학 기본 테스트 안 함 (기본은 바로 스펠링) · 11/29 저녁 엄마: 중학 필수도 테스트 안 함 (102개 중 95개 모름 → 다녀와서 1회독부터)
 const KO_PLAN={'민채':[['kv','💬 오늘의 말']],'민지':[['kv','💬 오늘의 말']]};
 const OPT_PLAN=[['ky','📘 교과어휘'],['kg','🗨 관용어'],['ks','📜 속담'],['kx','🔬 과학·사회·한국사']]; /* 11/29 엄마: ➕ 더 하기 (선택) — 공부방에서 오늘의 말과 겹치는 건 뺌 */
-const STC_GOAL=()=>{const n=LB().name,d1=today()==='2026-11-29';return n==='민지'?{en:d1?100:270,ko:d1?0:250}:{en:d1?150:270,ko:d1?0:170}}; /* 11/29 엄마: 여행 안에 테스트 다 끝나게 (오늘의 말 809 ÷ 5일) */
+const STC_GOAL=()=>{const n=LB().name,d1=today()==='2026-11-29';return n==='민지'?{en:d1?100:270,ko:250}:{en:d1?150:270,ko:170}}; /* 11/29 엄마: 여행 안에 테스트 다 끝나게 (오늘의 말 809 ÷ 5일) */
 const STC_TRIP=()=>today()>='2026-11-29'&&today()<='2026-12-04'; /* 11/29 아침 엄마: 오늘부터 독해만 (한국사·오늘의 말·만화책 복습 안 나와요) */
 const stcNw=w=>String(w).toLowerCase().replace(/\[.*?\]|\(.*?\)|[~…]/g,'').replace(/-/g,' ').replace(/\s+/g,' ').trim();
 function stcSet(k){const A=stcAll();if(!A.st)return null;if(A[k]&&A[k].o)return A[k];
@@ -1390,7 +1390,7 @@ function stcCard(box){if(!stcOn()||!box||!stcAll().st)return;const b=LB(),G=STC_
   if(enC){const [k,t]=enC,D=stcSet(k),N=D.o.length,ns=stcNS(k);const XL=stcXL(k),nl=XL.filter(w=>stcSt(k).r[w]).length;
     h+=sec(`<b>🔤 영어 단어 테스트</b> <span style="font-size:13px;color:#3c7fd0">오늘 ${te}/${G.en}${te>=G.en?' ✅':''}</span>`,doneL(STC_PLAN[b.name])+(ns<N?`<div style="font-size:14px">${t} · 🗣 뜻 보고 말하기 ${ns}/${N}</div>${bar(ns,N,'#2e7d6b')}`:`<div style="font-size:14px">${t} · 🎧 모르는 것 듣고 고르기 ${nl}/${XL.length}</div>${bar(nl,XL.length,'#3c7fd0')}`)+`<button class="btn" id="stcGo" style="width:100%">${ns||nl?'▶ 이어서':'▶ 시작'}</button>`)}
   else h+=sec('<b>🔤 영어 단어 테스트 다 끝! 🎉</b>',doneL(STC_PLAN[b.name]));
-  if(today()>='2026-11-30'){if(koC){const [k,t]=koC,D=stcSet(k),N=D.o.length,n=stcNK(k);h+=sec(`<b>📚 국어 테스트</b> <span style="font-size:13px;color:#3c7fd0">오늘 ${tk}/${G.ko}${tk>=G.ko?' ✅':''}</span>`,`<div style="font-size:14px">${t} · 뜻 고르기 ${n}/${N}</div>${bar(n,N,'#a8741a')}<button class="btn" id="stcKo" style="width:100%">${n?'▶ 이어서':'▶ 시작'}</button>`)}
+  if(today()>='2026-11-29'){if(koC){const [k,t]=koC,D=stcSet(k),N=D.o.length,n=stcNK(k);h+=sec(`<b>📚 국어 테스트</b> <span style="font-size:13px;color:#3c7fd0">오늘 ${tk}/${G.ko}${tk>=G.ko?' ✅':''}</span>`,`<div style="font-size:14px">${t} · 뜻 고르기 ${n}/${N}</div>${bar(n,N,'#a8741a')}<button class="btn" id="stcKo" style="width:100%">${n?'▶ 이어서':'▶ 시작'}</button>`)}
     else h+=sec('<b>📚 국어 테스트 다 끝! 🎉</b>','');
     const opC=stcCur(OPT_PLAN);if(opC&&(tk>=G.ko||!koC)){const [k,t]=opC,D=stcSet(k),N=D.o.length,n=stcNK(k);h+=sec(`<b>➕ 더 하고 싶으면</b> <span style="font-size:12.5px;color:#888">(선택 · 안 해도 돼요)</span>`,OPT_PLAN.filter(([k])=>stcDone2(k)).map(([k,t])=>`<div style="font-size:12.5px">✅ ${t} 끝</div>`).join('')+`<div style="font-size:14px">${t} · ${D.rev?'뜻 보고 고르기':'뜻 고르기'} ${n}/${N}</div>${bar(n,N,'#8a6abf')}<button class="btn ghost" id="stcOpt" style="width:100%">${n?'▶ 이어서':'▶ 시작'}</button>`)}}
   el.innerHTML=h;box.prepend(el);const g=el.querySelector('#gdxGo');if(g)g.onclick=gdxRun;
