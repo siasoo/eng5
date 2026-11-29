@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.42.78</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.42.81</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -1302,7 +1302,7 @@ function wdPlus(d){try{if(!d||!d.units)return d;const p=JSON.parse($('wdplusjson
 const stcJ=id=>{try{const el=document.getElementById(id);return el?JSON.parse(el.textContent):null}catch(e){return null}};
 let STCA=null,GDX=null,STCM=null;const stcAll=()=>{if(!STCA){const v=stcJ('stcjson');if(!v)return {};STCA=v}return STCA};
 const gdxAll=()=>GDX||(GDX=stcJ('gdxjson'))||{u1:[],u2:[],mc:[]};const stcMed=w=>{if(!STCM)STCM=stcJ('stcmedia')||{};return STCM[String(w).toLowerCase()]||null};
-const STC_PLAN={'민채':[['st','📗 초등 Starter'],['gbN','📘 중학 기본']],'민지':[['skN','🔤 중학 숙어']]}; // 11/29: 민지는 초등·중학 기본 테스트 안 함 (기본은 바로 스펠링) · 11/29 저녁 엄마: 중학 필수도 테스트 안 함 (102개 중 95개 모름 → 다녀와서 1회독부터)
+const STC_PLAN={'민채':[['st','📗 초등 Starter'],['gbN','📘 중학 기본']],'민지':[['psG','📙 필수 중 기본과 겹치는 단어'],['skN','🔤 중학 숙어']]}; // 11/29: 민지는 초등·중학 기본 테스트 안 함 (기본은 바로 스펠링) · 11/29 저녁 엄마: 중학 필수도 테스트 안 함 (102개 중 95개 모름 → 다녀와서 1회독부터)
 const KO_PLAN={'민채':[['kv','💬 오늘의 말']],'민지':[['kv','💬 오늘의 말']]};
 const OPT_PLAN=[['ky','📘 교과어휘'],['kg','🗨 관용어'],['ks','📜 속담'],['kx','🔬 과학·사회·한국사']]; /* 11/29 엄마: ➕ 더 하기 (선택) — 공부방에서 오늘의 말과 겹치는 건 뺌 */
 const STC_GOAL=()=>{const n=LB().name,d1=today()==='2026-11-29';return n==='민지'?{en:d1?100:270,ko:250}:{en:d1?150:270,ko:170}}; /* 11/29 엄마: 여행 안에 테스트 다 끝나게 (오늘의 말 809 ÷ 5일) */
@@ -1311,7 +1311,8 @@ const stcNw=w=>String(w).toLowerCase().replace(/\[.*?\]|\(.*?\)|[~…]/g,'').rep
 function stcSet(k){const A=stcAll();if(!A.st)return null;if(A[k]&&A[k].o)return A[k];
   if(k==='gbN'){const g=A.gb;return A.gbN.D||(A.gbN.D={...g,o:g.o.filter(i=>A.gbN.only.includes(i)&&!g.w[i].includes(' '))})} /* 민채는 숙어 빼고 단어만 */
   if(k==='psN'){const p=A.ps;if(!A.psN){const gw=new Set(A.gb.w.concat(A.st.w).map(stcNw));A.psN={...p,o:p.o.filter(i=>!gw.has(stcNw(p.w[i])))}}return A.psN}
-  if(k==='skN'){const p=A.sk;if(!p)return null;if(!A.skN){const gw=new Set(A.gb.w.concat(A.ps.w).map(stcNw));A.skN={...p,o:p.o.filter(i=>!gw.has(stcNw(p.w[i])))}}return A.skN}return null}
+  if(k==='psG'){const p=A.ps;if(!A.psG){const gw=new Set(A.gb.w.map(stcNw));A.psG={...p,o:p.o.filter(i=>gw.has(stcNw(p.w[i])))}}return A.psG}
+  if(k==='skN'){const p=A.sk;if(!p)return null;if(!A.skN){const gs=new Set(A.gb.w.map(stcNw)),gw=new Set(A.ps.w.map(stcNw).filter(w=>gs.has(w)));A.skN={...p,o:(o=>o.filter(i=>gs.has(stcNw(p.w[i]))).concat(o.filter(i=>!gs.has(stcNw(p.w[i])))))(p.o.filter(i=>!gw.has(stcNw(p.w[i]))))}}return A.skN}return null}
 const stcRoot=()=>{const b=LB();b.stc2=b.stc2||{};return b.stc2};
 const stcSt=k=>{const R0=stcRoot();R0[k]=R0[k]||{r:{},sp:{}};R0[k].sp=R0[k].sp||{};R0[k].r=R0[k].r||{};return R0[k]};
 const stcOn=()=>{try{return isKidN()&&!!STC_PLAN[LB().name]&&!SESS&&!window.__dOff&&today()>='2026-11-29'}catch(e){return false}};
@@ -2739,7 +2740,7 @@ const PRIO={'민채':['kr','ys','mh','eh','kh','sc','so','gj','gw','tbr','rd','w
 const curList=b=>{const L=(()=>{const L0=curList1(b);try{if(isKidN()&&b&&STC_PLAN[b.name]&&STC_TRIP()&&!window.__dOff)return L0.filter(c=>c==='dk'||c==='kr'||(today()==='2026-11-29'&&CHK.includes(c)));}catch(e){}return stcEnOff(b)?L0.filter(c=>!STC_EN.includes(c)):L0})();try{const P=b&&PRIO[b.name];if(!P||(b.dayList&&b.dayList.d===today()))return L;const st=P.indexOf('*'),rk=c=>{const i=P.indexOf(c);return i>=0?i*1000:st*1000+L.indexOf(c)};return L.slice().sort((a,c)=>rk(a)-rk(c))}catch(e){return L}};
 async function buildReport(d){const b=LB(),nm=b.name,br=lsJ('eng5_bridge')[d]||{},list=(d===today()?curList(b):(b.todayList||[])).slice();const out={nm,d,rows:[],wrong:[],ys:[],bk:null,mins:0,allDone:false};
   const recKeys=await idbKeys('rec');let nDone=0;
-  for(const c of list){const n=cName(c);const vh=c===(nm==='민지'?'dk':nm==='민채'?'kr':''),vcMiss=vh&&!(((b.vc||{}).log||{})[d])&&VC.length>0;const done=(!!(br[c]&&br[c].done&&(!br[c].who||br[c].who===nm))&&!vcMiss)||(c==='ys'&&d===today()&&ysFree());if(done)nDone++;let info=''; /* 11/9: 오늘의 말까지 해야 끝 */
+  for(const c of list){const n=cName(c);const vh=c===(nm==='민지'?'dk':nm==='민채'?'kr':''),vcMiss=vh&&!(((b.vc||{}).log||{})[d])&&VC.length>0&&!STC_TRIP();const done=(!!(br[c]&&br[c].done&&(!br[c].who||br[c].who===nm))&&!vcMiss)||(c==='ys'&&d===today()&&ysFree());if(done)nDone++;let info=''; /* 11/9: 오늘의 말까지 해야 끝 */
     if(c==='wd'||DS[c]){const r=withCourse(c,()=>{if(d===today()){const P=getPlan();if(P&&P.date===d)repSnap()}const l=L();return {rep:(l.rep||{})[d],day:(l.days||{})[d],id:l.id}});
       const rp=r.rep;if(rp){const SP=c==='wd'&&rp.sp?Object.values(rp.sp):null,spW=SP?SP.filter(x=>!x[0]).map(x=>x[1]):[];info=`${rp.cnt}${c==='wd'?'단어':'문장'}${rp.tn?` (실력 확인 ${rp.tn}문장 포함${rp.tq?` · ⭕ ${rp.tk}/${rp.tq} 맞힘`:''})`:''}${SP&&SP.length?` · ✏️ 스펠링 처음에 맞힘 ${SP.length-spW.length}/${SP.length}${spW.length?' (틀림: '+spW.join(', ')+')':''}`:rp.sc!=null?' · 평균 '+rp.sc+'점':''}${rp.vd===1?' · 🎬 영상 끝까지 봄':rp.vd===0?' · 🎬 영상 아직 안 봄':''} · ${Math.round(rp.secs/60)}분`;out.mins+=rp.secs/60}
       for(const k of recKeys.filter(k=>String(k).startsWith(r.id+'|'+d+'|')&&/\|퀴즈$/.test(k))){const v=await idbGet('rec',k);if(!v||v instanceof Blob||v.ok!==false)continue;const [n0,i0]=parseKey(k.split('|')[2]);
