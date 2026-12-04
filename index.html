@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.44.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.44.1</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -792,13 +792,13 @@ async function takeInput(list){const arr=[];for(const f of [...list]){
   // 설치 파일 하나: 안에 든 과정 데이터(.json)를 먼저 넣고, 그다음 음원
   const js=arr.filter(x=>/\.json$/i.test(x.name)),au=arr.filter(x=>!/\.json$/i.test(x.name));
   if(js.length){const keep=S.course;let n=0;
-    for(const x of js){try{const f=await x.get();const d=JSON.parse(await f.text());if(d.kind==='kdk'&&d.units){await kdkPut(d);n++;continue}if(d.kind==='ipy'&&(d.lessons||d.units)){const c=d.course||'ipy';$('folderMsg').textContent=`과정 데이터 넣는 중… ${n+1}/${js.length}`;await idbPut('h',c==='ipy'?'ipydata':c+'data',d);setIpyData(d);activate(c);n++}}catch(e){}}
+    for(const x of js){try{const f=await x.get();const d=JSON.parse(await f.text());if(d.kind==='kdk'&&d.units){await kdkPut(d);if(!d.cloud)kdkCloud(d);n++;continue}if(d.kind==='ipy'&&(d.lessons||d.units)){const c=d.course||'ipy';$('folderMsg').textContent=`과정 데이터 넣는 중… ${n+1}/${js.length}`;await idbPut('h',c==='ipy'?'ipydata':c+'data',d);setIpyData(d);activate(c);n++}}catch(e){}}
     if(n){S.course=keep||S.course;if(DS[S.course])activate(S.course);save();afterLoad();toast(`과정 데이터 ${n}개를 넣었어요 · 이제 음원을 넣어요`)}}
   if(au.length)await importFiles(au);else renderAll()}
 async function kdkPut(d){const old=(await idbGet('h','kdkdata'))||{units:[]};const ids=new Set(d.units.map(x=>x.id));const m={kind:'kdk',units:(()=>{const nm=new Map(d.units.map(x=>[x.id,x]));const o=old.units.map(x=>nm.get(x.id)||x);const have=new Set(o.map(x=>x.id));return o.concat(d.units.filter(x=>!have.has(x.id)))})()};await idbPut('h','kdkdata',m);window.KDK=m;toast(`📘 국어 독해 글 ${d.units.length}개를 넣었어요`)}
 (async()=>{try{const k=await idbGet('h','kdkdata');if(k)window.KDK=k}catch(e){}})();
 async function loadIpyFile(file){
-  try{const d=JSON.parse(await file.text());if(d.kind==='kdk'&&d.units){await kdkPut(d);renderAll();return}if(d.kind!=='ipy'||!(d.lessons||d.units))throw 0;const c=d.course||'ipy';
+  try{const d=JSON.parse(await file.text());if(d.kind==='kdk'&&d.units){await kdkPut(d);if(!d.cloud)kdkCloud(d);renderAll();return}if(d.kind!=='ipy'||!(d.lessons||d.units))throw 0;const c=d.course||'ipy';
     await idbPut('h',c==='ipy'?'ipydata':c+'data',d);setIpyData(d);S.course=c;activate(c);save();afterLoad();
     toast(`${CNAME()} 데이터를 불러왔어요 (${IPYD.lessons.length}${IPYV()>=2?'단':'과'}, 문장 ${IPYD.lessons.reduce((a,x)=>a+(x.itemsAll||x.items).length,0).toLocaleString()}개)`);
   }catch(e){toast('입영작·여행영어 데이터 파일이 아니에요')}
@@ -7465,7 +7465,7 @@ function syApply(d){const nm=d.L.name,i=S.learners.findIndex(x=>x.name===nm);if(
   try{const o=JSON.parse(localStorage.getItem('eng5_bridge')||'{}');for(const dd in d.br||{})for(const c in d.br[dd])(o[dd]=o[dd]||{})[c]=d.br[dd][c];localStorage.setItem('eng5_bridge',JSON.stringify(o))}catch(e){}}
 function syncDirty(nm){const o=syG();if(!o.tok)return;o.dirty=o.dirty||{};if(!o.dirty[nm]){o.dirty[nm]=Date.now();syS(o)}}
 let syBusy=false;
-async function syPull(){const o=syG();if(!o.tok)return 0;const gid=await syGist();const g=await ghApi('/gists/'+gid);let n=0;o.seen=o.seen||{};
+async function syPull(){const o=syG();if(!o.tok)return 0;const gid=await syGist();const g=await ghApi('/gists/'+gid);try{await kdkPull(g)}catch(e){}let n=0;Object.assign(o,{kseen:syG().kseen||o.kseen});o.seen=o.seen||{};
   for(const [fn,f] of Object.entries(g.files||{})){if(!/^eng5_.*\.json$/.test(fn))continue;let txt=f.content;if(f.truncated)txt=await (await fetch(f.raw_url)).text();let d;try{d=JSON.parse(txt)}catch(e){continue}
     if(!d||d.kind!=='eng5one'||!d.L)continue;const nm=d.L.name;if(d.dev===devId){o.seen[nm]=Math.max(o.seen[nm]||0,d.at);continue}
     if(d.at>(o.seen[nm]||0)){const loc=S.learners.find(x=>x.name===nm);const dirty=(o.dirty||{})[nm];
@@ -7476,6 +7476,8 @@ async function syPush(keep){const o=syG();if(!o.tok||!o.dirty||!Object.keys(o.di
   for(const nm of Object.keys(o.dirty)){const b=S.learners.find(x=>x.name===nm);if(b)files[syFile(nm)]={content:JSON.stringify(syPack(b))}}
   if(!Object.keys(files).length){o.dirty={};syS(o);return}
   await ghApi('/gists/'+gid,{method:'PATCH',keepalive:keep,body:JSON.stringify({files})});const o2=syG();for(const nm of Object.keys(o.dirty)){o2.seen=o2.seen||{};o2.seen[nm]=Date.now();if(o2.dirty)delete o2.dirty[nm]}o2.last=Date.now();syS(o2);sySt()}
+async function kdkCloud(d){try{const o=syG();if(!o.tok){toast('☁️ 자동 저장이 꺼져 있어서 다른 기기엔 따로 넣어 주세요');return}const gid=await syGist();const fn='kdk_'+Date.now()+'_'+(d.units[0]&&d.units[0].id||'x')+'.json';const dd=Object.assign({},d,{cloud:1});await ghApi('/gists/'+gid,{method:'PATCH',body:JSON.stringify({files:{[fn]:{content:JSON.stringify(dd)}}})});o.kseen=o.kseen||{};o.kseen[fn]=1;syS(o);toast('☁️ 국어 글을 다른 기기에도 보냈어요')}catch(e){toast('☁️ 다른 기기로 보내지 못했어요 · 인터넷을 확인해요')}}
+async function kdkPull(g){const o=syG();o.kseen=o.kseen||{};const L=Object.keys(g.files||{}).filter(fn=>/^kdk_\d+_.*\.json$/.test(fn)&&!o.kseen[fn]).sort();let n=0;for(const fn of L){const f=g.files[fn];try{let txt=f.content;if(f.truncated||!txt)txt=await (await fetch(f.raw_url)).text();const d=JSON.parse(txt);if(d&&d.kind==='kdk'&&d.units){await kdkPut(Object.assign(d,{cloud:1}));n+=d.units.length}o.kseen[fn]=1;syS(o)}catch(e){}}if(n)toast(`☁️ 국어 독해 글 ${n}개를 받았어요`);return n}
 function sySt(t){const e=$('syncSt');if(!e)return;const o=syG();e.textContent=t||(o.tok?`연결됨${o.last?' · 마지막 올림 '+new Date(o.last).toTimeString().slice(0,5):''}`:'꺼짐')}
 async function syRun(first){if(syBusy)return;if(first&&SESS)first=false; /* 공부 중엔 받지 않아요 */const o=syG();if(!o.tok)return;syBusy=true;try{if(first){const n=await syPull();if(n){toast('☁️ 다른 기기에서 공부한 진도를 받았어요');save();setTimeout(()=>location.reload(),900);return}}await syPush(false)}catch(e){sySt('⚠️ 연결 안 됨 ('+(e.message||e)+')')}finally{syBusy=false;window.__syncReady=true}}
 $('syncGo').onclick=async()=>{const t=$('syncTok').value.trim();if(!/^(ghp_|github_pat_)/.test(t)){toast('깃허브 열쇠(ghp_…)를 붙여 넣어요');return}const o=syG();o.tok=t;delete o.gid;syS(o);sySt('연결 중…');
