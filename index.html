@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.60.2</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.60.3</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.60.2"></script>
+<script src="data1.js?v10.60.3"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2131,34 +2131,33 @@ function ptCard(box){if(!ptOn()||!box)return;const s=ptSt(),L=ptList();if(!L.len
 function ptMark(k,ok,first){const s=ptSt(),t=today();if(first){s.rv[k]=[0,addDays(t,PT_GAP[0])];return}const r=s.rv[k];if(!r)return;
   if(!ok){s.rv[k]=[0,addDays(t,PT_GAP[0])];return}const n=r[0]+1;if(n>=PT_GAP.length)delete s.rv[k];else s.rv[k]=[n,addDays(t,PT_GAP[n])]}
 function ptRun(L,mode,ckey){if(!L.length)return;const s=ptSt(),day=ptToday(),m=stcBox();let stop=false;const live=()=>!stop&&document.body.contains(m);
+  /* 12/5 엄마: 위에서 아래로 한 페이지 · 시작 한 번이면 자동 진행 · 문장 칸 아무 데나 누르면 ⭕/❌ 번갈아 · 끝에 ❌만 한 번 더 */
   const close=()=>{stop=true;try{stopSeg()}catch(e){};try{if(stcRec)stcRec.abort()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
-  const H=stcHead(m,`<b>${mode==='new'?'🧩 새 문장':mode==='cum'?'📦 누적 테스트':'📦 묶음 테스트'} ${L.length}</b>`);m.querySelector('#stcQ').onclick=close;
+  const H=stcHead(m,`<b>${mode==='new'?'🧩 새 문장':mode==='cum'?'📦 누적 테스트':'📦 묶음 테스트'} ${L.length}</b> <span style="font-size:12px;color:#888">· 칸을 누르면 ⭕/❌</span>`);m.querySelector('#stcQ').onclick=close;
   const play=async x=>{try{await playRange(x.au[0],x.au[1],x.au[2])}catch(e){await sleep(800)}};
-  const bad=[];
-  const head=(x,n,tot,tag)=>{let c='';const u=mgAll().find(z=>z.id===x.u);if(tag==='① 듣기'&&u&&(n===0||x.u!==L[n-1].u))c=`<div style="background:#fff7d6;border:1px solid #f0c94a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13.5px;text-align:left"><b>📐 ${esc(u.t)}</b>${(u.x||[]).slice(0,4).map(t=>'<div>'+esc(t)+'</div>').join('')}</div>`;
-    return `${c}<div style="font-size:12.5px;color:#56658a;margin:8px 0">${tag} · ${n+1}/${tot} · ${esc(PT_NM[x.c]||'')} · ${esc(x.ut)}</div>`};
-  const say=async(x)=>{let heard=null;try{heard=mgNM()?null:await stcHear()}catch(e){}return heard};
-  const ask=x=>new Promise(res=>{const b=H.querySelector('#ptAns');b.innerHTML=`<div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="pOk" style="flex:1;margin:0">⭕ 말했어요</button><button class="btn ghost" id="pNo" style="flex:1;margin:0">❌ 못 했어요</button></div><button class="btn ghost" id="pRp" style="width:100%;margin-top:6px">🔊 다시 듣기</button>`;
-    b.querySelector('#pOk').onclick=()=>res(true);b.querySelector('#pNo').onclick=()=>res(false);b.querySelector('#pRp').onclick=()=>play(x)});
-  const step3=async(x,n,tot,tag)=>{H.innerHTML=head(x,n,tot,tag)+`<div class="card" style="padding:14px;text-align:center"><div style="font-size:19px;font-weight:700;margin:6px 0">${esc(x.ko)}</div><div style="color:#888;font-size:13px">🙊 안 보고 영어로 말해요</div><div id="ptEn" style="font-size:18px;margin-top:10px;min-height:24px"></div><div id="ptAns"><button class="btn" id="pSay" style="width:100%;margin-top:10px">🎤 말하기</button><button class="btn ghost" id="pShow" style="width:100%;margin-top:6px">👀 정답 보기</button></div></div>`;
-    const heard=await new Promise(res=>{H.querySelector('#pSay').onclick=async()=>{H.querySelector('#pSay').textContent='🎤 듣는 중…';res(await say(x))};H.querySelector('#pShow').onclick=()=>res(false)});
-    if(!live())return null;H.querySelector('#ptEn').innerHTML=`<b>${esc(x.s)}</b>`;const ok0=Array.isArray(heard)&&heard.length&&mgSaid(x.s,heard);await play(x);if(!live())return null;
-    if(ok0){H.querySelector('#ptAns').innerHTML='<div style="font-size:22px;margin-top:8px">⭕</div>';await sleep(700);return true}return await ask(x)};
-  (async()=>{
-    if(mode==='new'){
-      for(let n=0;n<L.length&&live();n++){const x=L[n];
-        H.innerHTML=head(x,n,L.length,'① 듣기')+`<div class="card" style="padding:14px;text-align:center"><div style="font-size:19px;font-weight:700">${esc(x.s)}</div><div style="color:#555;margin-top:6px">${esc(x.ko)}</div><div style="color:#56658a;font-size:13px;margin-top:10px" id="ptSt">🎧 잘 들어요</div><button class="btn ghost" id="pSk" style="width:100%;margin-top:10px">다음 ▶</button></div>`;
-        let skip=false;H.querySelector('#pSk').onclick=()=>{skip=true;try{stopSeg()}catch(e){};try{if(stcRec)stcRec.abort()}catch(e){}};
-        await play(x);if(!live())return;if(!skip){H.querySelector('#ptSt').textContent='🗣 ② 따라 말해요';await play(x);if(!live())return;if(!skip){await mgHearAny()}}if(!live())return;
-        const ok=await step3(x,n,L.length,'③ 말하기');if(ok===null)return;if(!ok)bad.push(x)}
-      /* 마지막에 ③ 한 번 더 — 전체 */
-      for(let n=0;n<L.length&&live();n++){const ok=await step3(L[n],n,L.length,'🔁 마지막 한 번 더');if(ok===null)return;ptMark(L[n].k,ok,true)}
-      s.p=Math.max(s.p,ptList().findIndex(z=>z.k===L[L.length-1].k)+1);day.nd=1;s.log.push({d:today(),n:L.length,u:L[0].u});save();
-    }else{
-      let w=0;for(let n=0;n<L.length&&live();n++){const ok=await step3(L[n],n,L.length,mode==='cum'?'📦 누적':'📦 테스트');if(ok===null)return;if(mode==='cum'){if(!ok){const r=s.rv[L[n].k];s.rv[L[n].k]=[0,addDays(today(),1)]}}else ptMark(L[n].k,ok,false);if(!ok)w++;save()}
-      if(mode==='cum'){s.cum=s.cum||{};s.cum[ckey]={d:today(),of:L.length,w}}else day.rd=1;save()}
-    if(!live())return;H.innerHTML=`<div class="card" style="padding:18px;text-align:center"><div style="font-size:40px">🎉</div><b>${mode==='new'?'오늘 새 문장 끝!':mode==='cum'?'누적 테스트 끝!':'묶음 테스트 끝!'}</b><div style="margin-top:6px;color:#555">${L.length}문장 · 내일 📦 다음 날 테스트로 다시 나와요</div><button class="btn" id="pFin" style="width:100%;margin-top:12px">닫기</button></div>`;
-    H.querySelector('#pFin').onclick=close})()}
+  const res=L.map(()=>null),C=[];
+  const mk=(c,n)=>{const b=c.querySelector('.ptOX');if(res[n]==null){b.textContent='';return}b.textContent=res[n]?'⭕':'❌ 다시';b.style.cssText+=res[n]?';border-color:#2e7d6b;background:#e6f4ef;color:#2e7d6b':';border-color:#d4606a;background:#fbe9ea;color:#c0392b'};
+  const card=(x,n,host,tag)=>{const u=mgAll().find(z=>z.id===x.u);const prev=n>0?L[n-1]:null;let h='';if(!tag&&u&&(!prev||x.u!==prev.u))h+=`<div style="background:#fff7d6;border:1px solid #f0c94a;border-radius:10px;padding:8px 10px;margin:10px 0 6px;font-size:13.5px"><b>📐 ${esc(u.t)}</b>${(u.x||[]).slice(0,3).map(t=>'<div>'+esc(t)+'</div>').join('')}</div>`;
+    const c=document.createElement('div');c.style.cssText='margin:8px 0;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #e4ddd0;opacity:.45;cursor:pointer';
+    c.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:12px;color:#56658a">${tag||''}${n+1} / ${L.length} · ${esc(PT_NM[x.c]||'')}</span><span class="ptOX" style="border:1.5px solid #e4ddd0;border-radius:10px;padding:2px 10px;font-size:13.5px;min-width:28px;text-align:center"></span></div><div style="font-size:16.5px;font-weight:700;margin-top:4px">${esc(x.ko)}</div><div class="ptE" style="font-size:18px;font-family:Georgia,serif;margin-top:4px;visibility:hidden">${esc(x.s)}</div><div class="ptS" style="font-size:12.5px;color:#56658a;margin-top:4px"></div>`;
+    if(h){const w=document.createElement('div');w.innerHTML=h;host.appendChild(w)}host.appendChild(c);return c};
+  const step=async(c,x,n,isNew)=>{if(!live())return;c.style.opacity='1';c.style.borderColor='#7f9bd6';c.scrollIntoView({behavior:'smooth',block:'center'});const S=c.querySelector('.ptS'),E=c.querySelector('.ptE');
+    if(isNew){E.style.visibility='visible';S.textContent='🎧 잘 들어요';await play(x);if(!live())return;S.textContent='🗣 따라 말해요';await play(x);if(!live())return;await sleep(Math.min(4000,1200+x.s.length*60));E.style.visibility='hidden'}
+    if(!live())return;S.textContent='🙊 한글 보고 영어로 말해요…';await sleep(Math.max(3000,Math.min(5000,x.s.length*90)));if(!live())return;
+    E.style.visibility='visible';S.textContent='🔊 정답';if(res[n]==null)res[n]=true;mk(c,n);await play(x);if(!live())return;S.textContent='';c.style.borderColor='#e4ddd0'};
+  H.innerHTML='';const box=document.createElement('div');H.appendChild(box);
+  L.forEach((x,n)=>{const c=card(x,n,box);C.push(c);c.onclick=()=>{if(c.style.opacity!=='1')return;res[n]=res[n]===false?true:false;mk(c,n)}});
+  const fin=document.createElement('div');H.appendChild(fin);
+  (async()=>{for(let n=0;n<L.length&&live();n++)await step(C[n],L[n],n,mode==='new');if(!live())return;
+    const bad=L.map((x,n)=>n).filter(n=>res[n]===false);const re={};
+    if(bad.length){const h2=document.createElement('div');h2.innerHTML=`<div style="margin:16px 0 6px;font-weight:800;color:#a33">🔁 ❌만 한 번 더 (${bad.length})</div>`;fin.appendChild(h2);
+      for(const n of bad){if(!live())return;const c=card(L[n],n,fin,'🔁 ');const j=L.length+n;res[j]=null;c.onclick=()=>{if(c.style.opacity!=='1')return;res[j]=res[j]===false?true:false;mk(c,j)};await step(c,L[n],j,false);re[n]=j}}
+    if(!live())return;const F=document.createElement('div');F.innerHTML=`<div class="card" style="padding:16px;text-align:center"><div style="font-size:36px">🎉</div><b>${mode==='new'?'오늘 새 문장 끝!':mode==='cum'?'누적 테스트 끝!':'묶음 테스트 끝!'}</b><div style="margin-top:6px;color:#555">⭕ ${res.slice(0,L.length).filter(v=>v!==false).length} · ❌ ${bad.length} · 바꿀 게 있으면 위에서 눌러 고친 뒤</div><button class="btn" id="pFin" style="width:100%;margin-top:10px">다 했어요 ✔</button></div>`;fin.appendChild(F);F.scrollIntoView({behavior:'smooth'});
+    F.querySelector('#pFin').onclick=()=>{const okOf=n=>res[n]!==false&&(re[n]==null||res[re[n]]!==false);
+      if(mode==='new'){L.forEach((x,n)=>ptMark(x.k,okOf(n),true));s.p=Math.max(s.p,ptList().findIndex(z=>z.k===L[L.length-1].k)+1);day.nd=1;s.log.push({d:today(),n:L.length,u:L[0].u})}
+      else if(mode==='cum'){let w=0;L.forEach((x,n)=>{if(res[n]===false){w++;s.rv[x.k]=[0,addDays(today(),1)]}});s.cum=s.cum||{};s.cum[ckey]={d:today(),of:L.length,w}}
+      else{L.forEach((x,n)=>ptMark(x.k,res[n]!==false,false));day.rd=1}
+      save();close()}})()}
 
 /* ---------- 12/5 엄마: 오늘의 학습 한 목록 (모두 한 줄 · 끝난 건 작게 · 국어→영어→과학·한국사→체크) + 엄마 할 일은 엄마 화면 ---------- */
 const kmPad=n=>String(n).padStart(2,'0');
