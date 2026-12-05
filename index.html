@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.55.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.56.1</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -1586,6 +1586,18 @@ const gpGj=r=>{try{const t=((r.head||'')+' '+(r.lines||[]).join(' ')+' '+((r.ex|
 /* 12/5 엄마: 민채 기적 쓰기·만들기 규칙 카드에도 🎯 시험 포인트 (같은 문법 단원 것 2개) */
 const gtpForG=k=>{try{if(!k)return '';const id=Object.keys(GPMJ).find(x=>'G'+String(GPMJ[x]).padStart(2,'0')===k);const L=id&&GTP[id];return L?`<div style="margin:8px 0 10px;padding:8px 12px;border-radius:12px;background:#fff0f3;border:2px solid #e8899c;color:#8a2c40;text-align:left"><b>🎯 시험 포인트</b>${L.slice(0,2).map(t=>`<div style="font-size:14.5px;line-height:1.55;margin:3px 0">• ${esc(t)}</div>`).join('')}</div>`:''}catch(e){return ''}};
 
+/* 뜻이 달라서 틀린 문제(접속사·전치사·의문사·조동사)만 한글 뜻 보여 주기 · 형태가 틀린 문제는 한글 없이 */
+const MG_MEAN=['and','but','or','so','because','when','before','after','if','while','until','to','with','on','by','in','at','for','during','who','what','which','whose','where','why','how','can','could','must','should','will','would','may','might'];
+const mgNeedKo=x=>!!x.ko&&MG_MEAN.includes(String(x.w||'').toLowerCase())&&MG_MEAN.includes(String(x.a||'').toLowerCase());
+
+/* 12/5 엄마: 틀린 곳 고치기용 — 문법이 정말 틀리게 (뜻만 다른 문장 ❌) */
+function mgErr(en,a){try{const W=en.split(' ');const lw=String(a).toLowerCase();const SW={is:'are',are:'is',was:'were',were:'was',am:'is',does:'do',do:'does',has:'have',have:'has',doesn:'don'};
+  const at=W.findIndex(x=>x.replace(/[^A-Za-z']/g,'').toLowerCase()===lw.split(' ')[0]);if(at<0)return null;
+  const MOD=['can','could','must','should','will','would','may','might'];
+  if(MOD.includes(lw)||lw==='have to'||lw==='has to'||lw==='had to'){const k=at+(lw.includes(' ')?2:1)+(W[at+1]&&/^not$/i.test(W[at+1])?1:0);const v=W[k];if(!v||!/^[a-z]+[.,!?]?$/.test(v))return null;const core=v.replace(/[.,!?]$/,''),p=v.slice(core.length);if(/(s|ss|sh|ch|x|y)$/.test(core)||['be','been','not'].includes(core))return null;const bad=core+'s';const Q=W.slice();Q[k]=bad+p;return {q:Q.join(' '),w:bad,a:core}}
+  const core0=W[at].replace(/[^A-Za-z']/g,'');const key=core0.toLowerCase();if(SW[key]){const bad=core0[0]===core0[0].toUpperCase()?SW[key][0].toUpperCase()+SW[key].slice(1):SW[key];const Q=W.slice();Q[at]=W[at].replace(core0,bad);return {q:Q.join(' '),w:bad,a:core0}}
+  if(/ing$/.test(key)&&key.length>5){const bad=key.replace(/ing$/,'');const Q=W.slice();Q[at]=W[at].replace(core0,bad);return {q:Q.join(' '),w:bad,a:core0}}
+  return null}catch(e){return null}}
 
 /* 12/5 엄마: 🗣 입영작 (원어민 음원) — 입영작 6 + 여행영어 4 · ① 듣기 ② 따라 말하기 ③ 안 보고 말하기 → 마지막에 ③ 한 번 더 */
 function mgSpItems(day){try{const u=mgAll().find(x=>x.id===day.u);if(!u)return [];const W=(u.w||[]).filter(w=>w.au&&w.s);const T=((mgGx().__trv||{})[u.id]||[]);
@@ -1635,7 +1647,7 @@ const mgX4=q=>{const a=mgXA(q);if(a<0)return null;if(q.o&&q.o.length>=4)return {
 function mgQuizItems(day){const L=[];const U=mgAll().find(x=>x.id===day.u);const C=U?(day.ph==='A'?U.q.slice(0,20):U.q.slice(20,40)).filter(q=>q.k==='c').map(q=>q.id):day.q.filter(mgIsC); /* 12/5 엄마: 앱 객관식 하루 20문제 정도 (문법 4지 + 내신 5지) */C.forEach(id=>{const q=mgItem(id);L.push({id,t:'빈칸에 알맞은 말은?',q:q.q,o:mg4(q),a:q.a,s:q.s,ko:q.ko,au:q.au})});
   try{mgWr(day,[],[],1).forEach((w,i)=>{if(w.mc&&w.mc.o&&w.mc.o.length===5)L.push({id:'W'+i,t:`빈칸에 알맞은 말은? · ${w.src||'문제집'}`,q:w.mc.q,o:w.mc.o,ai:w.mc.o.indexOf(w.mc.a),s:w.en,ko:w.ko})})}catch(e){} /* 12/5 엄마: 문제집 문장 5지선다 */
   let nx=0;mgX(day).forEach((q,i)=>{const r=mgX4(q);if(r){if(L.length<20)L.push({id:'X'+i,t:q.t,b:q.b,o:r.o,ai:r.a,src:q.src})}else if(nx<3&&q.a){nx++;day._X=(day._X||[]).concat([{id:'X'+i,ty:'x',t:q.t,b:q.b,a:String(q.a),src:q.src}])}}); /* 12/5 엄마: 내신 서술형(빈칸·어법 고치기)도 앱에서 */
-  /* 12/5 엄마: 빈칸 쓰기·틀린 곳 고치기도 앱에서 (15개) */try{const T=[];const tk=q=>{if(T.length>=8||(q.k!=='f'&&q.k!=='e'))return;T.push({id:q.id,ty:q.k,q:q.q,a:q.a,w:q.w,s:q.s,ko:q.ko,au:q.au})};if(U){(day.ph==='A'?U.q.slice(0,20):U.q.slice(20,40)).forEach(tk);U.q.forEach(q=>{if(!T.some(t=>t.id===q.id))tk(q)})}else day.q.map(mgItem).filter(Boolean).forEach(tk);/* 12/5 엄마: 빈칸·고치기 반은 문제집 문장 */try{mgWr(day,[],[],1).filter(w=>w.mc&&w.mc.o).slice(0,7).forEach((w,i)=>{const a=w.mc.a,bad=w.mc.o.find(o=>o!==a&&!/^to /.test(o)&&o.split(' ').length===1)||w.mc.o.find(o=>o!==a);if(i%2===0||!bad)T.push({id:'WF'+i,ty:'f',q:w.mc.q,a,s:w.en,ko:w.ko,src:w.src});else T.push({id:'WE'+i,ty:'e',q:w.mc.q.replace('___',bad),w:bad,a,s:w.en,ko:w.ko,src:w.src})})}catch(e){}
+  /* 12/5 엄마: 빈칸 쓰기·틀린 곳 고치기도 앱에서 (15개) */try{const T=[];const tk=q=>{if(T.length>=8||(q.k!=='f'&&q.k!=='e'))return;T.push({id:q.id,ty:q.k,q:q.q,a:q.a,w:q.w,s:q.s,ko:q.ko,au:q.au})};if(U){(day.ph==='A'?U.q.slice(0,20):U.q.slice(20,40)).forEach(tk);U.q.forEach(q=>{if(!T.some(t=>t.id===q.id))tk(q)})}else day.q.map(mgItem).filter(Boolean).forEach(tk);/* 12/5 엄마: 빈칸·고치기 반은 문제집 문장 */try{mgWr(day,[],[],1).filter(w=>w.mc&&w.mc.o).slice(0,7).forEach((w,i)=>{const a=w.mc.a;const er=i%2?mgErr(w.en,a):null;if(!er)T.push({id:'WF'+i,ty:'f',q:w.mc.q,a,s:w.en,ko:w.ko,src:w.src});else T.push({id:'WE'+i,ty:'e',q:er.q,w:er.w,a:er.a,s:w.en,src:w.src})}) /* 12/5 엄마: 고치기는 문법이 정말 틀린 문장만 · 한글 뜻 없이 */}catch(e){}
   day._T=T}catch(e){day._T=[]}
   /* 모자라면 같은 단원 나머지 → 지난 단원 복습 객관식으로 15개까지 */try{if(L.length<15){const have=new Set(L.map(x=>x.id));const add=q=>{if(L.length>=15||have.has(q.id)||q.k!=='c')return;have.add(q.id);L.push({id:q.id,t:'빈칸에 알맞은 말은? (복습)',q:q.q,o:mg4(q),a:q.a,s:q.s,ko:q.ko,au:q.au})};if(U)U.q.forEach(add);const s=mgSt(),O=mgOrder(),A=mgAll();for(let k=Math.min(s.i,O.length)-1;k>=0&&L.length<15;k--)A[O[k]].q.slice(30).forEach(add)}}catch(e){}const XX=day._X||[];day._X=null;const A=L.concat(day._T||[],XX);
   /* 12/5 엄마: 앱 문제 하루 20개 (이틀에 40개) — 객관식 입영작 6 · 5지선다 문제집 4 · 빈칸·고치기 입영작 4 + 문제집 4 · 내신 2 */
@@ -1670,7 +1682,7 @@ function mgQuiz(day){const s=mgSt(),L=mgQuizItems(day);const m=stcBox();let stop
       H.innerHTML=`${head}<div style="padding:14px;border-radius:14px;background:#fff;border:2px solid #7f9bd6"><div style="font-size:19px;font-family:Georgia,serif;line-height:1.6">${qt}</div><div style="font-size:14px;color:#66736d">${esc(x.ko)}</div></div>${inp}<div id="mgQf"></div>`;
       const go=()=>{const v=H.querySelector('#mgQi').value;if(!v.trim())return;H.querySelector('#mgQc').disabled=true;H.querySelector('#mgQi').disabled=true;done(nrm(v)===nrm(x.a),v)};H.querySelector('#mgQc').onclick=go;H.querySelector('#mgQi').onkeydown=e=>{if(e.key==='Enter')go()};return}
     const ws=x.q.split(' ');let pick=-1;
-    H.innerHTML=`${head}<div style="padding:14px;border-radius:14px;background:#fff;border:2px solid #7f9bd6"><div id="mgQw" style="font-size:19px;font-family:Georgia,serif;line-height:2">${ws.map((w,i)=>`<span data-i="${i}" style="cursor:pointer;padding:2px 3px;border-radius:6px;border-bottom:1px dashed #aab">${esc(w)}</span>`).join(' ')}</div><div style="font-size:14px;color:#66736d">${esc(x.ko)}</div></div><div id="mgQs" style="font-size:14px;color:#56658a;margin-top:8px">👆 틀린 단어를 눌러요</div>${inp}<div id="mgQf"></div>`;
+    H.innerHTML=`${head}<div style="padding:14px;border-radius:14px;background:#fff;border:2px solid #7f9bd6"><div id="mgQw" style="font-size:19px;font-family:Georgia,serif;line-height:2">${ws.map((w,i)=>`<span data-i="${i}" style="cursor:pointer;padding:2px 3px;border-radius:6px;border-bottom:1px dashed #aab">${esc(w)}</span>`).join(' ')}</div>${mgNeedKo(x)?`<div style="font-size:14px;color:#66736d">${esc(x.ko||'')}</div>`:''}</div><div id="mgQs" style="font-size:14px;color:#56658a;margin-top:8px">👆 틀린 단어를 눌러요</div>${inp}<div id="mgQf"></div>`;
     H.querySelectorAll('#mgQw span').forEach(sp=>sp.onclick=()=>{if(H.querySelector('#mgQc').disabled)return;pick=+sp.dataset.i;H.querySelectorAll('#mgQw span').forEach(e=>e.style.background='');sp.style.background='#ffe1e1';H.querySelector('#mgQs').textContent=`고칠 단어: ${ws[pick]} → 바르게 고쳐 써요`;H.querySelector('#mgQi').focus()});
     const go=()=>{const v=H.querySelector('#mgQi').value;if(pick<0){H.querySelector('#mgQs').textContent='👆 먼저 틀린 단어를 눌러요';return}if(!v.trim())return;H.querySelector('#mgQc').disabled=true;H.querySelector('#mgQi').disabled=true;
       const okW=nrm(ws[pick])===nrm(x.w)||nrm(ws[pick]).startsWith(nrm(x.w));done(okW&&nrm(v)===nrm(x.a),`${ws[pick]} → ${v}`)};H.querySelector('#mgQc').onclick=go;H.querySelector('#mgQi').onkeydown=e=>{if(e.key==='Enter')go()}};
@@ -1820,12 +1832,13 @@ function lsRun(day,D){const m=stcBox();let stop=false;const close=()=>{stop=true
     const grade=()=>{let ok=0;const W=[];Q.forEach((q,i)=>{if(day.ans[i]===q[3])ok++;else W.push(i)});res.push(`문제 ${ok}/${Q.length}`);day.tsc=`문제 ${ok}/${Q.length}`;day.wq=W.map(i=>Q[i][5]).join(', ');
       L.innerHTML=`<div style="text-align:center;padding:16px 0"><div style="font-size:42px">${ok===Q.length?'🎉':ok>=Q.length*0.7?'👍':'💪'}</div><h2 style="margin:4px 0">${ok} / ${Q.length}</h2><div style="color:#557">${W.length?'틀린 문제는 다시 듣고 정답을 확인해요':'다 맞았어요!'}</div></div>${W.map(i=>{const q=Q[i];return `<div style="background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0"><div style="font-size:12.5px;color:#999">${esc(q[5])}번 · ${esc(q[0])}</div><div style="font-size:15px;margin:4px 0">${esc(q[1])}</div><div style="color:#c0392b">✗ 내 답: ${day.ans[i]!=null?'①②③④⑤'[day.ans[i]]+' '+esc(q[2][day.ans[i]]):'-'}</div><div style="color:#2e7d32;font-weight:700">⭕ 정답: ${'①②③④⑤'[q[3]]} ${esc(q[2][q[3]])}</div><button class="btn ghost" data-r="${i}" style="margin-top:6px;padding:6px 10px">🔁 다시 듣기</button></div>`}).join('')}<button class="btn" id="lsN" style="width:100%;margin-top:10px">${D.d?'다음 → ✍️ 받아쓰기':'다 확인했어요'}</button>`;
       L.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>lsPlay(Q[+b.dataset.r][4]));
-      L.querySelector('#lsN').onclick=()=>{try{stopSeg()}catch(e){}day.ph=1;day.i=0;save();if(D.d)dict();else finish()}};
+      L.querySelector('#lsN').onclick=()=>{try{stopSeg()}catch(e){}day.ph=1;day.i=0;day.ok={};save();if(D.d)return dict();
+        /* 12/5 엄마: 문제 푼 날에도 틀린 문제 대본에서 받아쓰기 3~5문장 */try{const me=lsMe(),Ds=me.days,ix=Ds.findIndex(x=>x.t===D.t);const N=Ds.slice(ix+1,ix+3).find(x=>x.d);const XX=[];if(N)W.forEach(i=>{const r=Q[i][4];const c=N.d.filter(x=>x[2]&&x[2][0]===r[0]&&x[2][1]>=r[1]-0.5&&x[2][2]<=r[2]+0.5&&(x[3]||[]).length);c.sort((a,b)=>(b[3]||[]).length-(a[3]||[]).length);if(c[0]&&XX.length<5)XX.push(c[0]);if(c[1]&&XX.length<5&&W.length<=2)XX.push(c[1])});if(XX.length)return dict(XX)}catch(e){}finish()}};
     show()};
   /* ✍️ 받아쓰기 — 문장을 듣고 빈칸에 단어 쓰기 (몇 번이든 다시 듣기) */
-  const dict=()=>{const X=D.d;const nrm=x=>String(x||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9'\-]/g,'');
-    const show=()=>{if(stop)return;const i=day.i;if(i>=X.length)return dend();if(capHit())return;const x=X[i],B=x[3];save();
-      const html=esc(x[0]).replace(new RegExp('\\b('+B.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g'),w=>`<input class="lsI" data-w="${esc(w)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(4,w.length)*0.75+1}em;font-size:18px;border:none;border-bottom:2px solid #5a9a3c;background:#f7fbf3;text-align:center">`);
+  const dict=(XX)=>{const X=XX||D.d;const mini=!!XX; /* 12/5 엄마: 받아쓰기는 빈칸 2개까지만 (타이핑 짧게) */const nrm=x=>String(x||'').toLowerCase().replace(/[’]/g,"'").replace(/[^a-z0-9'\-]/g,'');
+    const show=()=>{if(stop)return;const i=day.i;if(i>=X.length)return dend();if(capHit())return;const x=X[i],B=(x[3]||[]).slice().sort((a,b)=>b.length-a.length).slice(0,2);save();
+      let used=0;const html=esc(x[0]).replace(new RegExp('\\b('+B.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g'),w=>used++>=2?w:`<input class="lsI" data-w="${esc(w)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(4,w.length)*0.75+1}em;font-size:18px;border:none;border-bottom:2px solid #5a9a3c;background:#f7fbf3;text-align:center">`);
       L.innerHTML=`<div style="margin:12px 0;padding:14px;border-radius:14px;background:#fff;border:2px solid #8cbf6a"><div style="font-size:12.5px;color:#5a7a45;font-weight:700">✍️ 받아쓰기 ${i+1} / ${X.length}</div><div style="font-size:19px;line-height:2.1;font-family:Georgia,serif;margin:8px 0">${html}</div><div class="lsK" style="font-size:14px;color:#66736d;display:none">${esc(x[1])}</div><div class="lsM" style="min-height:22px;font-size:15px"></div><div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" id="lsR" style="flex:1;margin:0">🔁 다시 듣기</button><button class="btn" id="lsC" style="flex:1;margin:0">확인</button></div></div>`;
       L.querySelector('#lsR').onclick=()=>lsPlay(x[2]);let tries=0;
       L.querySelector('#lsC').onclick=()=>{const I2=[...L.querySelectorAll('.lsI')];const good=I2.map(e=>nrm(e.value)===nrm(e.dataset.w));tries++;
@@ -1834,7 +1847,7 @@ function lsRun(day,D){const m=stcBox();let stop=false;const close=()=>{stop=true
           const c=L.querySelector('#lsC');c.textContent='다음 ▶';c.onclick=()=>{try{stopSeg()}catch(e){}day.i=i+1;save();show()};lsPlay(x[2])}
         else L.querySelector('.lsM').textContent='🔁 다시 듣고 빨간 칸을 고쳐 봐요'};
       lsPlay(x[2]);setTimeout(()=>{const f=L.querySelector('.lsI');if(f)f.focus()},300)};
-    const dend=()=>{const ok=X.filter((x,i)=>day.ok[i]).length;res.push(`받아쓰기 ${ok}/${X.length}`);day.wd=X.filter((x,i)=>!day.ok[i]).map(x=>x[0]).join(' / ');finish()};
+    const dend=()=>{const ok=X.filter((x,i)=>day.ok[i]).length;res.push(`${mini?'틀린 문제 받아쓰기':'받아쓰기'} ${ok}/${X.length}`);day.wd=X.filter((x,i)=>!day.ok[i]).map(x=>x[0]).join(' / ');finish()};
     show()};
   if(D.q&&!day.ph)test();else if(D.d)dict();else finish()}
 
@@ -1939,7 +1952,7 @@ function kidMerge(box){if(!isKidN()){if(LB().name==='나')try{kmMomBox(box)}catc
       items.push({g:1,k:id,el:row,d});continue}if(id==='stcCard'&&d){el.style.display='none';continue}const row=kmRow(el,id,d);el.style.display='none';xn++;if(d)xd++;items.push({g:1,k:id,el:row,d})}
   const RK={stcCard:0,pvCard:1,dl:2,gw:3,gj:4,wd:5,tbr:6,mje:6,rd:6,eng:7,lsCard:8,mgCard:9,rtCard:10};items.forEach((x,i)=>x.o=i);
   items.sort((a,b)=>a.g-b.g||(a.g===1?((RK[a.k]??11)-(RK[b.k]??11)||a.o-b.o):a.o-b.o));
-  items.forEach(it=>{if(it.d&&it.c){it.el.style.padding='7px 14px';const bt=it.el.querySelector('button');if(bt){bt.style.minWidth='70px';bt.style.padding='6px 10px';bt.style.fontSize='13px'}const sb=it.el.querySelector('div>div');if(sb)sb.style.display='none'}if(ref&&ref.parentElement===host)host.insertBefore(it.el,ref);else host.appendChild(it.el)});
+  items.forEach(it=>{if(it.d&&it.c){/* 12/5 엄마: 끝난 것도 무슨 공부인지 이름이 보이게 */const T0=(it.el.innerText||'').split('\n').map(x=>x.trim()).filter(x=>x&&!/^(✅|▶)/.test(x)&&!/완료|다시/.test(x))[0]||'';const bt=it.el.querySelector('button');const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;background:#f1faf0;border:1px solid #d6ecd4;margin-top:6px;font-size:14px;color:#557';row.innerHTML=`✅ <b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(T0)}</b> <span style="color:#8a9">끝</span>`;if(bt){bt.style.minWidth='0';bt.style.padding='4px 8px';bt.style.fontSize='12px';bt.textContent='다시';row.appendChild(bt)}it.el=row}if(ref&&ref.parentElement===host)host.insertBefore(it.el,ref);else host.appendChild(it.el)});
   try{const K=window.__kt;const c=box.querySelector('#ktCnt');if(K&&c&&xn){const d=K[0]-dlAdj+xd,n=K[1]-(dlI?1:0)+xn;c.innerHTML=(d>=n?'🎉 오늘 공부 다 했어요! 최고예요!':`✅ 공부 ${d} / ${n}개 끝 · ${n-d}개 남았어요`)+(K[2]?` <small style="font-weight:400;color:var(--sub)">· 체크 ${K[3]}/${K[2]}</small>`:'');const bar=c.nextElementSibling&&c.nextElementSibling.querySelector('i');if(bar)bar.style.width=Math.round(d/n*100)+'%'}}catch(e){}}
 
 /* 🗣 한글 뜻(+그림) 보고 말하기 — 모든 단어 */
