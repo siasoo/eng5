@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.61.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.62.3</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.61.0"></script>
+<script src="data1.js?v10.62.3"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1622,11 +1622,11 @@ async function spellStep(x,C){const {L,H,live,wait}=C,s=spSt(),D=pvAll();if(!x.i
   const play=async it=>{try{if(it.pi>=0&&D[it.pi])return await pvWord(D[it.pi])}catch(e){}try{await stcWordSay(it.w)}catch(e){}};
   const thumb=it=>{try{const d=it.pi>=0&&D[it.pi]?D[it.pi]:{w:it.w};const h=pvImg(Object.assign({},d));if(!h)return '';return h.replace(/style="[^"]*"/,'style="width:56px;height:56px;object-fit:cover;border-radius:10px;display:block;margin:0;flex:none"')}catch(e){return ''}};
   x.dn=x.dn||{};H(`✍️ 스펠링 ${x.it.length}개 · 한 페이지에 쭉`);
-  L.innerHTML=`<div style="margin:8px 0 6px;font-size:14px;color:#56658a">그림과 뜻을 보고 영어로 써요 · 엔터 누르면 바로 채점 · 🔊 누르면 소리</div>${x.it.map((it,k)=>`<div class="spR" data-k="${k}" style="display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #e4ddd0;border-radius:14px;padding:8px 10px;margin:0 0 8px">${thumb(it)}<button class="spA" style="border:0;background:none;font-size:20px;padding:0 2px;flex:none">🔊</button><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">${esc(it.g)}</div><div class="spH" style="font-size:12.5px;color:#c0505a"></div></div><input class="spI" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:118px;font-size:18px;padding:7px 8px;border:2px solid #c9bfb2;border-radius:10px;font-family:Georgia,serif;font-weight:700;box-sizing:border-box" placeholder="영어로"><span class="spM" style="width:24px;font-size:20px;flex:none"></span></div>`).join('')}<div id="spEnd"></div>`;
+  L.innerHTML=`<div style="margin:8px 0 6px;font-size:14px;color:#56658a">그림과 뜻을 보고 영어로 써요 · 다 쓰면 <b>확인</b>(또는 엔터) · 맞게 쓰면 저절로 채점 · 🔊 누르면 소리</div>${x.it.map((it,k)=>`<div class="spR" data-k="${k}" style="display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #e4ddd0;border-radius:14px;padding:8px 10px;margin:0 0 8px">${thumb(it)}<button class="spA" style="border:0;background:none;font-size:20px;padding:0 2px;flex:none">🔊</button><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:700">${esc(it.g)}</div><div class="spH" style="font-size:12.5px;color:#c0505a"></div></div><input class="spI" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="width:118px;font-size:18px;padding:7px 8px;border:2px solid #c9bfb2;border-radius:10px;font-family:Georgia,serif;font-weight:700;box-sizing:border-box" placeholder="영어로"><button class="spK" style="flex:none;border:0;border-radius:10px;background:#3f5e9c;color:#fff;font-size:15px;font-weight:800;padding:9px 10px">확인</button><span class="spM" style="width:24px;font-size:20px;flex:none;display:none"></span></div>`).join('')}<div id="spEnd"></div>`;
   try{pvPicsLoad().then(()=>L.querySelectorAll('img[data-pk]').forEach(i=>{if(!i.src){const u=pvPic(i.dataset.pk);if(u)i.src=u;else i.remove()}}))}catch(e){}
   const R=[...L.querySelectorAll('.spR')];
-  const mark=(k,ok,v)=>{const r=R[k],I=r.querySelector('.spI');I.value=x.it[k].w;I.disabled=true;I.style.borderColor=ok?'#2e7d6b':'#d4606a';I.style.background=ok?'#e6f4ef':'#fbe9ea';r.querySelector('.spM').textContent=ok?'⭕':'📝'};
-  Object.keys(x.dn).forEach(k=>mark(+k,x.dn[k]));
+  const mark=(k,ok,v)=>{const r=R[k],I=r.querySelector('.spI');I.value=x.it[k].w;I.disabled=true;I.style.borderColor=ok?'#2e7d6b':'#d4606a';I.style.background=ok?'#e6f4ef':'#fbe9ea';const K=r.querySelector('.spK');if(K)K.remove();const M=r.querySelector('.spM');M.style.display='';M.textContent=ok?'⭕':'📝'};
+  Object.keys(x.dn).forEach(k=>mark(+k,x.dn[k]));x.v=x.v||{};R.forEach((r,k)=>{if(x.dn[k]==null&&x.v[k])r.querySelector('.spI').value=x.v[k]});
   const focusNext=k=>{for(let j=k+1;j<R.length;j++)if(x.dn[j]==null){const I=R[j].querySelector('.spI');setTimeout(()=>{try{I.focus();R[j].scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},300);return}};
   return await new Promise(resolve=>{let alive=setInterval(()=>{if(!live()){clearInterval(alive);resolve(false)}},800);
     const endChk=async()=>{if(Object.keys(x.dn).length<x.it.length)return;clearInterval(alive);x.q=x.it.length;save();
@@ -1635,8 +1635,8 @@ async function spellStep(x,C){const {L,H,live,wait}=C,s=spSt(),D=pvAll();if(!x.i
       const chk=async()=>{if(x.dn[k]!=null)return;const v=I.value.trim().toLowerCase().replace(/[’]/g,"'");if(!v)return;const kk=it.w.toLowerCase();
         if(v===kk){if(tries<9){const ok=tries===0;x.dn[k]=ok?1:0;if(ok){x.r.ok++;s.ok[kk]=today();delete s.bad[kk]}else{x.r.bad.push(it.w);s.bad[kk]=today()}save();mark(k,ok);play(it);focusNext(k);endChk()}else{x.dn[k]=0;x.r.bad.push(it.w);s.bad[kk]=today();save();mark(k,false);play(it);focusNext(k);endChk()}return}
         tries++;if(tries===1){r.querySelector('.spH').innerHTML=`❌ 첫 글자는 <b>${esc(it.w[0])}</b> · 다시 써요`;I.select();play(it)}else{r.querySelector('.spH').innerHTML=`정답: <b style="font-family:Georgia,serif;font-size:15px">${esc(it.w)}</b> · 보고 따라 써요`;I.value='';tries=9;I.focus()}};
-      I.enterKeyHint='next';I.onkeydown=e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();chk()}}});
-    focusNext(-1);if(Object.keys(x.dn).length>=x.it.length)endChk()})}
+      I.enterKeyHint='done';I.onkeydown=e=>{if(e.key==='Enter'||e.keyCode===13){e.preventDefault();chk()}};/* 12/6 엄마: 폰 키보드에 엔터가 없어요 → 확인 버튼 · 맞게 다 쓰면 저절로 */const K=r.querySelector('.spK');if(K){K.onpointerdown=e=>e.preventDefault();K.onclick=()=>chk()}I.onchange=()=>{if(I.value.trim())chk()};I.oninput=()=>{x.v[k]=I.value;clearTimeout(I._t);I._t=setTimeout(save,600);if(x.dn[k]==null&&I.value.trim().toLowerCase().replace(/[’]/g,"'")===it.w.toLowerCase())chk()}});
+    /* 12/6 엄마: 이미 쓴 답은 다시 열어도 남아 있고 바로 채점 */(async()=>{for(const r of R){const I=r.querySelector('.spI');if(!I.disabled&&I.value.trim()){I.onchange();await wait(150)}}})();focusNext(-1);if(Object.keys(x.dn).length>=x.it.length)endChk()})}
 
 /* 뜻이 달라서 틀린 문제(접속사·전치사·의문사·조동사)만 한글 뜻 보여 주기 · 형태가 틀린 문제는 한글 없이 */
 const MG_MEAN=['and','but','or','so','because','when','before','after','if','while','until','to','with','on','by','in','at','for','during','who','what','which','whose','where','why','how','can','could','must','should','will','would','may','might'];
@@ -1786,7 +1786,9 @@ function mgPlan(){const s=mgSt(),U=mgAll(),O=mgOrder();
   if(s.ph==='A'){q=u.q.slice(0,15).map(x=>x.id);w=[0,1,2,3,4,5,6,7,8,9].filter(i=>u.w[i])} /* 12/5 엄마: 하루 30분 — 문제 15 · 영작 5 · 내신 4 · 리딩 */
   else{q=u.q.slice(15,30).map(x=>x.id);w=[10,11,12,13,14,15,16,17,18,19].filter(i=>u.w[i])} /* 12/5 엄마: 1주일치 미리 인쇄 → 2일째도 정해진 문제 (틀린 문제는 앱 복습에서) */
   return {d:today(),u:u.id,ph:s.ph,q,w,st:0,no:s.log.length+1}}
-const mgToday=()=>{const s=mgSt();if(!s.day||s.day.d!==today()){if(s.day&&!s.day.done)s.day.d=today();else s.day=mgPlan();save()}return s.day};
+/* 12/6 엄마: 어제 앱 문제·입영작까지 했으면 오늘은 새 문제(2일째)로 · 어제 프린트는 '틀린 번호 넣기'로 남아요 */
+function mgClose(day){const s=mgSt();if(day.done)return;day.done=true;day.q.forEach(id=>{s.used[id]=1});s.pend.push({d:day.d,u:day.u,ph:day.ph,q:[],w:day.w.slice(0,10)});s.log.push({d:day.d,u:day.u,ph:day.ph});if(day.u){if(s.ph==='A')s.ph='B';else{s.ph='A';s.i++}}}
+const mgToday=()=>{const s=mgSt();if(!s.day||s.day.d!==today()){if(s.day&&!s.day.done&&s.day.qd&&s.day.sd){mgClose(s.day);s.day=mgPlan()}else if(s.day&&!s.day.done)s.day.d=today();else s.day=mgPlan();save()}return s.day};
 const mgCode=day=>`${day.u||'복습'}-${day.ph}`;
 const mgDate=d=>{const x=new Date(d+'T12:00:00');return `${x.getMonth()+1}월 ${x.getDate()}일`};
 function mgSend(t,m){try{const tp=(S.ntfy||'').trim();if(!tp)return;fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:t,message:m,tags:['pencil2']})}).catch(()=>{})}catch(e){}}
@@ -1796,12 +1798,13 @@ function mgCard(box){if(!mgOn()||!box)return;const s=mgSt(),U=mgAll(),O=mgOrder(
   const step=(n,t,on,dn)=>`<div style="padding:5px 0;${dn?'color:#7a8aa8;text-decoration:line-through':on?'font-weight:800':'color:#8a94a8'}">${dn?'✅':on?'▶':'·'} ${t}</div>`;
   el.innerHTML=`<b>📐 문법 + 영작</b> <span style="font-size:12.5px;color:#56658a">${u?esc(u.t)+' · '+(day.ph==='A'?'1일째':'2일째'):'틀린 문제 복습'}</span> <span style="font-size:13px;color:#3d5a9e">${Math.min(s.i,O.length)}/${O.length}단원</span><div style="height:8px;border-radius:4px;background:#d5def2;overflow:hidden;margin:6px 0 8px"><div style="height:100%;width:${pct}%;background:#3d5a9e"></div></div>`+
    (pend.length?`<button class="btn ghost" id="mgW" style="width:100%;margin-bottom:8px;border-color:#d0702c;color:#b4561a">📝 ${mgDate(pend[0].d)} 문제지 틀린 번호 넣기 (첨삭 받은 뒤)</button>`:'')+
-   (day.done?`<div style="font-size:15px">✅ 오늘 문제지 끝! 사진 보내고 첨삭 받으면 틀린 번호를 넣어요</div>`:
+   (day.done?`<div style="font-size:15px">✅ 오늘 문제지 끝! 사진 보내고 첨삭 받으면 틀린 번호를 넣어요</div>${day.u&&s.i<O.length?`<button class="btn ghost" id="mgNx" style="width:100%;margin-top:8px">▶ 다음 문제(${s.ph==='B'?'2일째':'새 단원'}) 지금 하기</button>`:''}`:
    `<div style="font-size:14px;line-height:1.5;text-align:left;background:#fff;border-radius:10px;padding:8px 10px">${step(1,day.ph==='A'?'📘 개념 보기 (원어민 예문)':'📘 개념 다시 보기',day.st===0,day.st>0)}${step(2,`📱 앱 문제 ${mgQuizItems(day).length}개 (객관식·빈칸·고치기 · 바로 채점)`,day.st>=1&&!day.qd,!!day.qd)}${step(2,`🗣 입영작 ${mgSpItems(day).length}문장 (원어민 듣고 말하기)`,!!day.qd&&!day.sd,!!day.sd)}${step(2,`🖨 손영작 프린트 인쇄`,day.st===1&&!!day.qd&&!!day.sd,day.st>1)}${step(3,'✏️ 손으로 풀고 📷 사진 보내기',day.st===2,false)}</div>
    <button class="btn" id="mgGo" style="width:100%;margin-top:8px">${day.st===0?'▶ 개념 보기':!day.qd?'📱 앱 문제 풀기':!day.sd?'🗣 입영작':day.st===1?'🖨 손영작 프린트':'✅ 다 풀고 사진 보냈어요'}</button>${day.st>=1?'<button class="btn ghost" id="mgAg" style="width:100%;margin-top:6px">📘 개념 다시 보기 · 🖨 다시 인쇄</button>':''}`);
   const pv=box.querySelector('#pvCard');if(pv)pv.after(el);else box.prepend(el);
   const g=el.querySelector('#mgGo');const CU=(!day.done&&day.st===0)?mgCumDue():null;if(g&&CU){g.textContent=`📦 ${CU.fin?'총정리':'누적'} 테스트 먼저 (${CU.N}문제)`;const st0=el.querySelector('div[style*="text-align:left"]');if(st0)st0.insertAdjacentHTML('afterbegin',`<div style="padding:5px 0;font-weight:800">▶ 📦 ${CU.fin?'총정리':'누적'} 테스트 — 지금까지 배운 ${CU.units.length}단원 섞어서 ${CU.N}문제</div>`)}
-  if(g)g.onclick=()=>{if(CU&&mgCumDue())return mgCum(CU);if(day.st===0)mgConcept(day);else if(!day.qd)mgQuiz(day);else if(!day.sd)mgSpeak(day);else if(day.st===1)mgPrint(day);else mgDone(day)};
+  if(g)g.onclick=()=>{if(CU&&mgCumDue())return mgCum(CU);if(day.st===0)mgConcept(day);else if(!day.qd)mgQuiz(day);else if(!day.sd)mgSpeak(day);else if(day.st===1)mgPrint(day);else{/* 12/6 엄마: 시작 버튼인 줄 알고 눌러서 끝나 버림 → 한 번 더 묻기 */if(el.querySelector('#mgCf'))return;g.insertAdjacentHTML('afterend',`<div id="mgCf" style="margin-top:8px;padding:10px;border-radius:12px;background:#fff4e0;border:2px solid #f0b060;text-align:center"><b>손영작 프린트를 손으로 다 풀고 사진도 보냈어요?</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn" id="mgCy" style="margin:0">네, 다 했어요</button><button class="btn ghost" id="mgCn" style="margin:0">아니요, 아직</button></div></div>`);el.querySelector('#mgCy').onclick=()=>mgDone(day);el.querySelector('#mgCn').onclick=()=>el.querySelector('#mgCf').remove()}};
+  const nx=el.querySelector('#mgNx');if(nx)nx.onclick=()=>{const t=mgSt();t.day=mgPlan();save();renderAll()};
   const ag=el.querySelector('#mgAg');if(ag)ag.onclick=()=>mgConcept(day,1);
   const w=el.querySelector('#mgW');if(w)w.onclick=()=>mgWrong(pend[0])}
 /* 📘 개념 */
@@ -2337,7 +2340,7 @@ function opBox(box){const proto=Object.getOwnPropertyDescriptor(Element.prototyp
 
 /* 🖼 국어 낱말 그림 (ko_pics.json) */
 let KOP=null,KOPL=null,KOPN=null;
-function koPicsLoad(){if(KOPL)return KOPL;KOPL=(async()=>{let d={};const K='I:KOPIC1';let b=null;try{b=FILES.get(K)}catch(e){}
+function koPicsLoad(){if(KOPL)return KOPL;KOPL=(async()=>{let d={};const K='I:KOPIC3';let b=null;try{b=FILES.get(K)}catch(e){}
  if(!b){try{b=await idbGet('audio',K)}catch(e){}}
  if(!b){try{const r=await fetch('ko_pics.json');if(r.ok){b=new Blob([await r.arrayBuffer()],{type:'application/json'});try{await idbPut('audio',K,b)}catch(e){}}}catch(e){}}
  if(b){try{FILES.set(K,b)}catch(e){}try{d=JSON.parse(await b.text())}catch(e){}}
@@ -2345,6 +2348,8 @@ function koPicsLoad(){if(KOPL)return KOPL;KOPL=(async()=>{let d={};const K='I:KO
 window.koPicsLoad=koPicsLoad;window.__koLoaded=()=>!!KOP;
 window.__koPic=w=>{if(!KOP)return '';const k=String(w||'').trim();if(KOP[k])return KOP[k];const n=k.replace(/[\s·]+/g,'');const n2=n.replace(/(하다|되다|이다)$/,'');return KOP[KOPN[n]]||KOP[KOPN[n2]]||''};
 setTimeout(()=>{try{koPicsLoad()}catch(e){}},2500);
+function idmPic(w){const st='style="width:230px;max-width:82%;border-radius:14px;box-shadow:0 1px 6px rgba(0,0,0,.15);background:#fff;cursor:zoom-in" onclick="idmZoom(this)"';const u=__koPic(w);if(u)return `<div style="text-align:center;margin:2px 0 10px"><img src="${u}" alt="" ${st}></div>`;if(!__koLoaded()){setTimeout(()=>koPicsLoad().then(()=>document.querySelectorAll('img[data-kow]').forEach(i=>{const v=__koPic(i.dataset.kow);if(v){i.src=v;i.removeAttribute('data-kow')}else i.parentNode.remove()})),0);return `<div style="text-align:center;margin:2px 0 10px"><img data-kow="${esc(w)}" alt="" ${st}></div>`}return ''}
+function idmZoom(i){if(!i.src)return;const d=document.createElement('div');d.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;z-index:9999';d.innerHTML=`<img src="${i.src}" style="max-width:94vw;max-height:88vh;border-radius:14px;background:#fff">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 
 
 /* 🗣 한글 뜻(+그림) 보고 말하기 — 모든 단어 */
@@ -4414,7 +4419,7 @@ function idmCard(k){const x=IDM[k];if(!x)return '';const T=x[5],kid=LB().name===
   const badge=x[6]?(T==='s'?`⭐ 교과서 필수 사자성어 · ${esc(x[6].replace('필수 ',''))}`:`⭐ 초등 ${x[6]}학년 필수 속담`):'';
   const hz=T==='s'&&x[7]?`<div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 0 6px">${[...x[7]].map((c,i)=>`<button data-hz="${c}" style="border:1px solid #e6d3b0;background:#fffaf0;border-radius:10px;padding:4px 8px;min-width:54px;cursor:pointer"><div style="font-family:serif;font-size:${kid?22:28}px;font-weight:900;color:#5a3a18">${c}</div><div style="font-size:${kid?13:12}px;color:#7a6a4a;white-space:nowrap">${esc(((x[8]||'').split('·')[i])||'')}</div></button>`).join('')}</div><div style="text-align:center;font-size:12px;color:#aaa;margin-bottom:6px">👆 한자를 누르면 같은 글자가 들어간 말이 나와요</div>`:'';
   const sk=(x[idmVar()]||'').trim()?x[idmVar()].split(' / '):[];
-  return `${badge?`<div style="text-align:center"><span style="font-size:12px;font-weight:800;color:#b07a00;background:#fff4cc;border-radius:999px;padding:3px 10px">${badge}</span></div>`:''}<div style="font-size:24px;font-weight:900;text-align:center;margin:6px 0 8px;line-height:1.35">${idmLab(k)[0]} ${esc(x[0])}</div>${hz}${sk.length?`<div style="background:#fffaf2;border-radius:16px;padding:6px 10px">${sk.map(famRow).join('')}</div>`:''}<div style="margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff3c4;font-size:17px;line-height:1.5"><b>👉 뜻:</b> ${esc(x[1])}</div>${x[2]?`<div style="margin-top:8px;padding:10px 14px;border-radius:14px;background:#eef6ff;font-size:15px;line-height:1.5">💡 ${esc(x[2])}</div>`:''}${x[9]?`<div style="margin-top:8px;padding:10px 14px;border-radius:14px;background:#f3f0ff;font-size:15px;line-height:1.5">📝 ${esc(x[9])}</div>`:''}`}
+  return `${badge?`<div style="text-align:center"><span style="font-size:12px;font-weight:800;color:#b07a00;background:#fff4cc;border-radius:999px;padding:3px 10px">${badge}</span></div>`:''}<div style="font-size:24px;font-weight:900;text-align:center;margin:6px 0 8px;line-height:1.35">${idmLab(k)[0]} ${esc(x[0])}</div>${T==='s'?idmPic(x[0]):''}${hz}${sk.length?`<div style="background:#fffaf2;border-radius:16px;padding:6px 10px">${sk.map(famRow).join('')}</div>`:''}<div style="margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff3c4;font-size:17px;line-height:1.5"><b>👉 뜻:</b> ${esc(x[1])}</div>${x[2]?`<div style="margin-top:8px;padding:10px 14px;border-radius:14px;background:#eef6ff;font-size:15px;line-height:1.5">💡 ${esc(x[2])}</div>`:''}${x[9]?`<div style="margin-top:8px;padding:10px 14px;border-radius:14px;background:#f3f0ff;font-size:15px;line-height:1.5">📝 ${esc(x[9])}</div>`:''}`}
 function idmOverlay(){const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:238;background:#fff;overflow:auto;padding:14px';const box=document.createElement('div');box.style.cssText='max-width:520px;margin:0 auto';m.appendChild(box);document.body.appendChild(m);return [m,box]}
 /* 오늘의 말 끝나면: 어제 관용구 퀴즈 1문제 → 오늘의 관용구 1개 (하루 한 번) */
 function idmToday(done){{const D0=done;done=()=>ktRun(()=>D0&&D0())} /* 11/10 엄마: 민지는 우리말 뒤에 📚 오늘의 문학 개념어 */try{const st=idmSt(),t=today();if(!IDM.length||st.log[t]!=null||window.__dOff>0){done&&done();return}
