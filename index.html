@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.64.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.64.1</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.64.0"></script>
+<script src="data1.js?v10.64.1"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2238,7 +2238,7 @@ function kidMerge(box){if(!isKidN()){if(LB().name==='나')try{kmMomBox(box)}catc
       items.push({g:1,k:id,el:row,d});continue}if(id==='stcCard'&&d){el.style.display='none';continue}const row=kmRow(el,id,d);el.style.display='none';xn++;if(d)xd++;items.push({g:1,k:id,el:row,d})}
   const RK={stcCard:0,pvCard:1,mcgCard:1.5,dl:2,gw:3,gj:4,wd:5,tbr:6,mje:6,rd:6,eng:7,lsCard:8,mgCard:9,rtCard:10};items.forEach((x,i)=>x.o=i);
   items.sort((a,b)=>a.g-b.g||(a.g===1?((RK[a.k]??11)-(RK[b.k]??11)||a.o-b.o):a.o-b.o));
-  items.forEach(it=>{if(it.d&&it.c){/* 12/5 엄마: 끝난 것도 무슨 공부인지 이름이 보이게 */const T0=(it.el.innerText||'').split('\n').map(x=>x.trim()).filter(x=>x&&!/^(✅|▶)/.test(x)&&!/완료|다시/.test(x))[0]||'';const bt=it.el.querySelector('button');const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;background:#f1faf0;border:1px solid #d6ecd4;margin-top:6px;font-size:14px;color:#557';row.innerHTML=`✅ <b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(T0)}</b> <span style="color:#8a9">끝</span>`;if(bt){bt.style.minWidth='0';bt.style.padding='4px 8px';bt.style.fontSize='12px';bt.textContent='다시';row.appendChild(bt)}it.el=row}if(ref&&ref.parentElement===host)host.insertBefore(it.el,ref);else host.appendChild(it.el)});
+  items.forEach(it=>{if(it.d&&it.c){/* 12/5 엄마: 끝난 것도 무슨 공부인지 이름이 보이게 */const T0=(it.el.innerText||'').split('\n').map(x=>x.trim()).filter(x=>x&&!/^(✅|▶)/.test(x)&&!/완료|다시/.test(x))[0]||'';const bt=it.el.querySelector('button');const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;background:#f1faf0;border:1px solid #d6ecd4;margin-top:6px;font-size:14px;color:#557';row.innerHTML=`✅ <b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(T0)}</b> <span style="color:#8a9">끝</span>`;if(bt){bt.style.minWidth='0';bt.style.padding='4px 8px';bt.style.fontSize='12px';bt.textContent='다시';row.appendChild(bt)}/* 12/6 엄마: 끝난 줄이 두 번 보여요 → 원래 줄은 빼기 */try{it.el.remove()}catch(e){}it.el=row}if(ref&&ref.parentElement===host)host.insertBefore(it.el,ref);else host.appendChild(it.el)});
   try{const K=window.__kt;const c=box.querySelector('#ktCnt');if(K&&c&&xn){const d=K[0]-dlAdj+xd,n=K[1]-(dlI?1:0)+xn;c.innerHTML=(d>=n?'🎉 오늘 공부 다 했어요! 최고예요!':`✅ 공부 ${d} / ${n}개 끝 · ${n-d}개 남았어요`)+(K[2]?` <small style="font-weight:400;color:var(--sub)">· 체크 ${K[3]}/${K[2]}</small>`:'');const bar=c.nextElementSibling&&c.nextElementSibling.querySelector('i');if(bar)bar.style.width=Math.round(d/n*100)+'%'}}catch(e){}}
 
 /* 12/5 엄마: 민채 📘 문법 한 줄 — 그림 설명 → 영어홀릭 2쪽 → 그래머 인사이드 Starter 문제 10개(월요일 5개) 한 페이지
