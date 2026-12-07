@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.74.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.74.1</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.74.0"></script>
+<script src="data1.js?v10.74.1"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -3530,7 +3530,7 @@ window.addEventListener('message',e=>{const c=e.data&&e.data.extDone;if(!c||!EXT
   if(kr&&(c==='dk'||c==='ys')){if($('extBox').dataset.stage!==c)return;if(!(o[c]&&o[c].done))markDone(c);if(!(o.kr&&o.kr.done)){markDone('kr');toast('오늘의 국어 끝! ✅')}return}
   if(!(o[c]&&o[c].done)){markDone(c);toast(`${EXT[c][0]} 오늘 할 양 끝! ✅`)}});
 const krNext=()=>ysPend('yeseup_minchae_v1',YSL)?'ys':'dk'; // 예습할 게 있으면 예습, 없으면 독해 글
-function extSrc(c,mom){let src=EXTSRC[c];if(c==='bk')src=src.replace("const WHO=(window.LEARNER||'민채');",'const WHO='+JSON.stringify(LB().name)+';'); // 사람마다 책갈피 따로
+function extSrc(c,mom){let src=EXTSRC[c];if(c==='dk'){src=src.replace("LIST.find(x=>x.id===i&&!st.read[x.id])","LIST.find(x=>x.id===i&&!dkSeen(x))").replace("const left0=LIST.filter(x=>!st.read[x.id])","const left0=LIST.filter(x=>!dkSeen(x))").replace('const LIST=DK.filter(x=>x.lv===LV);',"const LIST=DK.filter(x=>x.lv===LV);const dkSeen=x=>{if(st.read[x.id])return true;const D=Object.entries(st.done).filter(([k,v])=>v&&v.id&&k!==today);if(D.some(([k,v])=>v.id===x.id))return true;const T=new Set(LIST.filter(y=>st.read[y.id]).map(y=>y.title).concat(D.map(([k,v])=>String(v.title||'').replace(' (다시 쓰기)',''))));return T.has(x.title)};")}if(c==='bk')src=src.replace("const WHO=(window.LEARNER||'민채');",'const WHO='+JSON.stringify(LB().name)+';'); // 사람마다 책갈피 따로
   if(c==='dk')src=src.replace("const WHO=(window.LEARNER||'민채'),LV=(window.DKLV||'e5');",'const WHO='+JSON.stringify(LB().name)+',LV='+JSON.stringify(LB().dkLv||'e5')+';');
   if(c==='dk'&&window.KDK&&KDK.units){const lv=LB().dkLv||'e5';src=src.replace('<script>','<script>window.DKX='+JSON.stringify(KDK.units.filter(x=>x.lv===lv)).replace(/</g,'\\u003c')+';')} /* 11/30 엄마: 📘 국어 독해 책 (설치 파일) */
   if(c==='ysm')src=EXTSRC.ysm;
