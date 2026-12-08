@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.88.3</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.88.5</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.88.3"></script>
+<script src="data1.js?v10.88.5"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -934,7 +934,7 @@ async function playRange(d,s,e,mul=1){
   const tok=++segTok;
   if(!audio.paused)audio.pause();if(sAudio&&!sAudio.paused)sAudio.pause();
   if(!(await ensureSeg(d)))return false;if(tok!==segTok)return true;
-  {const w=1000-(performance.now()-(window.lastRecEnd||0));if(w>0){await sleep(w);if(tok!==segTok)return true}} // 마이크가 막 꺼진 직후엔 폰이 소리 앞부분을 먹어요
+  {const w=1800-(performance.now()-(window.lastRecEnd||0));if(w>0){await sleep(w);if(tok!==segTok)return true}} // 마이크가 막 꺼진 직후엔 폰이 소리 앞부분을 먹어요
   await segBoost();if(tok!==segTok)return true;segA.playbackRate=Math.min(2,S.rate*mul);const st=Math.max(0,s-0.25),pre=Math.min(st,0.8);const G=v=>{segA.volume=v;if(window.__segG)window.__segG.gain.value=v?SEGG():0};G(pre>0?0:1);const seekTo=async x=>{segA.currentTime=x;await new Promise(r=>{if(!segA.seeking){r();return}segA.addEventListener('seeked',r,{once:true});setTimeout(r,1500)})};await seekTo(st-pre);if(Math.abs(segA.currentTime-(st-pre))>0.4)await seekTo(st-pre);if(tok!==segTok){G(1);return true}const end=Math.max(e+0.15,Math.min(e+0.45,nextStartAfter(d,s)-0.1)); /* 폰 소리 지연으로 끝이 잘리지 않게 · 다음 문장 직전까지만 */ // 폰이 소리 시작 부분을 먹지 않게: 0.5초 먼저 소리 없이 틀고 문장에서 켜요
   segPlaying=true;let wrongPos=false;
   try{const ok=await Promise.race([segA.play().then(()=>true),sleep(4000).then(()=>false)]);if(!ok){segA.pause();segPlaying=false;return false}}catch(err){segPlaying=false;return false}
@@ -945,7 +945,8 @@ async function playRange(d,s,e,mul=1){
   segPlaying=false;lastPlayEnd=performance.now();return wrongPos?false:true;
 }
 const SEGG=()=>S.segLoud==='mid'?1.0:1.8; /* 원어민 소리 키우기: 크게 1.8 / 보통 1.0 */
-(function(){const wake=()=>{try{window.__bGest=1;if(!window.__bctx){}else if(window.__bctx.state!=='running')window.__bctx.resume()}catch(e){}};['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,wake,{capture:true,passive:true}));document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&window.__bctx&&window.__bctx.state!=='running')window.__bctx.resume()}catch(e){}})})(); /* 12/8 엄마: 소리 깨우기 */
+function __kaStart(){try{if(window.__ka)return;const sr=8000,n=sr*2,b=new ArrayBuffer(44+n*2),v=new DataView(b);const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);for(let i=0;i<n;i++)v.setInt16(44+i*2,(i%2?3:-3),true);const a=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));a.loop=true;a.volume=0.02;a.play().then(()=>{window.__ka=a}).catch(()=>{})}catch(e){}} /* 12/9 엄마: 스피커 깨워 두기 */
+(function(){const wake=()=>{try{__kaStart();window.__bGest=1;if(!window.__bctx){}else if(window.__bctx.state!=='running')window.__bctx.resume()}catch(e){}};['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,wake,{capture:true,passive:true}));document.addEventListener('visibilitychange',()=>{try{if(!document.hidden&&window.__bctx&&window.__bctx.state!=='running')window.__bctx.resume()}catch(e){}})})(); /* 12/8 엄마: 소리 깨우기 */
 function stopSeg(){segTok++;segA.pause();segA.volume=1;if(window.__segG)window.__segG.gain.value=SEGG();segPlaying=false;if('speechSynthesis' in window)speechSynthesis.cancel()}
 /* 폰 음성: 영어는 en-US 목소리를 직접 골라야 삼성폰에서도 영어로 읽어요 */
 let _vs=[];function loadV(){try{_vs=speechSynthesis.getVoices()||[]}catch(e){}}if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
@@ -1541,7 +1542,7 @@ async function pvRun(){const D=pvAll(),s=pvSt(),day=pvToday();pvFixMc(day);if(da
     let _w=document.createElement('div');L.innerHTML='';L.appendChild(_w);const card=h=>{_w.querySelectorAll('.pvTC').forEach(z=>{z.style.opacity='.55'});const d=document.createElement('div');d.className='pvTC';d.innerHTML=`<div style="margin:12px 0;padding:16px;border-radius:14px;background:#fff;border:2px solid #2e7d6b;text-align:center">${h}</div>`;_w.appendChild(d);setTimeout(()=>{try{d.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return d.firstChild}; /* 12/6 엄마: 말하기 문제도 한 페이지에 쭉 */
     while(x.Q.length){if(!live())return false;const i=x.Q[0],it=D[i],first=!x.again.includes(i);H(`${x.ti} · 남은 ${x.Q.length}`);
       const c=card(`<div style="font-size:13px;color:#2e7d6b;font-weight:700;margin-bottom:10px">한글 보고 영어로 말해요</div><div style="font-size:30px;font-weight:800;margin:14px 0">${esc(it.g)}</div><div class="pvM" style="font-size:16px;min-height:24px;color:#2e7d6b">🎤 영어로 말해요…</div><div class="pvA"></div><div class="pvC"></div><button class="pvI" style="display:block;width:100%;margin-top:10px;padding:8px;border:1.5px dashed #c08a1e;border-radius:10px;background:#fffaf0;color:#a8741a;font-size:14px">🤷 모르겠어요</button>`);
-      const msg=t=>c.querySelector('.pvM').textContent=t;const showA=ok=>{const ex=ok?null:exFor(it);c._ex=ex;c.querySelector('.pvA').innerHTML=`${pvImg(it)}<div style="font-size:26px;font-weight:800;color:${ok?'#2e7d6b':'#2f5d8a'}">${ok?'⭕ ':''}${esc(it.w)} <button class="pvSay" style="border:none;background:#eef5ff;border-radius:10px;font-size:24px;padding:2px 10px;cursor:pointer">🔊</button></div>${ok?'':tipHtml(it.w)}${ex?ex.h:''}`;try{c.querySelector('.pvSay').onclick=ev=>{ev.stopPropagation();pvWord(it)}}catch(e){}}; /* 12/8 엄마: 🔊 눌러서 다시 듣기 */
+      const msg=t=>c.querySelector('.pvM').textContent=t;const showA=ok=>{const ex=ok?null:exFor(it);c._ex=ex;c.querySelector('.pvA').innerHTML=`${pvImg(it)}<div style="font-size:26px;font-weight:800;color:${ok?'#2e7d6b':'#2f5d8a'}">${ok?'⭕ ':''}${esc(it.w)} <button class="pvSay" style="border:none;background:#eef5ff;border-radius:10px;font-size:24px;padding:2px 10px;cursor:pointer">🔊</button></div>${ok?'':tipHtml(it.w)}${ex?ex.h:''}`;try{c.querySelector('.pvSay').onclick=async ev=>{ev.stopPropagation();try{if(typeof stcRec!=='undefined'&&stcRec){window.__holdRec=1;stcRec.abort();await sleep(400)}}catch(e){}window.lastRecEnd=0;await pvWord(it);window.__holdRec=0}}catch(e){}}; /* 12/8 엄마: 🔊 눌러서 다시 듣기 */
       const v=await new Promise(async res=>{let fin=false;const end=r=>{if(fin)return;fin=true;cur=null;try{if(stcRec)stcRec.abort()}catch(e){}res(r)};cur=end;c.querySelector('.pvI').onclick=()=>end('x');
         const self=why=>{if(fin)return;c.querySelector('.pvI').style.display='none';msg(why);showA(false);pvWord(it);c.querySelector('.pvC').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn ghost" data-v="v" style="margin:0;padding:9px 4px;font-size:14px">⭕ 맞게 말했어요</button><button class="btn ghost" data-v="x" style="margin:0;padding:9px 4px;font-size:14px">❌ 몰랐어요</button></div>`;c.querySelectorAll('.pvC button').forEach(b=>b.onclick=()=>end(b.dataset.v))};
         if(noMic){c.querySelector('.pvM').innerHTML='<button class="btn ghost" style="margin:0;padding:8px 14px">🤫 속으로 말하고 👀 정답 보기</button>';c.querySelector('.pvM button').onclick=()=>self('맞게 말했어요?');return}
@@ -4714,8 +4715,8 @@ async function fbFetch(force){try{if(!isKidN()||!S.ntfy||(!force&&Date.now()-FB_
   const L=tx.split('\n').filter(Boolean).map(z=>{try{return JSON.parse(z)}catch(e){return null}}).filter(m=>m&&m.event==='message'&&m.message&&re.test(m.message)).sort((a,c)=>a.time-c.time);
   const seen=b.fbSeen||[],hs=new Set();const nw=L.filter(m=>{const h=fbH(m.message);if(seen.includes(m.id)||seen.includes(h)||hs.has(h))return false;hs.add(h);return true});if(!nw.length)return; /* 11/17: 엄마 앱이 다시 보낸 같은 피드백은 한 번만 */
   const ids=nw.map(m=>m.id).concat(nw.map(m=>fbH(m.message)));if(b.fb&&b.fb.ids&&ids.every(i=>b.fb.ids.includes(i)))return;b.fb={ids,text:nw[nw.length-1].message.replace(re,'').trim()}; /* 11/18: 여러 개면 마지막 피드백만 보여 주고, 나머지는 같이 읽음 처리 */save();setTimeout(fbAuto,400)}catch(e){}}
-function fbAuto(){try{if(!isKidN()||document.getElementById('stcBox')||document.getElementById('fbBox'))return;fbGate(()=>renderAll())}catch(e){}}
-document.addEventListener('click',ev=>{try{const t=ev.target.closest&&ev.target.closest('#lsGo,#mgGo,#mcgGo,#rtGo,#pvGo,#stcGo,#fxGo,#kxGo');if(t&&isKidN()&&fbGate(()=>t.click())){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){}},true);
+function fbAuto(){return}
+document.addEventListener('click',ev=>{try{const t=ev.target.closest&&ev.target.closest('#lsGo,#mgGo,#mcgGo,#rtGo,#pvGo,#stcGo,#fxGo,#kxGo,#rdwGo,#rdqGo,#ctGo');if(t&&isKidN()&&fbGate(()=>t.click())){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){}},true);
 function fbGate(cb){try{if(document.getElementById('fbBox'))return true;const b=LB();if(!isKidN()||!b.fb||!b.fb.ids||b.fb.ids.every(i=>(b.fbSeen||[]).includes(i)))return false;fbRun(b.fb,cb);return true}catch(e){return false}}
 function fbLines(txt){const L=String(txt).split('\n'),out=[];for(let i=0;i<L.length;i++){if(!L[i].includes('✏️'))continue;let s=L[i].replace(/^.*?✏️\s*/,'').replace(/^(이렇게 써 보면 어때\?|다음엔 이렇게\s*[:：]?|고친 글\s*[:：]?|다시 써 준 글\s*[:：]?)\s*/,'').trim();
     if(!s){for(let j=i+1;j<L.length;j++){if(L[j].trim()){s=L[j].trim();break}}}if(s&&s.length>=4)out.push(s)}return out.slice(0,6)}
