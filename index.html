@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.94.2</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.94.3</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.94.2"></script>
+<script src="data1.js?v10.94.3"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2524,7 +2524,7 @@ function kidMerge(box){if(!isKidN()){if(LB().name==='나')try{kmMomBox(box)}catc
     amBox=mk(late?'#fdecea':amDn?'#f1faf0':'#fff7e0',late?'#e07b6f':amDn?'#9ccf9a':'#f0c048',`<div style="display:flex;align-items:center;font-weight:900;font-size:16.5px">🌅 오전 공부 <small style="margin-left:auto;font-size:13px;font-weight:700;color:${late?'#c0392b':amDn?'#2e7d4f':'#b7791f'}">${amDn?`✅ 끝 (${t0||now})${t0&&t0>AM_END?' · 9시 지나서':''}`:late?'⏰ 9시 지났어요':`⏰ 9시까지 · ${left}분 남음`}</small></div>${late?'<div style="font-size:12.5px;color:#c0392b;margin-top:4px">오전에 못 한 건 지금 해도 돼요 · 오늘은 다 끝내면 🐷 2,000원</div>':!amDn?'<div style="font-size:12.5px;color:#7a6a3a;margin-top:4px">말하기 없이 조용히 풀어요 · 9시 전에 끝내면 🐷 1,500원 + 오후 다 끝내면 1,500원</div>':''}`);
     pmBox=mk('#eef3ff','#9db4e8',`<div style="display:flex;align-items:center;font-weight:900;font-size:16.5px">🌙 오후 공부 <small style="margin-left:auto;font-size:13px;font-weight:700;color:#4a6fa5">${amLock?'🔒 오전 끝나면 열려요':'학교 끝나고'}</small></div>`)}
   items.forEach(it=>{if(it.d&&it.c){/* 12/5 엄마: 끝난 것도 무슨 공부인지 이름이 보이게 */const T0=(it.el.innerText||'').split('\n').map(x=>x.trim()).filter(x=>x&&!/^(✅|▶)/.test(x)&&!/완료|다시/.test(x))[0]||'';const bt=it.el.querySelector('button');const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:12px;background:#f1faf0;border:1px solid #d6ecd4;margin-top:6px;font-size:14px;color:#557';row.innerHTML=`✅ <b style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(T0)}</b> <span style="color:#8a9">끝</span>`;if(bt){bt.style.minWidth='0';bt.style.padding='4px 8px';bt.style.fontSize='12px';bt.textContent='다시';row.appendChild(bt)}/* 12/6 엄마: 끝난 줄이 두 번 보여요 → 원래 줄은 빼기 */try{it.el.remove()}catch(e){}it.el=row}if(AMO){if(it.am)amBox.appendChild(it.el);else{if(amLock&&!it.d){it.el.querySelectorAll('button').forEach(x=>{x.disabled=true;x.style.opacity='.45'});it.el.style.opacity='.75'}if(!it.am&&it.k==='mgCard'&&!it.d){const B=it.el.querySelector('b');if(B)B.textContent='🗣 입영작 말하기 (문법)'}if(!it.am&&it.k==='kr'&&!it.d){const B=it.el.querySelector('b');if(B&&!/쓰기/.test(B.textContent))B.textContent+=' · ✍️ 쓰기 남음'}pmBox.appendChild(it.el)}}else if(ref&&ref.parentElement===host)host.insertBefore(it.el,ref);else host.appendChild(it.el)});
-  try{if(AMO){const b0=LB();const miss=items.filter(it=>!it.d).length;b0.amMiss={d:today(),n:miss};amPay(b0,!!window.__coreOK)}}catch(e){}
+  try{if(AMO){const b0=LB();const miss=items.filter(it=>!it.d).length;b0.amMiss={d:today(),n:miss};amPay(b0,window.__coreOK===true&&miss===0)}}catch(e){}
   try{const K=window.__kt;const c=box.querySelector('#ktCnt');if(K&&c&&xn){const d=K[0]-dlAdj+xd,n=K[1]-(dlI?1:0)+xn;c.innerHTML=(d>=n?'🎉 오늘 공부 다 했어요! 최고예요!':`✅ 공부 ${d} / ${n}개 끝 · ${n-d}개 남았어요`)+(K[2]?` <small style="font-weight:400;color:var(--sub)">· 체크 ${K[3]}/${K[2]}</small>`:'');const bar=c.nextElementSibling&&c.nextElementSibling.querySelector('i');if(bar)bar.style.width=Math.round(d/n*100)+'%'}}catch(e){}}
 
 /* ---------- 12/10 엄마: 🌅 오전 공부 (둘 다 9시까지 · 아침엔 말하기 없는 것만) ---------- */
@@ -2540,9 +2540,13 @@ function amMoneyOk(b){if(!amOn(b))return true;return !!(b.amt&&b.amt.d===today()
 function amAdd(d,k,title,amt){const p=piggy();if(p.log.some(x=>x.d===d&&x.k===k))return false;p.sum+=amt;p.log.push({d,title,ch:0,note:'',k,amt});if(p.log.length>400)p.log=p.log.slice(-400);save();return true}
 function amSettle(b){try{const M=b.amMiss;if(!M||M.d>=today()||M.st)return;const p=piggy(),has=k=>p.log.some(x=>x.d===M.d&&x.k===k);
   if(has('am')&&!has('pm')){if(M.n<=1)amAdd(M.d,'pmx','🌙 1개만 빼고 다 함 +500',500)}else if(!has('am')&&!has('day2')&&M.n<=2)amAdd(M.d,'day1','✅ 1~2개 빼고 다 함 (오전 늦음)',1000);M.st=1;save()}catch(e){}}
-function amPay(b,allDone){try{if(window.__dOff||!isKidN())return;amSettle(b);const t=today(),p=piggy(),has=k=>p.log.some(x=>x.d===t&&x.k===k);const amOK=!!(b.amt&&b.amt.d===t&&b.amt.t<='09:05');
+function amPay(b,allDone){try{if(window.__dOff||!isKidN())return;amFix1210(b);amSettle(b);const t=today(),p=piggy(),has=k=>p.log.some(x=>x.d===t&&x.k===k);const amOK=!!(b.amt&&b.amt.d===t&&b.amt.t<='09:05');
   if(amOK&&!has('am')&&amAdd(t,'am','🌅 오전 공부 9시 전에 끝',1500))toast('🌅 오전 공부 끝! 🐷 +1,500원');
   if(allDone){if(amOK){if(!has('pm')&&amAdd(t,'pm','🌙 오후 공부 다 끝',1500))toast('🌙 오늘 공부 다 끝! 🐷 +1,500원 (오늘 3,000원)')}else if(!has('day2')&&amAdd(t,'day2','✅ 오늘 공부 다 끝 (오전 늦음)',2000))toast('✅ 오늘 공부 다 끝! 🐷 +2,000원')}}catch(e){}}
+
+/* 12/10 엄마: 아침 7시대에 '다 끝 (오전 늦음) 2,000원'이 잘못 들어갔어요 → 다 안 끝났으면 빼요 (한 번만) · 12/7~9 따로 들어간 돈도 다시 빼요 */
+function amFix1210(b){try{if(b.amf1210)return;const p=piggy(),M=b.amMiss;if(M&&M.d===today()&&M.n>0){let cut=0;p.log=p.log.filter(e=>{const x=e.d==='2026-12-10'&&(e.k==='day2'||e.k==='pm');if(x)cut+=e.amt||0;return !x});p.sum-=cut}
+  let cut2=0;p.log=p.log.filter(e=>{const x=e.d>='2026-12-07'&&e.d<'2026-12-10'&&!['day','mom','am','pm','pmx','day1','day2'].includes(e.k)&&(e.amt||0)>0&&!String(e.title||'').includes('엄마 카드')&&!String(e.title||'').includes('엄마가');if(x)cut2+=e.amt;return !x});p.sum-=cut2;b.amf1210=1;save()}catch(e){}}
 
 /* 12/8 엄마: 켜 둔 시간 말고 '실제 공부 시간' — 2분 동안 아무것도 안 누르고 소리도 안 나면 멈춤으로 봐요.
    10분 넘게 멈춰 있으면 아이 화면에 '이어서 해요' + 엄마에게 알림 (하루 3번까지) */
@@ -5808,7 +5812,7 @@ async function vcRun(done){try{koPicsLoad()}catch(e){}const st=vcSt(),t=today(),
   m.remove();idmToday(()=>{done&&done()})} /* 11/9 엄마: 오늘의 말 뒤에 🗣️ 오늘의 관용구 */
 function pigToday(){const b=LB(),t=today(),dw=new Date().getDay(),wk=dw===0||dw===6,h=new Date().getHours(),lg=piggy().log.filter(x=>x.d===t),got=k=>lg.some(x=>x.k===k),L=curList(b),rows=[];
   let o={};try{o=JSON.parse(localStorage.getItem('eng5_bridge')||'{}')[t]||{}}catch(e){}const dn=c=>!!(o[c]&&o[c].done);
-  rows.push(['✅ 오늘 앱 미션 다 끝','+2,000',got('day')]);if(0){
+  if((()=>{try{return amOn(b)}catch(e){return false}})()){rows.push(['🌅 오전 공부 9시 전에 끝','+1,500',got('am')]);rows.push(['🌙 오후까지 다 끝 (오전 늦으면 다 끝 2,000)','+1,500',got('pm')||got('day2')])}else rows.push(['✅ 오늘 앱 미션 다 끝','+2,000',got('day')]);if(0){
   if(L.includes('mh'))rows.push([`✏️ 수학 숙제${hwDL('mh')?` (${hwT('mh')} 전에)`:''}`,'+'+CHK_AMT('mh').toLocaleString(),got('mh'),!got('mh')&&hwLate('mh')]);
   if(L.includes('eh'))rows.push([`📒 영어 학원 숙제${hwDL('eh')?` (${hwT('eh')} 전에)`:''}`,'+'+CHK_AMT('eh'),got('eh'),!got('eh')&&hwLate('eh')]);else if(L.some(c=>['gw','gj','wd','rd','tbr'].includes(c)))rows.push(['📒 영어 숙제 (영어 4과정 다 하기)','+500',got('eng')]);
   
@@ -5822,7 +5826,7 @@ function pigToday(){const b=LB(),t=today(),dw=new Date().getDay(),wk=dw===0||dw=
   const sum=lg.reduce((a,x)=>a+(x.amt||0),0);
   return `<details style="margin-top:6px" ${b.pigOpen?'open':''} ontoggle="LB().pigOpen=this.open;save()"><summary style="cursor:pointer;font-weight:700;padding:6px 4px">🐷 오늘 받을 수 있는 돈 <small style="color:var(--sub);font-weight:400">· 받은 돈 +${sum.toLocaleString()}원</small></summary>
     <div style="padding:4px 6px 8px">${rows.map(([n,a,ok,miss])=>`<div style="display:flex;justify-content:space-between;padding:5px 2px;border-bottom:1px dashed var(--line,#eee);font-size:14px;${miss?'opacity:.45':''}"><span>${ok?'✅':miss?'⌛':'⬜'} ${n}</span><b style="color:${ok?'#2e7d32':'#b07a00'}">${miss?'지났어요':a}</b></div>`).join('')}
-    <div style="font-size:12px;color:var(--sub);margin-top:6px">✅ 앱 미션(공부 다 끝) 하면 하루 2,000원 · 다른 돈은 없어요 (엄마가 넣어 주는 것만)</div></div></details>`}
+    <div style="font-size:12px;color:var(--sub);margin-top:6px">평일: 🌅 9시 전 오전 끝 + 다 끝 3,000 · 1개 빠지면 2,000 · 2개 이상 빠지면 1,500 / 오전 늦음: 다 끝 2,000 · 1~2개 빠지면 1,000 · 주말은 다 끝 2,000</div></div></details>`}
 function pigBal(){const p=piggy();return p.sum-p.out}
 function pigSum(a,b){return piggy().log.filter(x=>x.d>=a&&x.d<=b).reduce((s,x)=>s+(x.amt||0),0)}
 function pigAdd(k,title,amt){if(k!=='day'&&!String(title).includes('엄마 카드'))return;if(k==='day'){amt=2000;title='✅ 오늘 앱 미션 다 끝'} /* 12/7 엄마: 하루 2,000원 하나만 */if(window.__dOff<0&&['early','enam','wkend','week','dlfull','eng','day','st3','st5'].includes(k))return; /* 어제 것은 시간·연속 보너스 없이 */if(window.__dOff>0){if(['early','enam','wkend','week','dlfull','eng'].includes(k))return;const b=LB();b.preM=b.preM||[];b.preM.push({d:today(),k,title,amt});save();return} /* 미리 한 건 돈을 내일 넣어요 */const p=piggy();p.sum+=amt;p.log.push({d:today(),title,ch:0,note:'',k,amt});if(p.log.length>400)p.log=p.log.slice(-400);save()}
