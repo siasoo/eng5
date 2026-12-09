@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.93.2</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.93.3</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.93.2"></script>
+<script src="data1.js?v10.93.3"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1987,7 +1987,7 @@ function lsRun2(day){const m=stcBox();let stop=false;const live=()=>!stop&&docum
     if(!st.s1){const c=card(`<div style="font-size:12.5px;color:#5a7a45;font-weight:700">① 문제 풀기 · 듣기 1번째</div><div style="font-size:17px;font-weight:700;margin:6px 0 10px;line-height:1.5">${esc(q[1])}</div>${q[2].map((o,j)=>`<button class="btn ghost lsO" data-j="${j}" style="display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;font-size:16px">${'①②③④⑤'[j]} ${esc(o)}</button>`).join('')}<button class="btn ghost lsR" style="width:100%;margin-top:4px">🔁 한 번 더 듣기</button>`);
       c.querySelector('.lsR').onclick=()=>play(q[4]);play(q[4]);
       const j=await new Promise(r=>c.querySelectorAll('.lsO').forEach(b=>b.onclick=()=>r(+b.dataset.j)));if(!live())return;try{stopSeg()}catch(e){}
-      const ok=j===q[3];c.querySelectorAll('.lsO').forEach(b=>{b.disabled=true;const k=+b.dataset.j;if(k===q[3]){b.style.background='#e6f4ef';b.style.borderColor='#2e7d4f'}else if(k===j){b.style.background='#fdeaea';b.style.borderColor='#c0392b'}else b.style.opacity='.45'});
+      const ok=j===q[3];try{alog('🎧 듣기 문제',q[1],q[2][j],q[2][q[3]],ok)}catch(e){}c.querySelectorAll('.lsO').forEach(b=>{b.disabled=true;const k=+b.dataset.j;if(k===q[3]){b.style.background='#e6f4ef';b.style.borderColor='#2e7d4f'}else if(k===j){b.style.background='#fdeaea';b.style.borderColor='#c0392b'}else b.style.opacity='.45'});
       c.insertAdjacentHTML('beforeend',`<div style="font-weight:800;margin-top:6px;color:${ok?'#2e7d4f':'#c0392b'}">${ok?'⭕ 맞았어요!':'❌ 정답 '+'①②③④⑤'[q[3]]+' — 이제 대화를 한 문장씩 들어 봐요'}</div>`);
       st.s1=1;st.ok=ok?1:0;save();await sleep(900);fade(c)}
     res.qn++;if(st.ok)res.q++;
@@ -2057,7 +2057,7 @@ function lsRun(day,D){const m=stcBox();let stop=false;const close=()=>{stop=true
       c.querySelector('.lsR').onclick=()=>lsPlay(Q[i][4]);
       c.querySelectorAll('.lsO').forEach(b=>b.onclick=()=>{if(c.dataset.dn)return;c.dataset.dn=1;try{stopSeg()}catch(e){}day.ans[i]=+b.dataset.j;day.i=i+1;save();b.style.background='#e6f0ff';b.style.borderColor='#3f6fb6';c.querySelectorAll('.lsO').forEach(x=>x.disabled=true);c.style.borderColor='#d9e6d0';setTimeout(()=>go(i+1),500)})};
     go(n0)};
-  const grade=()=>{const Q=D.q;let ok=0;const W=[];Q.forEach((q,i)=>{if(day.ans[i]===q[3])ok++;else W.push(i)});day.tsc=`문제 ${ok}/${Q.length}`;day.wq=W.map(i=>Q[i][5]).join(', ');if(!day.ph){day.ph=1;day.i=0;day.ok={};save()}
+  const grade=()=>{const Q=D.q;let ok=0;const W=[];Q.forEach((q,i)=>{if(day.ans[i]===q[3])ok++;else W.push(i);if(!day.alg)try{alog('🎧 마더텅 문제',q[5]+'번 · '+q[1],day.ans[i]!=null?q[2][day.ans[i]]:'(안 풂)',q[2][q[3]],day.ans[i]===q[3])}catch(e){}});day.alg=1;day.tsc=`문제 ${ok}/${Q.length}`;day.wq=W.map(i=>Q[i][5]).join(', ');if(!day.ph){day.ph=1;day.i=0;day.ok={};save()}
     const g=card(`<div style="text-align:center"><div style="font-size:36px">${ok===Q.length?'🎉':ok>=Q.length*0.7?'👍':'💪'}</div><h3 style="margin:2px 0">채점: ${ok} / ${Q.length}</h3><div style="color:#557;font-size:14px">${W.length?'틀린 문제는 다시 듣고 정답을 확인해요':'다 맞았어요!'}</div></div>${W.map(i=>{const q=Q[i];return `<div style="border-top:1px dashed #ddd;padding:8px 0"><div style="font-size:12.5px;color:#999">${esc(q[5])}번 · ${esc(q[0])}</div><div style="font-size:15px;margin:4px 0">${esc(q[1])}</div><div style="color:#c0392b">✗ 내 답: ${day.ans[i]!=null?'①②③④⑤'[day.ans[i]]+' '+esc(q[2][day.ans[i]]):'-'}</div><div style="color:#2e7d32;font-weight:700">⭕ 정답: ${'①②③④⑤'[q[3]]} ${esc(q[2][q[3]])}</div><button class="btn ghost" data-r="${i}" style="margin-top:6px;padding:6px 10px">🔁 다시 듣기</button>${lsScr(q,true)}</div>`}).join('')}${Q.some(q=>q[6])&&Q.length>W.length?`<div style="border-top:1px dashed #ddd;padding:8px 0 2px;font-size:13px;color:#557">⭕ 맞힌 문제도 대본·해석을 볼 수 있어요</div>${Q.map((q,i)=>W.includes(i)?'':`<div style="padding:4px 0"><span style="font-size:13.5px;color:#2e7d32">⭕ ${esc(q[5])}번 · ${esc(q[0])}</span>${lsScr(q,false)}</div>`).join('')}`:''}`,true);
     g.querySelectorAll('.lsSb').forEach(b=>b.onclick=()=>{const t=b.nextElementSibling;t.style.display=t.style.display==='none'?'':'none';b.textContent=t.style.display==='none'?'📜 대본·해석 보기':'📜 접기'});
     g.querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>lsPlay(Q[+b.dataset.r][4]));sc(g);
@@ -2091,7 +2091,7 @@ function lsRun(day,D){const m=stcBox();let stop=false;const close=()=>{stop=true
           day.i=i+1;save();(async()=>{try{await lsPlay(x[2])}catch(e){}await new Promise(r=>setTimeout(r,good.every(Boolean)?1800:2500)); /* 12/6 엄마: 뜻을 읽을 시간 */c.style.borderColor='#d9e6d0';go(i+1)})()}
         else{if(c.querySelector('.lsCh')){/* 12/6 엄마: 민채 — 고르기에서 틀리면 한 번은 직접 써 보기 */c.querySelectorAll('.lsCh').forEach(r=>r.remove());I2.forEach((e,j)=>{if(good[j]){e.disabled=true;return}e.value='';e.readOnly=false;e.style.color='';e.style.borderBottomColor='#c0392b'});c.querySelector('.lsM').textContent='🔁 다시 듣고 빨간 칸에 직접 써 봐요';lsPlay(x[2]);const f=I2.find((e,j)=>!good[j]);if(f)setTimeout(()=>f.focus(),300)}else c.querySelector('.lsM').textContent='🔁 다시 듣고 빨간 칸을 고쳐 봐요'}}};
     go(n0)};
-  const dend=(X,mini)=>{const ok=X.filter((x,i)=>(day.ok||{})[i]).length;res.push(`${mini?'틀린 문제 받아쓰기':'받아쓰기'} ${ok}/${X.length}`);day.wd=X.filter((x,i)=>!(day.ok||{})[i]).map(x=>x[0]).join(' / ');finish()};
+  const dend=(X,mini)=>{const ok=X.filter((x,i)=>(day.ok||{})[i]).length;if(!day.dlg){day.dlg=1;X.forEach((x,i)=>{try{alog('🎧 받아쓰기',x[0],(day.ok||{})[i]?'':'(못 씀)',x[0],!!(day.ok||{})[i])}catch(e){}})}res.push(`${mini?'틀린 문제 받아쓰기':'받아쓰기'} ${ok}/${X.length}`);day.wd=X.filter((x,i)=>!(day.ok||{})[i]).map(x=>x[0]).join(' / ');finish()};
   if(D.q&&!day.ph)test();else if(D.q&&day.ph&&!D.d){grade()}else if(D.d)dict();else finish()}
 /* 12/6 엄마: 민지가 따라 안 하고 기다렸다가 넘겨요 → 실제로 그 문장을 말해야 넘어가요
    들린 말이 문장과 조금이라도 맞아야(민지 40% · 민채 25%) ⭕ · 아니면 다시 듣고 다시 (3번까지) · 3번 다 못 하면 넘어가되 엄마 알림에 '안 따라함'으로 */
@@ -2303,15 +2303,15 @@ async function rt2Run(P,day){RTB=(P&&P.b)||2;const s=rtSt(),m=stcBox();let stop=
     /* d) 문장 요약 */
     if(SM&&SM.s&&SM.s[k]){const Q=SM.s[k],ops=shuffle([0,1,2,3]),WHY=['','반만 맞아요 — 핵심 하나가 빠졌어요','글에 없는 말이에요','뜻이 반대예요'];const gone=new Set();
       await new Promise(res=>{const draw=msg=>{H.innerHTML=head+box(`<div style="font-family:Georgia,serif">${esc(x[0])}</div><div style="color:#666;font-size:13px">${esc(x[1])}</div>`)+box('📝 <b>이 문장을 짧게 줄이면?</b> <span style="color:#888;font-size:12.5px">(낱말 2~4개 메모)</span>')+ops.map(o=>`<button class="btn ghost" data-o="${o}" style="display:block;width:100%;text-align:left;margin:5px 0 0;font-size:15px;${gone.has(o)?'opacity:.35;text-decoration:line-through':''}" ${gone.has(o)?'disabled':''}>${esc(Q[o])}</button>`).join('')+(msg||'')+box(`<b>📒 모은 요약</b><br>${Object.keys(NT).map(Number).sort((p,q)=>p-q).map(j=>`${j+1}. ${esc(NT[j])}`).join('<br>')||'<span style="color:#999">아직 없어요</span>'}`,'#fffdf5');
-          H.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const o=+e.dataset.o;if(o===0){NT[k]=Q[0];save();res();return}bad=true;gone.add(o);draw(box(`❌ ${WHY[o]}`,'#fdecea'))})};draw()});if(!live())return}
-    if(bad)miss(k);day.k=k+1;save()}
+          H.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const o=+e.dataset.o;if(o===0){NT[k]=Q[0];save();res();return}try{alog('📖 리딩튜터 문장 요약',x[0],String(Q[o]||''),String(Q[0]||''),false)}catch(e){}bad=true;gone.add(o);draw(box(`❌ ${WHY[o]}`,'#fdecea'))})};draw()});if(!live())return}
+    try{alog('📖 리딩튜터 문장',x[0],bad?'(끊기·주어 동사·해석·요약 중 틀림)':'',x[1],!bad)}catch(e){}if(bad)miss(k);day.k=k+1;save()}
   if(!live())return;
   try{await rgRtPost(P,day,H,live)}catch(e){console.log('rgRtPost',e)}if(!live())return; /* 12/9 엄마: 리딩 뒤 틀린 것 다시 */
   if(day.h===0){day.done=true;save();rtSend(`📖 ${LB().name} 영어 독해 ${P.id} 앞부분 끝`,`문장 ${a+1}~${b} · 틀린 문장 ${s.wr.filter(w=>w.id===P.id).length}개`);H.innerHTML=box('<div style="text-align:center;font-size:40px">🎉</div><div style="text-align:center;font-weight:800;font-size:18px">오늘 독해 끝!</div><div style="text-align:center;color:#666">내일은 뒷부분 + 전체 요약</div>')+btn('rtX','닫기');H.querySelector('#rtX').onclick=close;return}
   /* 뒷부분 날: 모은 요약 → 전체 요약 */
   {const sumOK=SM&&SM.all;const ans=sumOK?SM.all[0]:P.sum;const ops=sumOK?[[ans,'']].concat(SM.all[1]):[[ans,'']].concat(shuffle(rtAll().filter(y=>y.id!==P.id&&y.sum)).slice(0,3).map(y=>[y.sum,'다른 글의 요약이에요']));const ord=shuffle(ops.map((_,i)=>i));const gone=new Set();
     await new Promise(res=>{const draw=msg=>{H.innerHTML=box(`<b>📒 내가 모은 문장 요약</b><div style="font-size:13.5px;margin-top:4px">${P.s.map((_,j)=>NT[j]?`${j+1}. ${esc(NT[j])}`:'').filter(Boolean).join('<br>')||'—'}</div>`,'#fffdf5')+box('<b>글 전체를 가장 잘 요약한 것은?</b> <span style="color:#888;font-size:12.5px">뼈대(주제·이유·결론)를 찾아요</span>')+ord.map(o=>`<button class="btn ghost" data-o="${o}" style="display:block;width:100%;text-align:left;margin:6px 0 0;font-size:14.5px;line-height:1.5;white-space:normal;${gone.has(o)?'opacity:.35;text-decoration:line-through':''}" ${gone.has(o)?'disabled':''}>${esc(ops[o][0])}</button>`).join('')+(msg||'');
-      H.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const o=+e.dataset.o;if(o===0){res();return}gone.add(o);s.sumWr=(s.sumWr||0)+1;draw(box(`❌ ${esc(ops[o][1])}`,'#fdecea'))})};draw()});if(!live())return;
+      H.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const o=+e.dataset.o;if(o===0){res();return}try{alog('📖 리딩튜터 전체 요약',P.id+' 글 전체 요약',ops[o][0],ans,false)}catch(e){}gone.add(o);s.sumWr=(s.sumWr||0)+1;draw(box(`❌ ${esc(ops[o][1])}`,'#fdecea'))})};draw()});if(!live())return;
     H.innerHTML=box(`⭕ <b>전체 요약</b><br>${esc(ans)}`,'#eaf7ec')+box('🦴 좋은 요약 = 글의 질문에 답 · 이유 다 있음 · 세부(숫자·이름)는 빼기 · 글에 없는 말 없음','#f7f9ff')+box('📘 <b>이제 책에서 문제 4개를 풀어요</b><br><span style="color:#666;font-size:13px">다 풀면 아래 버튼</span>')+btn('rtB','✅ 책 문제 다 풀었어요');await wait('rtB');if(!live())return}
   day.done=true;s.i=day.i+1;s.log.push({d:day.d,id:P.id});save();rtSend(`📖 ${LB().name} 영어 독해 ${P.id} 끝`,`틀린 문장 ${s.wr.filter(w=>w.id===P.id).length}개 · 책 문제까지 다 했어요`);
   H.innerHTML=box('<div style="text-align:center;font-size:40px">🎉</div><div style="text-align:center;font-weight:800;font-size:18px">오늘 독해 끝!</div><div style="text-align:center;color:#666">틀린 문장은 토요일 프린트에 들어가요</div>')+btn('rtX','닫기');H.querySelector('#rtX').onclick=close}
@@ -3120,7 +3120,7 @@ function kxRun(next){const m=stcBox();let stop=false;const live=()=>!stop&&docum
           if(a===null){sayOk=true;SY.innerHTML='';break}const b=Math.max(0,...(a||[]).map(sim));if(b>=thr){sayOk=true;SY.innerHTML='<span style="color:#2e7d4f">⭕ 잘 들었어요! 이제 뜻을 골라요</span>';break}SY.innerHTML='<span style="color:#c27a12">🎧 들린 말: '+esc((a&&a[0])||'(안 들렸어요)')+'</span>';await sleep(900)}
         if(!sayOk)SY.innerHTML='<span style="color:#c27a12">🙉 잘 안 들렸어요 → 공부 목록에 넣어요 · 뜻도 골라 봐요</span>';c.querySelector('.kxOW').style.display=''}
       const pickJ=await new Promise(res=>c.querySelectorAll('.kxO').forEach(b=>b.onclick=()=>res(+b.dataset.j)));if(!live())return;
-      const ok=pickJ===i&&sayOk;c.querySelectorAll('.kxO').forEach(b=>{b.disabled=true;const j=+b.dataset.j;if(j===i){b.style.background='#e6f4ef';b.style.borderColor='#2e7d4f'}else if(j===pickJ){b.style.background='#fdeaea';b.style.borderColor='#c0392b'}else b.style.opacity='.45'});
+      const ok=pickJ===i&&sayOk;try{const ot=j=>{const b=c.querySelector('.kxO[data-j="'+j+'"]');return b?b.textContent.trim():''};alog('🎧 듣기 테스트',x.e,ot(pickJ)+(sayOk?'':' (따라 말하기 안 됨)'),ot(i),ok)}catch(e){}c.querySelectorAll('.kxO').forEach(b=>{b.disabled=true;const j=+b.dataset.j;if(j===i){b.style.background='#e6f4ef';b.style.borderColor='#2e7d4f'}else if(j===pickJ){b.style.background='#fdeaea';b.style.borderColor='#c0392b'}else b.style.opacity='.45'});
       c.querySelector('.kxR').innerHTML=`<div style="text-align:center;margin-top:6px">${big(x)}<div style="margin-top:6px;font-weight:800;color:${ok?'#2e7d4f':'#c27a12'}">${ok?'⭕ 아는 표현이에요 → 공부에서 빠져요':'📚 공부 목록에 넣었어요'}</div></div>`;
       s.tr[i]=ok?1:0;s.ti=Math.max(s.ti,i+1);if(ok)day.ok++;day.ti++;save();
       /* 12/6 엄마: 테스트도 듣기 공부 — 같은 문장을 다른 성우로 + 같은 패턴 문장 하나 더 */
@@ -5229,7 +5229,7 @@ function scRun(done,K='sc'){const SC=scD(K),st=scSt(K),t=today(),dn=dnumT(t),m=d
   const hz=w=>w[1]&&w[2]?`<div style="display:flex;justify-content:center;gap:6px;margin-top:8px;flex-wrap:wrap">${[...w[1]].map((c,i)=>`<div style="border:1px solid #c9dff0;background:#fff;border-radius:10px;padding:3px 8px;min-width:50px;text-align:center"><div style="font-family:serif;font-size:24px;font-weight:900;color:#1e4b6e">${c}</div><div style="font-size:12px;color:#557">${esc(w[2].split('·')[i]||'')}</div></div>`).join('')}</div>`:'';
   const quiz=(L,title,after)=>{let i=0;const one=()=>{if(i>=L.length)return after();const [n,k,tag]=L[i],q=SC[n].q[k],ops=q[1].map((o,j)=>[o,j]);const sh=shuffle(ops);
       box.innerHTML=head(`${title} ${i+1}/${L.length}${tag==='re'?' · 🔁 전에 틀린 문제':''}`)+`<div style="background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 4px rgba(0,0,0,.08)"><div style="font-size:19px;font-weight:800;line-height:1.5">${esc(q[0])}</div>${q[4]?`<div style="margin:8px auto 2px;max-width:260px">${q[4]}</div>`:''}${sh.map(([o,j])=>`<button class="btn ghost" data-sq="${j}" style="display:block;width:100%;text-align:left;margin-top:8px;font-size:16px;padding:12px;background:#fff;color:#2b2b2b">${esc(o)}</button>`).join('')}<div id="sqR"></div></div>`;bx();qWait(box,'[data-sq]',3000);
-      box.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{if($('sqN'))return;const right=+b.dataset.sq===q[2],key=n+'-'+k;tot++;if(right)ok++;if(tag==='re')rv++;
+      box.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{if($('sqN'))return;const right=+b.dataset.sq===q[2],key=n+'-'+k;tot++;try{alog('🔬 과학·사회',q[0],q[1][+b.dataset.sq],q[1][q[2]],right)}catch(e){}if(right)ok++;if(tag==='re')rv++;
         box.querySelectorAll('[data-sq]').forEach(c=>{c.disabled=true;if(+c.dataset.sq===q[2])c.style.background='#d8f0dc';else if(c===b)c.style.background='#f8d7d4'});
         if(right){if(tag==='re'){const w=st.wr[key];if(w!=null){st.ws=st.ws||{};st.ws[key]=(st.ws[key]||0)+1;if(st.ws[key]>=2)delete st.wr[key];else st.wr[key]=dn+7}}}else{st.wr[key]=dn+1;st.ws=st.ws||{};st.ws[key]=0}save();
         $('sqR').innerHTML=`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:${right?'#eaf7ec':'#fdecea'}"><b>${right?'⭕ 딩동댕!':'❌ 정답: '+esc(q[1][q[2]])}</b><div style="font-size:14px;margin-top:4px">💡 ${esc(q[3])}</div>${right?'':'<div style="font-size:13px;color:#888;margin-top:4px">내일 다시 나와요</div>'}</div><button class="btn green" id="sqN" style="width:100%;margin-top:10px">다음 ▶</button>`;$('sqN').onclick=()=>{i++;one()}})};one()};
@@ -5281,7 +5281,7 @@ async function khRun(done){const st=khSt(),t=today(),dn=dnumT(t),m=document.crea
   const bindX=()=>{const x=$('khX');if(x)x.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}m.remove();done&&done()}};
   const quiz=(x,qi,sub)=>new Promise(res=>{const [qq,opts,ai,ex]=x.q[qi],ord=shuffle([0,1,2,3]);
     box.innerHTML=head(sub)+khEraBar(x)+`<div style="font-size:14px;color:#c0392b;font-weight:700">${esc(x.t)}</div><div style="font-size:19px;font-weight:800;margin:8px 0 10px;line-height:1.45">${esc(qq)}</div>`+ord.map(j=>`<button class="btn ghost" data-ko="${j}" style="display:block;width:100%;text-align:left;margin-top:8px;font-size:16px;padding:12px;background:#fff;color:#2b2b2b">${esc(opts[j])}</button>`).join('')+'<div id="khR"></div>';bindX();qWait(box,'[data-ko]',3000);
-    box.querySelectorAll('[data-ko]').forEach(b=>b.onclick=()=>{const j=+b.dataset.ko,ok=j===ai;box.querySelectorAll('[data-ko]').forEach(c=>{c.disabled=true;const k=+c.dataset.ko;if(k===ai)c.style.background='#d8f0dc';else if(k===j)c.style.background='#f8d7d4'});
+    box.querySelectorAll('[data-ko]').forEach(b=>b.onclick=()=>{const j=+b.dataset.ko,ok=j===ai;try{alog('🏛️ 한국사',qq,opts[j],opts[ai],ok)}catch(e){}box.querySelectorAll('[data-ko]').forEach(c=>{c.disabled=true;const k=+c.dataset.ko;if(k===ai)c.style.background='#d8f0dc';else if(k===j)c.style.background='#f8d7d4'});
       $('khR').innerHTML=`<div style="margin-top:12px;padding:12px;border-radius:12px;background:${ok?'#eaf7ec':'#fdecea'};line-height:1.5"><b>${ok?'⭕ 맞았어요!':'❌ 정답: '+esc(opts[ai])}</b><div style="margin-top:4px">${esc(ex)}</div></div><button class="btn green" id="khN" style="width:100%;margin-top:10px">다음 ▶</button>`;$('khN').onclick=()=>res(ok)})});
   /* 1) 어제 틀린 문제 */
   st.ws=st.ws||{};st.rs=st.rs||{};const wrong=k=>{st.wr=st.wr||{};st.wr[k]=dn+1;st.ws[k]=0}; /* 11/9 엄마: 틀린 문제 → 다음 날 → 일주일 뒤 (두 번 연속 맞히면 끝) */
