@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.94.3</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.94.4</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.94.3"></script>
+<script src="data1.js?v10.94.4"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1316,7 +1316,7 @@ function wdPlus(d){try{if(!d||!d.units)return d;const p=JSON.parse($('wdplusjson
    결과: 🗣 말함 → 5회독(스펠링)만 · 🎧 고르기 맞음 → 3회독부터 · 🎧도 틀림 → 1회독부터 / 오늘의 말 맞힌 건 빼고 틀린 것만 다시 공부 */
 const stcJ=id=>{try{if(window.__J&&window.__J[id]!==undefined)return JSON.parse(JSON.stringify(window.__J[id]));const el=document.getElementById(id);return el?JSON.parse(el.textContent):null}catch(e){return null}};
 let STCA=null,GDX=null,STCM=null;const stcAll=()=>{if(!STCA){const v=stcJ('stcjson');if(!v)return {};STCA=v}return STCA};
-const gdxAll=()=>GDX||(GDX=stcJ('gdxjson'))||{u1:[],u2:[],mc:[]};const stcMed=w=>{if(!STCM)STCM=stcJ('stcmedia')||{};return STCM[String(w).toLowerCase()]||null};
+const gdxAll=()=>((GDX&&(Array.isArray(GDX)?GDX.length:Object.keys(GDX).length))?GDX:null)||(GDX=stcJ('gdxjson'))||{u1:[],u2:[],mc:[]};const stcMed=w=>{if(!STCM||!(Array.isArray(STCM)?STCM.length:Object.keys(STCM).length))STCM=stcJ('stcmedia')||{};return STCM[String(w).toLowerCase()]||null};
 const STC_PLAN={'민지':[['psG','📙 필수 중 기본과 겹치는 단어']]}; /* 12/5 엄마: 숙어는 단어 1회독에서 같이 */ // 11/29: 민지는 초등·중학 기본 테스트 안 함 (기본은 바로 스펠링) · 11/29 저녁 엄마: 중학 필수도 테스트 안 함 (102개 중 95개 모름 → 다녀와서 1회독부터)
 const KO_PLAN={'민채':[['kv','💬 오늘의 말']],'민지':[['kv','💬 오늘의 말']]};
 const OPT_PLAN=[['ky','📘 교과어휘'],['kg','🗨 관용어'],['ks','📜 속담'],['kx','🔬 과학·사회·한국사']]; /* 11/29 엄마: ➕ 더 하기 (선택) — 공부방에서 오늘의 말과 겹치는 건 뺌 */
@@ -1424,17 +1424,17 @@ function stcHear(){return new Promise(res=>{let r;try{r=new SR()}catch(e){return
 const stcNorm=x=>String(x||'').toLowerCase().replace(/one's|[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const stcHit=(w,alts)=>{const W=stcNorm(w.replace(/\[.*?\]/g,'')),pat=/\b[AB]\b|-ing|one's|oneself|\(/.test(w)?w.replace(/\(.*?\)|\[.*?\]/g,' ').replace(/\b[AB]\b|-ing|one's|oneself/g,' ').toLowerCase().replace(/[^a-z ]/g,' ').split(/\s+/).filter(Boolean):null;
   return (alts||[]).some(a=>{const n=stcNorm(a);if(pat){const t=n.split(' ');let k=0;for(const x of t)if(k<pat.length&&x===pat[k])k++;return k===pat.length}return n===W||(' '+n+' ').includes(' '+W+' ')})};
-let PVPRM=null,PVSM=null;const pvPr=w=>{try{if(!PVSM)PVSM=stcJ('stcmedia')||{};const m=PVSM[w]||PVSM[String(w).toLowerCase()];if(m&&m[1])return m[1];if(!PVPRM)PVPRM=stcJ('prjson')||{}}catch(e){PVPRM=PVPRM||{}}return (PVPRM||{})[w]||''};
+let PVPRM=null,PVSM=null;const pvPr=w=>{try{if(!PVSM||!(Array.isArray(PVSM)?PVSM.length:Object.keys(PVSM).length))PVSM=stcJ('stcmedia')||{};const m=PVSM[w]||PVSM[String(w).toLowerCase()];if(m&&m[1])return m[1];if(!PVPRM||!(Array.isArray(PVPRM)?PVPRM.length:Object.keys(PVPRM).length))PVPRM=stcJ('prjson')||{}}catch(e){PVPRM=PVPRM||{}}return (PVPRM||{})[w]||''};
 /* 🎯 시험 포인트 (wait for, go home 등) — 민지·민채 공통 */
-let TIPS=null;const tipGet=w=>{if(!TIPS)TIPS=stcJ('tipsj')||{};const k=String(w||'').toLowerCase().trim();return TIPS[k]||null};
-let IMPJ=null;const impGet=w=>{if(!IMPJ)IMPJ=stcJ('impj')||{};const k=String(w||'').toLowerCase().trim();return IMPJ[k]||IMPJ[k.replace(/\[.*?\]|\(.*?\)/g,'').trim()]||0};
+let TIPS=null;const tipGet=w=>{if(!TIPS||!(Array.isArray(TIPS)?TIPS.length:Object.keys(TIPS).length))TIPS=stcJ('tipsj')||{};const k=String(w||'').toLowerCase().trim();return TIPS[k]||null};
+let IMPJ=null;const impGet=w=>{if(!IMPJ||!(Array.isArray(IMPJ)?IMPJ.length:Object.keys(IMPJ).length))IMPJ=stcJ('impj')||{};const k=String(w||'').toLowerCase().trim();return IMPJ[k]||IMPJ[k.replace(/\[.*?\]|\(.*?\)/g,'').trim()]||0};
 const impHtml=w=>{const n=impGet(w);return n>=2?`<div style="margin-top:8px;font-size:14.5px;color:#9a6a00;font-weight:700">${n>=3?'★★★':'★★'} 중요 단어 · 단어책 ${n}권에 나와요</div>`:''};
 const tipHtml=w=>impHtml(w)+_tipBox(w);const _tipBox=w=>{const t=tipGet(w);return t?`<div class="tipB" style="margin-top:10px;padding:9px 12px;border-radius:12px;background:#fff0f3;border:2px solid #e8899c;color:#8a2c40;font-size:15.5px;line-height:1.55;text-align:left">🎯 <b>시험 포인트</b><br>${esc(t)}</div>`:''};
 /* ---------- 🔤 민지 중학 필수 1회독 (12/7~) — 11/30 새벽 엄마
    매일: ⚡ 어제 단어 빠른 확인(한→영 말하기) → 오늘 30개 (10개씩: 배우기 → 한→영 말하기 테스트) → 🔊 틀린 단어 따라 읽기
    7번째 날마다 📅 주간 테스트(그 주 단어 전부) · 15·29…번째 날엔 🔁 누적 테스트 50개 */
 let PVD=null,PVM=null,PVP=null;const pvMc=()=>{try{return LB().name==='민채'}catch(e){return false}};
-const pvAll=()=>pvMc()?(PVM&&PVM.length?PVM:(PVM=pvBuildMc())):(PVD||(PVD=stcJ('pvjson')||[]));
+const pvAll=()=>pvMc()?(PVM&&PVM.length?PVM:(PVM=pvBuildMc())):(((PVD&&(Array.isArray(PVD)?PVD.length:Object.keys(PVD).length))?PVD:null)||(PVD=stcJ('pvjson')||[]));
 /* 12/4 엄마: 민채도 민지처럼 1회독 — 초등 Starter → 중학 기본 (그림·원어민 소리·예문) */
 function pvBuildMc(){const out=[],seen=new Set();const PK=new Set((stcJ('pvpicn')||{}).k||[]);try{for(const [k,lv] of [['st','st'],['gbN','gb']]){const D=stcSet(k);if(!D)continue;for(const i of D.o){const w=D.w[i],n=stcNw(w);if(seen.has(n))continue;seen.add(n);const M=stcMed(w)||[],L=wxGet(w)||[];const it={w,g:D.g[i],lv,gd:M[0]||'',a:M[2]?[M[2],M[3],M[4]]:null};if(!it.gd&&PK.has(w))it.p=w;if(L.length){it.e=L[0][0];it.k=L[0][1];it.xa=L[0][2];it.x=L.slice(1)}out.push(it)}}}catch(e){}return out}const pvPic=k=>{if(!PVP)PVP={};try{const e=SCP&&SCP['en:'+String(k).toLowerCase()];if(e&&!PVP[k])return [].concat(e)[0]}catch(x){}if(!PVP[k])pvPicsLoad();return PVP[k]||''};
 /* 12/3 엄마: 그림은 앱 사이트의 pv_pics_1.json … 에서 한 번만 받아 기기에 저장 (음원처럼) */
@@ -1479,7 +1479,7 @@ const pvToday0=()=>{const s=pvSt();if(!s.day||s.day.d!==today()){if(s.day&&!s.da
 const pvMark=(e,w)=>{const base=String(w).replace(/one's|oneself/g,'').trim().split(/\s+/).sort((x,y)=>y.length-x.length)[0]||w;const st=base.slice(0,Math.max(3,base.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return esc(e).replace(new RegExp('\\b('+st+'[a-z]*)','i'),'<mark style="background:#fff1b8;border-radius:4px;padding:0 2px">$1</mark>')};
 let PVPK=null;const pvPK=w=>{try{if(SCP&&SCP['en:'+String(w).toLowerCase()])return true;if(!SCP)scPicsLoad()}catch(e){}if(!PVPK)PVPK=new Set((stcJ('pvpicn')||{}).k||[]);return PVPK.has(w)};
 const pvImg=it=>{if(it&&!it.p&&!it.gd&&pvPK(it.w))it.p=it.w;return pvImg0(it)};const pvImg0=it=>it.p?`<img data-pk="${it.p}" ${pvPic(it.p)?`src="${pvPic(it.p)}"`:''} alt="" style="max-width:220px;width:62%;border-radius:14px;display:block;margin:0 auto 8px">`:(it.gd?stcImg(it.gd).replace('max-width:170px;max-height:120px','max-width:220px;max-height:180px'):'');
-let PXSZ=null;const pxKey=(n,sz)=>{if(!PXSZ)PXSZ=stcJ('pxsz')||{};const m=String(n||'').match(/중등필수_DAY_(\d\d)\.mp3$/);if(m)return 'I:PX'+m[1];const d=PXSZ[String(sz)];return d?'I:PX'+String(d).padStart(2,'0'):null};
+let PXSZ=null;const pxKey=(n,sz)=>{if(!PXSZ||!(Array.isArray(PXSZ)?PXSZ.length:Object.keys(PXSZ).length))PXSZ=stcJ('pxsz')||{};const m=String(n||'').match(/중등필수_DAY_(\d\d)\.mp3$/);if(m)return 'I:PX'+m[1];const d=PXSZ[String(sz)];return d?'I:PX'+String(d).padStart(2,'0'):null};
 const pxK=d=>{if(typeof d==='string'&&d.startsWith('tbr:')){const n=d.slice(4),k='I:TB_'+n;try{if(!AUTOURL.has(k))AUTOURL.set(k,n)}catch(e){}return k}if(d==='C'){try{if(!AUTOURL.has('I:PXC'))AUTOURL.set('I:PXC','pv_audio3.mp3')}catch(e){}return 'I:PXC'}if(/^[DE]\d$/.test(String(d))){const K='I:PX'+d;try{if(!AUTOURL.has(K))AUTOURL.set(K,'pv_audio'+(d[0]==='D'?4:5)+'_'+d[1]+'.mp3')}catch(e){}return K} /* 12/3: GitHub 25MB 한도 → 조각 파일 */if(d==='D'){try{if(!AUTOURL.has('I:PXD'))AUTOURL.set('I:PXD','pv_audio4.mp3')}catch(e){}return 'I:PXD'}if(d==='E'){try{if(!AUTOURL.has('I:PXE'))AUTOURL.set('I:PXE','pv_audio5.mp3')}catch(e){}return 'I:PXE'}if(d===1){try{if(!AUTOURL.has('I:PXB'))AUTOURL.set('I:PXB','pv_audio2.mp3')}catch(e){}return 'I:PXB'}if(d===0){try{if(!AUTOURL.has('I:PXA'))AUTOURL.set('I:PXA','pv_audio.mp3')}catch(e){}return 'I:PXA'}return 'I:PX'+String(d).padStart(2,'0')}; /* 깃허브에 올린 pv_audio.mp3 하나 (단어+예문 원어민) */
 async function pvEx(it){try{if(it.xa){const r=await playRange(pxK(it.xa[0]),it.xa[1],it.xa[2]);if(r!==false)return}}catch(e){}} /* 원어민 음성만 — 폰 음성 안 씀 */
 /* 12/3 엄마: 단어마다 예문 최대 3개 — 1회독 1번째, 2회독 2번째 … · 🔁 다른 예문으로 전부 */
@@ -1564,7 +1564,7 @@ async function pvRun(){const D=pvAll(),s=pvSt(),day=pvToday();pvFixMc(day);if(da
   card(`<div style="font-size:46px">🎉</div><h2 style="margin:6px 0">오늘 단어 끝!</h2><div style="font-size:16px;line-height:1.8">${sc}</div><div style="margin-top:6px;color:#66736d">${s.pos}/${pvTot()} 단어 · 내일은 오늘 단어 빠른 확인부터!</div><button class="btn" id="stcX" style="width:100%;margin-top:12px">닫기</button>`);m.querySelector('#stcX').onclick=close}
 
 /* 12/3 엄마: 민채 초등 Starter·중학 기본 단어도 예문 (원어민) — 단어 듣고 따라 말하기 다음에 · 처음 1번째, 다시 배울 때 2번째 … */
-let WX=null;const wxAll=()=>{if(!WX)WX=stcJ('wxjson')||{};return WX};
+let WX=null;const wxAll=()=>{if(!WX||!(Array.isArray(WX)?WX.length:Object.keys(WX).length))WX=stcJ('wxjson')||{};return WX};
 const wxGet=w=>{const k=String(w||'').toLowerCase().trim();return wxAll()[k]||wxAll()[k.replace(/\[.*?\]|\(.*?\)/g,'').trim()]||null};
 async function wxCard(it,tok){const w=String(it.en||'').trim(),L=wxGet(w);if(!L||!L.length)return;const b=LB();b.wxs=b.wxs||{};const k=w.toLowerCase();
   let xi=(b.wxs[k]||0)%L.length;b.wxs[k]=(b.wxs[k]||0)+1;try{save()}catch(e){}
@@ -1771,8 +1771,8 @@ const gtpBox=id=>{const L=GTP[id];return L?`<div style="margin:10px 0;padding:10
    진단에서 🔵 새 문법 → 🟢 아는데 한 번 더 (✅ 통과는 건너뜀) · 단원마다 이틀
    A날: 📘 개념(원어민 예문) → 🖨 문제지 20문제 + 영작 10 · B날: 같은 단원 10문제 + 틀린 문제 복습 10 + 영작 10
    문제지는 프린트해서 손으로 풀고 → 사진 → 첨삭 → 앱에 틀린 번호 입력 → 틀린 문제는 다음 날 다시 */
-let MGDATA=null;const mgAll=()=>MGDATA||(MGDATA=stcJ('mgjson')||[]);
-let MGX=null;const mgGx=()=>MGX||(MGX=stcJ('gxjson')||{});
+let MGDATA=null;const mgAll=()=>((MGDATA&&(Array.isArray(MGDATA)?MGDATA.length:Object.keys(MGDATA).length))?MGDATA:null)||(MGDATA=stcJ('mgjson')||[]);
+let MGX=null;const mgGx=()=>((MGX&&(Array.isArray(MGX)?MGX.length:Object.keys(MGX).length))?MGX:null)||(MGX=stcJ('gxjson')||{});
 /* 12/5 엄마: 주신 교재 문제(Link 추가 실전·3800제 쓰기 등)를 문법 프린트 Ⅲ번으로 — 1일째 앞 절반, 2일째 뒤 절반 */
 function mgX(day){try{const G=mgGx();if(day.u){const L=G[day.u]||[];const h=Math.ceil(L.length/2);return (day.ph==='A'?L.slice(0,h):L.slice(h)).filter(x=>!(x&&x.skip))} /* 12/6 엄마: 지문·밑줄이 없는 문제는 빼요 */const s=mgSt();s.xi=s.xi||0;const X=G.X||[];if(!day.xr){day.xr=[s.xi,s.xi+12];s.xi+=12;save()}return X.slice(day.xr[0],day.xr[1]).filter(x=>!(x&&x.skip))}catch(e){return []}}
 const MG_START='2026-12-05';
@@ -2107,7 +2107,7 @@ async function saySure(S,live,target,replay,lbl){const thr=LB().name==='민채'?
 /* ---------- 📖 민지 영어 독해 — 리딩튜터 주니어 2 (12/7~) — 12/4 엄마
    첫날: Claude 완성 예시(끊어 읽기 / S·V / 앞에서부터 해석 / 문장 요약 / 전체 요약)를 보고 따라 공부
    다음 날부터: 🖨 활동지 인쇄 → 책 지문으로 직접 해석·요약 쓰기 → 📷 사진 → 그다음에야 🎧 앱 공부(정답 해석)가 열림 → 📘 책 문제 풀기 */
-let RJTDATA=null;const rtAll=()=>RJTDATA||(RJTDATA=stcJ('rtjson')||[]);
+let RJTDATA=null;const rtAll=()=>((RJTDATA&&(Array.isArray(RJTDATA)?RJTDATA.length:Object.keys(RJTDATA).length))?RJTDATA:null)||(RJTDATA=stcJ('rtjson')||[]);
 const RT_START='2026-12-05';
 const rtOn=()=>{try{return isKidN()&&LB().name==='민지'&&!SESS&&!window.__dOff&&today()>=RT_START&&rtAll().length>0}catch(e){return false}};
 const rtSt=()=>{const b=LB();b.rt=b.rt||{i:0,ex:0,log:[],day:null};return b.rt};
@@ -2237,7 +2237,7 @@ async function rxOnePage(t,tok,R,st,items){try{if(!(await rgRdPre(t.n,tok)))retu
 /* 12/8 엄마: 📖 민지 영어 독해 — 평일 앱으로 (반 지문씩)
    🎧 전체 듣기 → 문장마다 ✂️ 직접 끊기 → 🔎 주어·동사 눌러서 고르기 → 🧩 끊은 대로 해석 끼워 맞추기 → 📝 그 문장 요약 고르기
    → (뒷부분 날) 📒 모은 요약 → 전체 요약 고르기(헷갈리는 보기) → 📘 책 문제 · 토·일: 🖨 그 주 틀린 문장 + 요약 프린트 */
-let RTSUM=null;const rtSum=id=>{if(!RTSUM)RTSUM=stcJ('rtsumjson')||{};return RTSUM[id]||null};
+let RTSUM=null;const rtSum=id=>{if(!RTSUM||!(Array.isArray(RTSUM)?RTSUM.length:Object.keys(RTSUM).length))RTSUM=stcJ('rtsumjson')||{};return RTSUM[id]||null};
 const rt2Wk=()=>{const w=new Date(today()+'T12:00:00').getDay();return w===0||w===6};
 const rt2Half=P=>{const n=P.s.length,m=Math.ceil(n/2);return (today()>='2027-01-01'&&today()<'2027-03-02')?[[0,n],[0,n]]:[[0,m],[m,n]]}; /* 1월 방학: 하루 1지문 */
 function rt2Today(){const s=rtSt();s.wr=s.wr||[];s.notes=s.notes||{};
@@ -2568,7 +2568,7 @@ function actWarn(b,min,k){if(!document.getElementById('actWarn')){const d=docume
 
 /* 12/5 엄마: 민채 📘 문법 한 줄 — 그림 설명 → 영어홀릭 2쪽 → 그래머 인사이드 Starter 문제 10개(월요일 5개) 한 페이지
    · 한글 뜻은 그 단원을 2번 통과(80%)하면 숨기고 👁 누르면 보여요 · 영어로만 한 번 더 통과하면 다음 단원 */
-let MCGD=null;const mcgAll=()=>{if(!MCGD)MCGD=stcJ('mcgjson')||[];return MCGD};
+let MCGD=null;const mcgAll=()=>{if(!MCGD||!(Array.isArray(MCGD)?MCGD.length:Object.keys(MCGD).length))MCGD=stcJ('mcgjson')||[];return MCGD};
 const mcgOn=()=>{try{return isKidN()&&LB().name==='민채'&&!SESS&&!window.__dOff&&mcgAll().length>0}catch(e){return false}};
 function mcgSt(){const b=LB();b.mcg=b.mcg||{u:null,pass:{},fin:{},seen:{},wr:{},log:{},day:null};return b.mcg}
 function mcgOrder(){const U=mcgAll();let A={};try{A=gdxSt().a||{}}catch(e){}
@@ -2633,7 +2633,7 @@ const mcgPairH=(P,big)=>`<div style="margin:${big?'10px 0':'8px 0 0'};padding:8p
 function mcgPick(uid,ans){const L=MCGP[uid]||[];if(!L.length)return null;const a=' '+String(ans||'').toLowerCase()+' ';let best=L[0],sc=-1;L.forEach(P=>{const v=P[3].filter(k=>k.length===1?new RegExp('\\w'+k+'\\b').test(a):a.includes(' '+k+' ')||a.includes(' '+k)).length;if(v>sc){sc=v;best=P}});return best}
 function mcgGcFill(){const go=()=>document.querySelectorAll('img[data-gc]').forEach(i=>{if(i.src)return;const u=SCP&&SCP['gc:'+i.dataset.gc];if(u)i.src=[].concat(u)[0]});go();try{scPicsLoad().then(go)}catch(e){}}
 
-let GBRAW=null;function gbRaw(){if(!GBRAW)GBRAW=stcJ('gbrjson')||[];return GBRAW}window.__pvx=()=>({pvPK,pvAll,pvPic});
+let GBRAW=null;function gbRaw(){if(!GBRAW||!(Array.isArray(GBRAW)?GBRAW.length:Object.keys(GBRAW).length))GBRAW=stcJ('gbrjson')||[];return GBRAW}window.__pvx=()=>({pvPK,pvAll,pvPic});
 /* 12/5 엄마: 🔤 영어 문장 한글 발음(연음 포함) — 설치 파일(발음.json)로 넣어요 · 엄마 폰에 넣으면 아이들 기기로 자동 */
 window.PRON=window.PRON||{};(async()=>{try{const k=await idbGet('h','pron');if(k&&k.m)window.PRON=Object.assign({},k.m,window.PRON)}catch(e){}})();
 async function pronPut(d){const o=(await idbGet('h','pron'))||{m:{}};Object.assign(o.m,d.m||{});await idbPut('h','pron',o);window.PRON=o.m;if(!d.cloud)toast(`🔤 한글 발음 ${Object.keys(d.m||{}).length}문장을 넣었어요`)}
