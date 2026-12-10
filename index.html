@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.95.3</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.95.4</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.95.3"></script>
+<script src="data1.js?v10.95.4"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2247,7 +2247,15 @@ function rt2Parse(x){const raw=String(x[3]||x[0]).split(' / ');const ch=raw.map(
   const W=[],cw=[];ch.forEach((c,j)=>{c.t.split(/\s+/).filter(Boolean).forEach(w=>{W.push(w);cw.push(j)})});
   const cuts=new Set();for(let i=0;i<W.length-1;i++)if(cw[i]!==cw[i+1])cuts.add(i);
   const req=new Set();for(let i=0;i<W.length-1;i++){if(cw[i]===cw[i+1])continue;const a=ch[cw[i]],b=ch[cw[i+1]];if(a.S||a.V||b.S||b.V)req.add(i)}
-  const span=f=>{const ix=W.map((_,i)=>i).filter(i=>ch[cw[i]][f]);return ix.length?[ix[0],ix[ix.length-1]]:null};
+  /* 12/10 엄마: 주어·동사는 낱말 단위로 ({S:you}만 주어) — 예전엔 덩어리 전체(Have you ever wondered)를 주어로 잡아서 못 넘어갔어요 */
+  const tg=[];raw.forEach(c=>{let pl='',pt=[];const re=/\{([SV]):([^}]*)\}|([^{]+)/g;let m;while((m=re.exec(c))){const t=m[2]!=null?m[2]:m[3],f=m[2]!=null?m[1]:'';pl+=t;for(const _ of t)pt.push(f)}
+    let k=0;pl.split(/(\s+)/).forEach(tok=>{if(!tok){return}if(/^\s+$/.test(tok)){k+=tok.length;return}let f='';for(let q=0;q<tok.length;q++)if(pt[k+q]&&/[\w’']/.test(tok[q])){f=pt[k+q];break}tg.push(f);k+=tok.length})});
+  const ok=tg.length===W.length;
+  const span=f=>{if(!ok){const ix=W.map((_,i)=>i).filter(i=>ch[cw[i]][f]);return ix.length?[ix[0],ix[ix.length-1]]:null}
+    const ix=W.map((_,i)=>i).filter(i=>tg[i]===f);if(!ix.length)return null;
+    const grp=[];ix.forEach(i=>{const g=grp[grp.length-1];if(g&&i===g[1]+1)g[1]=i;else grp.push([i,i])});
+    if(f==='V'){const S=span('S');const aft=S?grp.filter(g=>g[0]>S[1]):[];return aft[0]||grp[0]}
+    return grp[0]}; /* 주어는 첫 번째 주어 덩어리 · 동사는 그 주어 바로 뒤 동사 (when·because 뒤 절은 빼요) */
   return {ch,ko:ko.length===ch.length?ko:null,W,cw,cuts,req,S:span('S'),V:span('V')}}
 function rt2Card(box){if(!box)return;if(!rtOn()){try{if(isKidN()&&LB().name==='민지'&&!SESS&&!window.__dOff&&!rtAll().length&&!box.querySelector('#rtCard')){const el=document.createElement('div');el.id='rtCard';el.style.cssText='margin:0 0 12px;padding:12px;border-radius:14px;background:#fbf3ea;border:2px dashed #d8a26b;text-align:center;font-size:14px;line-height:1.55';el.innerHTML='<b>📖 영어 독해</b><br>리딩튜터 데이터가 이 기기에 아직 없어요<br><span style="color:#8a6440;font-size:13px">엄마 폰에서 ⚙️ 과정 데이터 파일 불러오기 → rt_data.json 을 한 번 넣으면 이 기기로도 와요 (앱 껐다 켜기)</span>';const after=box.querySelector('#lsCard')||box.querySelector('#mgCard')||box.querySelector('#pvCard');if(after)after.after(el);else box.prepend(el)}}catch(e){}return}const s=rtSt(),D=rtAll(),day=rt2Today(),P=D[day.i];RTB=(P&&P.b)||2;
   const el=document.createElement('div');el.id='rtCard';el.style.cssText='margin:0 0 12px;padding:12px;border-radius:14px;background:#fbf3ea;border:2px solid #d8a26b;text-align:center';
