@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.95.2</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.95.3</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.95.2"></script>
+<script src="data1.js?v10.95.3"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -822,7 +822,7 @@ function setCourse(c){
   S.course=c;save();stopSeg();if(!audio.paused)audio.pause();afterLoad();showTab('today');
 }
 document.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>setCourse(b.dataset.course));
-(async()=>{try{const r=await idbGet('h','rtdata');if(r&&Array.isArray(r.rt)){RJTDATA=r.rt;RTSUM=r.sum||{};setTimeout(()=>{try{renderAll()}catch(e){}},0)}}catch(e){}})();(async()=>{const d=await idbGet('h','ipydata');if(d){setIpyData(d);if(!S.course){S.course='ipy';save()}}const t2=await idbGet('h','trvdata');if(t2)setIpyData(t2);const t3=await idbGet('h','homedata');if(t3)setIpyData(t3);const t4=await idbGet('h','gjdata');if(t4)setIpyData(t4);let t5=await idbGet('h','gwdata');if(!(t5&&t5.units&&t5.units[0]&&t5.units[0].fi)){try{const g=$('gwjson').textContent;if(g&&g[0]==='{'){t5=JSON.parse(g);idbPut('h','gwdata',JSON.parse(g));if(t5)setTimeout(()=>toast('기적 쓰기 데이터를 새 버전으로 바꿨어요 (소리 맞춤)'),1500)}}catch(e){}}if(t5)setIpyData(t5);/* 예전 기적쓰기 데이터(문장↔음원 연결 없음)는 새 버전으로 */const t7=await idbGet('h','rddata');if(t7)setIpyData(t7);try{setIpyData(JSON.parse($('tbrjson').textContent))}catch(e){} /* 중1 교과서 리딩: 앱 안에 들어 있음 · 소리는 tb/ 폴더 */const t6=await idbGet('h','wddata');try{setIpyData(wdPlus(t6||JSON.parse($('wdjson').textContent)))}catch(e){}try{if(!S.offInit2){S.offInit2=1;S.offInit=1;S.off=(S.off||[]).filter(r=>!(r[0]==='2026-12-01'&&r[1]==='2026-12-04'));save()} /* 11/25 엄마: 여행 때도 그냥 해요 → 미리 넣은 쉬는 날 풀기 */offShift()}catch(e){}renderAll();bridgeStart()})();
+(async()=>{try{let r=await idbGet('h','rtdata');if(!(r&&Array.isArray(r.rt)&&r.rt.length)){/* 12/10 엄마: 폰마다 넣지 말고 깃허브에서 바로 받아요 */try{const x=await fetch('rt_data.json?v='+Date.now(),{cache:'no-store'});if(x.ok){const j=await x.json();if(j&&j.kind==='rt'&&Array.isArray(j.rt)){r=Object.assign(j,{cloud:1});await idbPut('h','rtdata',r);toast('📖 리딩튜터 데이터를 받았어요')}}}catch(e){}}if(r&&Array.isArray(r.rt)){RJTDATA=r.rt;RTSUM=r.sum||{};setTimeout(()=>{try{renderAll()}catch(e){}},0)}}catch(e){}})();(async()=>{const d=await idbGet('h','ipydata');if(d){setIpyData(d);if(!S.course){S.course='ipy';save()}}const t2=await idbGet('h','trvdata');if(t2)setIpyData(t2);const t3=await idbGet('h','homedata');if(t3)setIpyData(t3);const t4=await idbGet('h','gjdata');if(t4)setIpyData(t4);let t5=await idbGet('h','gwdata');if(!(t5&&t5.units&&t5.units[0]&&t5.units[0].fi)){try{const g=$('gwjson').textContent;if(g&&g[0]==='{'){t5=JSON.parse(g);idbPut('h','gwdata',JSON.parse(g));if(t5)setTimeout(()=>toast('기적 쓰기 데이터를 새 버전으로 바꿨어요 (소리 맞춤)'),1500)}}catch(e){}}if(t5)setIpyData(t5);/* 예전 기적쓰기 데이터(문장↔음원 연결 없음)는 새 버전으로 */const t7=await idbGet('h','rddata');if(t7)setIpyData(t7);try{setIpyData(JSON.parse($('tbrjson').textContent))}catch(e){} /* 중1 교과서 리딩: 앱 안에 들어 있음 · 소리는 tb/ 폴더 */const t6=await idbGet('h','wddata');try{setIpyData(wdPlus(t6||JSON.parse($('wdjson').textContent)))}catch(e){}try{if(!S.offInit2){S.offInit2=1;S.offInit=1;S.off=(S.off||[]).filter(r=>!(r[0]==='2026-12-01'&&r[1]==='2026-12-04'));save()} /* 11/25 엄마: 여행 때도 그냥 해요 → 미리 넣은 쉬는 날 풀기 */offShift()}catch(e){}renderAll();bridgeStart()})();
 (async()=>{ // 앱 안에 저장된 음원 불러오기
   const keys=await idbKeys('audio');if(!keys.length)return;
   for(const k of keys){if(!FILES.has(k)){const b=await idbGet('audio',k);if(b)FILES.set(k,b)}}
