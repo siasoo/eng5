@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.96.9</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.97.0</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.96.9"></script>
+<script src="data1.js?v10.97.0"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1669,7 +1669,9 @@ const mgTok=t=>String(t||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z
 const mgSaid=(s,alts)=>{const T=mgTok(s);if(!T.length)return true;let best=0;for(const a of alts||[]){const A=new Set(mgTok(a));const hit=T.filter(w=>A.has(w)).length/T.length;if(hit>best)best=hit}return best>=0.6};
 let mgNoMic=null;const mgNM=()=>{if(mgNoMic===null){try{mgNoMic=!(window.SpeechRecognition||window.webkitSpeechRecognition)}catch(e){mgNoMic=true}}return mgNoMic};
 const mgHearAny=async()=>{if(mgNM()){await sleep(2600);return true}const a=await stcHear();if(a===null){mgNoMic=true;await sleep(2000)}return true};
-function mgSpeak(day){const L=mgSpItems(day);const m=stcBox();let stop=false;const close=()=>{stop=true;try{stopSeg()}catch(e){};try{if(stcRec)stcRec.abort()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
+function mgSpeak(day){const G=mgSt();if(!G.spw){G.spw=[];try{const A=LB().al||{},U={};mgAll().forEach(u=>(u.w||[]).forEach(w=>{if(w.s&&w.au)U[w.s]=w.au}));Object.keys(A).sort().forEach(d=>(A[d].L||[]).forEach(e=>{if(e.c==='🗣 입영작'&&e.r&&U[e.r]&&!G.spw.some(y=>y.s===e.r))G.spw.push({s:e.r,ko:e.q,au:U[e.r],d})}))}catch(e){}} /* 이미 틀린 기록이 있으면 가져와요 */ /* 12/12 엄마: 어제까지 틀린 입영작 3개를 맨 앞에 다시 */
+  if(!day.spRv){day.spRv=G.spw.filter(x=>x.d!==today()).slice(0,3).map(x=>({s:x.s,ko:x.ko,au:x.au,rv:1}));save()}
+  const L=day.spRv.concat(mgSpItems(day).filter(x=>!day.spRv.some(y=>y.s===x.s)));const m=stcBox();let stop=false;const close=()=>{stop=true;try{stopSeg()}catch(e){};try{if(stcRec)stcRec.abort()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
   /* 12/5 엄마: 입영작도 위에서 아래로 한 페이지 · 시작 한 번이면 자동 · 칸을 누르면 ⭕/❌ · 1일째 듣기 먼저 / 2일째 먼저 말해 보기 · 한글 발음(연음) */
   const H=stcHead(m,`<b>🗣 입영작 ${L.length}문장</b> <span style="font-size:12px;color:#888">· 칸을 누르면 ⭕/❌</span>`);m.querySelector('#stcQ').onclick=close;const live=()=>!stop&&document.body.contains(m);
   const play=async x=>{try{if(x.au)auReg(x.s,()=>playRange(x.au[0],x.au[1],x.au[2]))}catch(e){}try{if(x.au)await playRange(x.au[0],x.au[1],x.au[2])}catch(e){await sleep(800)}};const d2=day.ph==='B';
@@ -1683,12 +1685,12 @@ function mgSpeak(day){const L=mgSpItems(day);const m=stcBox();let stop=false;con
     S.textContent='🙊 한글 보고 영어로 말해요 🎤';const ok=await Promise.race([hearOk(x),sleep(Math.max(3500,Math.min(6000,x.s.length*100))).then(()=>undefined)]);try{if(stcRec)stcRec.abort()}catch(e){}if(!live())return;
     E.style.visibility='visible';if(res[n]==null)res[n]=ok===false?false:true;if(ok===true)S.textContent='⭕ 잘했어요!';mk(c,n);await play(x);if(!live())return;
     if(!first){S.textContent='🗣 따라 말해요';await sayWait(S,live)}if(!live())return;S.textContent='';c.style.borderColor='#e4ddd0';delete c.dataset.on};
-  H.innerHTML='';const box=document.createElement('div');H.appendChild(box);const C=L.map((x,n)=>card(x,n,box));const fin=document.createElement('div');H.appendChild(fin);
+  H.innerHTML='';const box=document.createElement('div');H.appendChild(box);const C=L.map((x,n)=>card(x,n,box,x.rv?'🔁 지난번 틀린 문장 · ':''));const fin=document.createElement('div');H.appendChild(fin);
   /* 12/6 엄마: 중간에 꺼도 한 데까지 기억 → 다시 열면 이어서 */const PK=(d2?'B':'A')+L.length+'|'+ptH(L.map(x=>x.s).join('|'));const sv=n=>{day.spP={k:PK,n,res:res.slice(0,L.length)};save()};let n0=0;
   if(day.spP&&day.spP.k===PK){n0=Math.min(L.length,day.spP.n||0);(day.spP.res||[]).forEach((v,i)=>{res[i]=v});for(let i=0;i<n0;i++){C[i].style.opacity='1';C[i].querySelector('.mgE').style.visibility='visible';mk(C[i],i)}}
   C.forEach((c,i)=>{const o=c.onclick;c.onclick=ev=>{o(ev);if(i<n0)sv(n0)}});
-  (async()=>{for(let n=n0;n<L.length&&live();n++){await step(C[n],L[n],n,!d2);if(live()){n0=n+1;sv(n+1)}}if(!live())return;
-    const bad=L.map((x,n)=>n).filter(n=>res[n]===false);try{bad.forEach(n=>alog('🗣 입영작',L[n].ko,'(말하기 ❌)',L[n].s,false))}catch(e){} /* 12/10 엄마: 주말 출력용 */if(bad.length){const h=document.createElement('div');h.innerHTML=`<div style="margin:16px 0 6px;font-weight:800;color:#a33">🔁 ❌만 한 번 더 (${bad.length})</div>`;fin.appendChild(h);
+  (async()=>{for(let n=n0;n<L.length&&live();n++){await step(C[n],L[n],n,!d2&&!L[n].rv);if(live()){n0=n+1;sv(n+1)}}if(!live())return;
+    const bad=L.map((x,n)=>n).filter(n=>res[n]===false);try{L.forEach((x,n)=>{const i=G.spw.findIndex(y=>y.s===x.s);if(res[n]===false){if(i<0)G.spw.push({s:x.s,ko:x.ko,au:x.au,d:today()});else{const y=G.spw.splice(i,1)[0];y.d=today();G.spw.push(y)}}else if(x.rv&&i>=0)G.spw.splice(i,1)});G.spw=G.spw.slice(-30);save()}catch(e){}try{bad.forEach(n=>alog('🗣 입영작',L[n].ko,'(말하기 ❌)',L[n].s,false))}catch(e){} /* 12/10 엄마: 주말 출력용 */if(bad.length){const h=document.createElement('div');h.innerHTML=`<div style="margin:16px 0 6px;font-weight:800;color:#a33">🔁 ❌만 한 번 더 (${bad.length})</div>`;fin.appendChild(h);
       for(const n of bad){if(!live())return;const j=L.length+n;const c=card(L[n],j,fin,'🔁 ');await step(c,L[n],j,false)}}
     if(!live())return;day.sp={i:L.length,r:1,bad};day.sd=1;delete day.spP;save();const F=document.createElement('div');F.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:40px">🎉</div><h3>입영작 끝!</h3><div style="font-size:14px;color:#555">⭕ ${L.length-bad.length} · ❌ ${bad.length} · 이제 손영작 프린트를 써요</div><button class="btn" id="mgSP" style="width:100%;margin-top:12px">🖨 손영작 프린트</button></div>`;fin.appendChild(F);F.scrollIntoView({behavior:'smooth'});F.querySelector('#mgSP').onclick=()=>{if(day.st<1){day.st=1;save()}close();mgPrint(day)}})()}
 const MG_STOP=new Set('the a an to of in on at for and or but is are am was were be been being do does did don\'t doesn\'t didn\'t have has had i you he she it we they me him her us them my your his its our their this that these those will would can could must should may might not no yes so very too there here what who when where why how which with from by about just than then'.split(' '));
