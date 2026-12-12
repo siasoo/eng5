@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.96.6</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v10.96.9</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v10.96.6"></script>
+<script src="data1.js?v10.96.9"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1459,9 +1459,13 @@ const pvLeftN=()=>{const D=pvAll(),s=pvSt();if(!pvMc())return D.length-s.pos;con
 const pvTot=()=>pvSt().pos+pvLeftN();
 const pvR=(a,b)=>{const D=pvAll(),r=[];for(let i=a;i<b&&i<D.length;i++)if(!pvKn(D[i].w))r.push(i);return r};
 const pvShuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const PV_WK=50;const pvDs=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 function pvPlan(){const s=pvSt(),D=pvAll(),k=s.n+1,steps=[];const news=s.hist.filter(h=>h.t==='new');
-  if(k%7===0){const last=news.slice(-6);const ids=[];last.forEach(h=>ids.push(...pvH(h)));
-    if(ids.length){steps.push({t:'test',ids:pvShuf(ids),ti:'📅 주간 테스트 · 이번 주 단어 전부'});steps.push({t:'echo'});steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});return {d:today(),kind:'week',k,steps,i:0,wrong:[]}}}
+  /* 12/12 엄마: 주간 테스트는 토·일에만, 이번 주 단어를 토 50 · 일 50으로 나눠서 (평일엔 없음) */
+  {const T=today(),dw=new Date(T+'T12:00:00').getDay();if(dw===6||dw===0){const sat=dw===6?T:pvDs(T,-1),from=pvDs(sat,-6);const ids=[];news.filter(h=>h.d>=from&&h.d<sat).forEach(h=>pvH(h).forEach(i=>{if(!ids.includes(i))ids.push(i)}));
+    const done0=new Set();if(dw===0)s.hist.filter(h=>h.d===sat&&h.wt).forEach(h=>h.wt.forEach(i=>done0.add(i)));
+    const pick=pvShuf(ids.filter(i=>!done0.has(i))).slice(0,PV_WK);
+    if(pick.length){steps.push({t:'test',ids:pick,ti:`📅 주말 복습 · 이번 주 단어 ${pick.length}개 (${dw===6?'토':'일'})`});steps.push({t:'echo'});steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});return {d:T,kind:'week',k,steps,i:0,wrong:[],wt:pick,wk2:1}}}}
   const lh=s.hist[s.hist.length-1],y=lh&&lh.t==='new'?lh:null;const yIds=y?pvH(y):[];
   const wrIds=Object.keys(s.wr).map(Number).filter(i=>!yIds.includes(i)).slice(0,20);
   if(yIds.length||wrIds.length)steps.push({t:'test',ids:pvShuf(yIds.concat(wrIds)),ti:'⚡ 어제 단어 빠른 확인'});
@@ -1474,7 +1478,7 @@ function pvPlan(){const s=pvSt(),D=pvAll(),k=s.n+1,steps=[];const news=s.hist.fi
   for(let c=0;c<ni.length;c+=PVW_CH){const ids=ni.slice(c,c+PVW_CH);const mix=pvShuf(ids);steps.push({t:'learn',ids,ti:`🧩 새 숙어 ${c+1}~${c+ids.length}`});steps.push({t:'mc',ids:mix,ti:'✅ 숙어 뜻 고르기'});steps.push({t:'test',ids:pvShuf(mix),ti:'🗣 숙어 영어로 말하기'})}}
   /* 12/5 엄마: 다음 날 복습·누적 테스트는 단어·숙어 섞어서 (배운 날만 따로) */
   steps.push({t:'echo'});steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});return {d:today(),kind:(pvMc()?nids.length:b>a)?'new':'review',k,a,b,ids:nids,steps,i:0,wrong:[]}}
-const pvToday=()=>{const d0=pvToday0();try{if(d0&&!d0.done&&d0.steps&&!d0.steps.some(x=>x.t==='spell')){d0.steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});save()}}catch(e){}return d0};
+const pvToday=()=>{const d0=pvToday0();try{if(d0&&!d0.done&&d0.kind==='week'&&!d0.wk2){const x=(d0.steps||[]).find(t=>t.t==='test');if(x){const Q=x.Q||x.ids.slice(),ag=x.again||[],rem=x.ids.filter(i=>Q.includes(i)&&!ag.includes(i)),did=x.ids.length-rem.length;if(did>=PV_WK){x.Q=Q.filter(i=>ag.includes(i));d0.wt=x.ids.filter(i=>!rem.includes(i))}else{const keep=rem.slice(0,PV_WK-did);x.Q=Q.filter(i=>keep.includes(i)||!rem.includes(i));d0.wt=x.ids.filter(i=>!rem.includes(i)||keep.includes(i))}x.ti='📅 주말 복습 · 이번 주 단어 (토)'}d0.wk2=1;save()}}catch(e){} /* 12/12 엄마: 이미 하던 100개 → 50개에서 끝 (남은 건 일요일) */try{if(d0&&!d0.done&&d0.steps&&!d0.steps.some(x=>x.t==='spell')){d0.steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});save()}}catch(e){}return d0};
 const pvToday0=()=>{const s=pvSt();if(!s.day||s.day.d!==today()){if(s.day&&!s.day.done)s.day.d=today(); /* 어제 못 끝낸 날은 이어서 */ else s.day=pvPlan();save()}return s.day};
 const pvMark=(e,w)=>{const base=String(w).replace(/one's|oneself/g,'').trim().split(/\s+/).sort((x,y)=>y.length-x.length)[0]||w;const st=base.slice(0,Math.max(3,base.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return esc(e).replace(new RegExp('\\b('+st+'[a-z]*)','i'),'<mark style="background:#fff1b8;border-radius:4px;padding:0 2px">$1</mark>')};
 let PVPK=null;const pvPK=w=>{try{if(SCP&&SCP['en:'+String(w).toLowerCase()])return true;if(!SCP)scPicsLoad()}catch(e){}if(!PVPK)PVPK=new Set((stcJ('pvpicn')||{}).k||[]);return PVPK.has(w)};
@@ -1499,9 +1503,9 @@ async function pvRun(){const D=pvAll(),s=pvSt(),day=pvToday();pvFixMc(day);if(da
   const live=()=>!stop;const close=()=>{stop=true;try{if(stcRec)stcRec.abort()}catch(e){}try{speechSynthesis.cancel()}catch(e){}if(cur)cur(null);m.remove();document.body.style.overflow='';renderAll()};
   const L=stcHead(m,'');m.querySelector('#stcQ').onclick=close;const H=t=>{m.querySelector('#stcHt').innerHTML=`<b>🔤 ${pvMc()?'영어':'중학'} 단어</b> <span style="font-size:12.5px;color:#7a6650">${esc(t)}</span>`};
   const card=h=>{L.innerHTML=`<div style="margin:12px 0;padding:16px;border-radius:14px;background:#fff;border:2px solid #2e7d6b;text-align:center">${h}</div>`;return L.firstChild};
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));let noMic=!SR;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));let noMic=!SR,micFail=0;
   /* 🎤 소리 났는지만 (따라 말하기) */
-  const hearAny=async()=>{if(noMic){await wait(2600);return true}const a=await stcHear();if(a===null){noMic=true;await wait(2000);return true}return a.length>0};
+  const hearAny=async()=>{if(noMic){await wait(2600);return true}const a=await stcHear();if(a===null){await wait(2000);return true}return a.length>0}; /* 12/12: 마이크 실패해도 다음 단어에서 다시 시도 */
   /* 📖 배우기 — 한 단어씩 자동으로 넘어가요 */
   const dot=n=>[1,2,3].map(k=>`<span style="display:inline-flex;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;font-weight:800;margin:0 5px;border:3px solid ${k<=n?'#2e7d6b':'#cfd9d4'};background:${k<n?'#2e7d6b':'#fff'};color:${k<n?'#fff':k===n?'#2e7d6b':'#9aa6a0'}">${k<n?'✓':k}</span>`).join('');
   /* 12/5 엄마: 한글 해석에서 그 단어 뜻 부분도 같은 노랑으로 */
@@ -1545,9 +1549,13 @@ async function pvRun(){const D=pvAll(),s=pvSt(),day=pvToday();pvFixMc(day);if(da
       const msg=t=>c.querySelector('.pvM').textContent=t;const showA=ok=>{const ex=ok?null:exFor(it);c._ex=ex;c.querySelector('.pvA').innerHTML=`${pvImg(it)}<div style="font-size:26px;font-weight:800;color:${ok?'#2e7d6b':'#2f5d8a'}">${ok?'⭕ ':''}${esc(it.w)} <button class="pvSay" style="border:none;background:#eef5ff;border-radius:10px;font-size:24px;padding:2px 10px;cursor:pointer">🔊</button></div>${ok?'':tipHtml(it.w)}${ex?ex.h:''}`;try{c.querySelector('.pvSay').onclick=async ev=>{ev.stopPropagation();try{if(typeof stcRec!=='undefined'&&stcRec){window.__holdRec=1;stcRec.abort();await sleep(400)}}catch(e){}window.lastRecEnd=0;await pvWord(it);window.__holdRec=0}}catch(e){}}; /* 12/8 엄마: 🔊 눌러서 다시 듣기 */
       const v=await new Promise(async res=>{let fin=false;const end=r=>{if(fin)return;fin=true;cur=null;try{if(stcRec)stcRec.abort()}catch(e){}res(r)};cur=end;c.querySelector('.pvI').onclick=()=>end('x');
         const self=why=>{if(fin)return;c.querySelector('.pvI').style.display='none';msg(why);showA(false);pvWord(it);c.querySelector('.pvC').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn ghost" data-v="v" style="margin:0;padding:9px 4px;font-size:14px">⭕ 맞게 말했어요</button><button class="btn ghost" data-v="x" style="margin:0;padding:9px 4px;font-size:14px">❌ 몰랐어요</button></div>`;c.querySelectorAll('.pvC button').forEach(b=>b.onclick=()=>end(b.dataset.v))};
-        if(noMic){c.querySelector('.pvM').innerHTML='<button class="btn ghost" style="margin:0;padding:8px 14px">🤫 속으로 말하고 👀 정답 보기</button>';c.querySelector('.pvM button').onclick=()=>self('맞게 말했어요?');return}
-        for(let t=0;t<2&&!fin;t++){const alts=await stcHear();if(fin)return;if(alts===null){noMic=true;self('맞게 말했어요?');return}if(stcHit(it.w,alts)){end('v');return}msg(t===0?`🎤 다시 한 번!${alts&&alts[0]?' (들린 말: '+alts[0]+')':''}`:`🎤 잘 안 들렸어요${alts&&alts[0]?' ("'+alts[0]+'")':''}`)}
-        self(c.querySelector('.pvM').textContent)});
+        /* 12/12 엄마: 마이크 안 되면 단어마다 다시 켜기 + 엄마 화면에 🤫 개수 */
+        const quiet=()=>{day.nm=(day.nm||0)+1;save();self('맞게 말했어요?')};
+        const offUI=t=>{c.querySelector('.pvM').innerHTML=`<div style="font-size:13px;color:#c0392b;margin-bottom:6px">${t}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${SR?'<button class="btn" data-m="r" style="margin:0;padding:9px 4px;font-size:14px">🎤 마이크 다시 켜기</button>':''}<button class="btn ghost" data-m="q" style="margin:0;padding:9px 4px;font-size:14px${SR?'':';grid-column:1/3'}">🤫 속으로 말하기</button></div>`;c.querySelectorAll('.pvM button').forEach(b=>b.onclick=()=>{if(fin)return;if(b.dataset.m==='q')quiet();else{micFail=1;msg('🎤 영어로 말해요…');listen()}})};
+        const listen=async()=>{for(let t=0;t<2&&!fin;t++){const alts=await stcHear();if(fin)return;if(alts===null){micFail++;if(micFail<2){msg('🎤 마이크 다시 켜는 중…');await wait(700);if(fin)return;t--;continue}offUI('🎤 마이크가 꺼져 있어요 (크롬 → 마이크 허용)');return}micFail=0; /* 12/12: 한 번은 자동으로 다시, 두 번 연속 안 되면 버튼 */if(stcHit(it.w,alts)){end('v');return}msg(t===0?`🎤 다시 한 번!${alts&&alts[0]?' (들린 말: '+alts[0]+')':''}`:`🎤 잘 안 들렸어요${alts&&alts[0]?' ("'+alts[0]+'")':''}`)}
+          if(!fin)self(c.querySelector('.pvM').textContent)};
+        if(noMic){offUI('🎤 이 브라우저는 음성인식이 안 돼요 (크롬으로 열기)');return}
+        listen()});
       if(v===null||!live())return false;c.querySelector('.pvI').style.display='none';c.querySelector('.pvC').innerHTML='';
       x.Q.shift();if(x.probe){try{stcSt('st').sp[it.w]=[v==='v'?'o':'x'];PVKN=null}catch(e){}if(v==='v'){x.r.ok++;msg('');showA(true)}else{x.r.bad.push(i);showA(false)}save();await Promise.race([pvWord(it),wait(2500)]);await wait(400);continue}
       if(v==='v'){if(first){x.r.ok++;delete s.wr[i]}msg('');showA(true)}else{showA(false);if(first){x.r.bad.push(i);day.wrong.push(i);s.wr[i]=today();x.again.push(i);x.Q.push(i)}}
@@ -1559,7 +1567,7 @@ async function pvRun(){const D=pvAll(),s=pvSt(),day=pvToday();pvFixMc(day);if(da
       for(let r=1;r<=2;r++){c.querySelector('.pvM').textContent=`🔊 듣고 따라 말해요 (${r}/2)`;await pvWord(it);if(!live())return false;c.querySelector('.pvM').textContent=`🎤 따라 말해요 (${r}/2)`;await hearAny();if(!live())return false;await wait(300)}const ex=exFor(it);if(ex){c.insertAdjacentHTML('beforeend',ex.h);await exPlay(ex);if(!live())return false}}return true}
   for(;day.i<day.steps.length;day.i++){const x=day.steps[day.i];save();const ok=x.t==='learn'?await learn(x):x.t==='mc'?await mcq(x):x.t==='test'?await test(x):x.t==='spell'?await spellStep(x,{L,H,live,wait}):await echo(x);if(!ok||!live())return;
     if(x.t==='learn'){}}
-  if(!live())return;day.done=true;s.n++;if(day.kind==='new'){if(pvMc()){s.L=(s.L||[]).concat((day.ids||[]).filter(i=>!(s.L||[]).includes(i)));s.hist.push({d:today(),ids:day.ids,t:'new'});s.pos=s.L.length}else{s.hist.push({d:today(),a:day.a,b:day.b,t:'new'});s.pos=day.b}}else s.hist.push({d:today(),t:day.kind});save();pvSend(day);
+  if(!live())return;day.done=true;s.n++;if(day.kind==='new'){if(pvMc()){s.L=(s.L||[]).concat((day.ids||[]).filter(i=>!(s.L||[]).includes(i)));s.hist.push({d:today(),ids:day.ids,t:'new'});s.pos=s.L.length}else{s.hist.push({d:today(),a:day.a,b:day.b,t:'new'});s.pos=day.b}}else s.hist.push({d:today(),t:day.kind});if(day.nm)s.hist[s.hist.length-1].nm=day.nm;if(day.wt)s.hist[s.hist.length-1].wt=day.wt;save();pvSend(day);
   const sc=day.steps.filter(x=>x.t==='test'&&x.r).map(x=>`<div>${esc(x.ti.split(' · ')[0])} <b>${x.r.ok}/${x.ids.length}</b></div>`).join('');
   card(`<div style="font-size:46px">🎉</div><h2 style="margin:6px 0">오늘 단어 끝!</h2><div style="font-size:16px;line-height:1.8">${sc}</div><div style="margin-top:6px;color:#66736d">${s.pos}/${pvTot()} 단어 · 내일은 오늘 단어 빠른 확인부터!</div><button class="btn" id="stcX" style="width:100%;margin-top:12px">닫기</button>`);m.querySelector('#stcX').onclick=close}
 
@@ -3396,7 +3404,7 @@ function kvDay(L,d){const R={rows:[],wrong:[],wr:[],n:{},tm:(L.act&&L.act[d]&&L.
   let list=[];try{list=d===today()?curList(L):[...doneC]}catch(e){list=[...doneC]}
   list.forEach(c=>{if(['sl','mh','eh'].includes(c))return;if(c==='wd'&&L.name==='민채'&&L.pv)return; /* 12/10 엄마: 민채 영어단어는 '영어 단어 1회독'으로 대신 */R.rows.push({n:nm(c),d:doneC.has(c)})});
   const cd=(id,v)=>R.rows.push({n:KV_CARD[id],d:!!v});
-  try{const s=L.pv;if(s&&(s.hist||[]).length||s&&s.day){const v=(s.hist||[]).some(h=>h.d===d)||(s.day&&s.day.d===d&&s.day.done);if(v||(s.day&&s.day.d===d)||d===today())cd('pvCard',v)}}catch(e){}
+  try{const s=L.pv;if(s&&(s.hist||[]).length||s&&s.day){const v=(s.hist||[]).some(h=>h.d===d)||(s.day&&s.day.d===d&&s.day.done);if(v||(s.day&&s.day.d===d)||d===today()){cd('pvCard',v);const nm=(s.day&&s.day.d===d&&s.day.nm)||((s.hist||[]).find(h=>h.d===d)||{}).nm||0;if(nm)R.rows[R.rows.length-1].info='🤫 마이크 없이 '+nm+'개 (속으로 말하기)'}}}catch(e){}
   try{const s=L.mgr;if(s&&L.name==='민지'){const v=(s.log||[]).some(x=>x.d===d)||(s.day&&s.day.d===d&&s.day.done);if(v||(s.day&&s.day.d===d)||d===today())cd('mgCard',v)}}catch(e){}
   try{const s=L.mcg;if(s&&L.name==='민채'){const v=!!((s.log||{})[d])||(s.day&&s.day.d===d&&s.day.done);if(v||(s.day&&s.day.d===d)||d===today())cd('mcgCard',v)}}catch(e){}
   try{const s=L.rt;if(s&&L.name==='민지'){const v=(s.log||[]).some(x=>x.d===d)||(s.day&&s.day.d===d&&s.day.done);if(v||(s.day&&s.day.d===d)||d===today())cd('rtCard',v)}}catch(e){}
