@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.0.3</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.0.4</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.0.3"></script>
+<script src="data1.js?v11.0.4"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2538,9 +2538,9 @@ function kmMomFor(b){const t=today(),out=[];if(!b||!['민지','민채'].includes
 function kmNoteFor(b){if(b&&b.name==='민지'&&today()<='2026-12-31')return '📌 숙어는 테스트 대신 단어 1회독에서 같이 확인해요';return ''}
 function kmMomBox(box){const t=today();const K=S.learners.filter(x=>['민지','민채'].includes(x.name));let h='',any=false;
   K.forEach(b=>{const M=kmMomFor(b),note=kmNoteFor(b);if(!M.length&&!note)return;any=true;b.momChk=b.momChk||{};const C=b.momChk[t]||{};
-    h+=`<div style="font-weight:800;margin:8px 2px 2px">${esc(b.name)}</div>`+M.map(([k,tx])=>`<div data-mk="${esc(b.name)}|${k}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:${C[k]?'#f1faf0':'#f6f3ff'};border:1px dashed ${C[k]?'#9bd39a':'#c9bff0'};margin-top:5px;cursor:pointer"><span style="font-size:19px">${C[k]?'✅':'⬜'}</span><span style="font-size:14.5px;${C[k]?'color:#888;text-decoration:line-through':''}">${esc(tx)}</span>${k==='wk'?`<button class="btn sm kmWk" data-pn="${esc(b.name)}" style="margin:0 0 0 auto;padding:6px 10px">🖨 열기</button>`:''}${k==='mg'?`<button class="btn sm kmPr" data-pn="${esc(b.name)}" style="margin:0 0 0 auto;padding:6px 10px">🖨 열기</button>`:''}</div>`).join('')+(note?`<div style="margin-top:5px;padding:6px 10px;border-radius:10px;background:#fff8e1;font-size:13px;color:#7a5a00">${esc(note)}</div>`:'')});
+    h+=`<div style="font-weight:800;margin:8px 2px 2px">${esc(b.name)}</div>`+M.map(([k,tx])=>`<div data-mk="${esc(b.name)}|${k}" style="display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:${C[k]?'#f1faf0':'#f6f3ff'};border:1px dashed ${C[k]?'#9bd39a':'#c9bff0'};margin-top:5px;cursor:pointer"><span style="font-size:19px">${C[k]?'✅':'⬜'}</span><span style="font-size:14.5px;${C[k]?'color:#888;text-decoration:line-through':''}">${esc(tx)}</span>${k==='wk'?`<button class="btn sm kmWk" data-pn="${esc(b.name)}" style="margin:0 0 0 auto;padding:6px 10px">🖨 출력</button>`:''}${k==='mg'?`<button class="btn sm kmPr" data-pn="${esc(b.name)}" style="margin:0 0 0 auto;padding:6px 10px">🖨 열기</button>`:''}</div>`).join('')+(note?`<div style="margin-top:5px;padding:6px 10px;border-radius:10px;background:#fff8e1;font-size:13px;color:#7a5a00">${esc(note)}</div>`:'')});
   if(!any)return;const el=document.createElement('div');el.className='card';el.id='momChk';el.style.cssText='margin:0 0 12px;padding:12px';el.innerHTML=`<b>👩 엄마 할 일 · 오늘</b>`+h;box.prepend(el);
-  el.querySelectorAll('.kmWk').forEach(x=>x.onclick=(ev)=>{ev.stopPropagation();const L=S.learners.find(y=>y.name===x.dataset.pn);if(L)try{kvPrintWr(L)}catch(e){console.log(e)}});
+  el.querySelectorAll('.kmWk').forEach(x=>x.onclick=(ev)=>{ev.stopPropagation();const L=S.learners.find(y=>y.name===x.dataset.pn);if(L)try{kvPrintWr(L);/* 12/13 엄마: 열기 말고 바로 출력 */const w=document.getElementById('kvPW');if(w){const done=()=>{try{w.remove()}catch(e){}window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);setTimeout(()=>{try{window.print()}catch(e){}},400)}}catch(e){console.log(e)}});
   el.querySelectorAll('.kmPr').forEach(x=>x.onclick=(ev)=>{ev.stopPropagation();const i=S.learners.findIndex(y=>y.name===x.dataset.pn);if(i<0)return;MG_MOM=S.cur+1;S.cur=i;try{mgPrint(mgToday())}catch(e){S.cur=MG_MOM-1;MG_MOM=0;console.log(e)}});
   el.querySelectorAll('[data-mk]').forEach(r=>r.onclick=(ev)=>{if(ev.target.closest&&ev.target.closest('.kmPr,.kmWk'))return;const [nm,k]=r.dataset.mk.split('|');const b=S.learners.find(x=>x.name===nm);if(!b)return;b.momChk=b.momChk||{};const C=b.momChk[t]=b.momChk[t]||{};if(C[k])delete C[k];else C[k]=t;if(k==='rdc'){try{const d2=(b.rt||{}).day;if(d2&&!d2.done)d2.st=C[k]?Math.max(2,d2.st):1}catch(e){}}for(const d in b.momChk)if(d<addDays(t,-14))delete b.momChk[d];save();renderKidToday()})}
 function kmRow(el,id,done){const r0=kmRow0(el,id,done);try{const w=el.querySelector('#mgW');if(w&&id==='mgCard'){/* 12/6 엄마: 틀린 번호 넣기 버튼이 목록에서 안 보였어요 */const b=document.createElement('button');b.className='btn ghost';b.style.cssText='margin:4px 0 0;padding:6px 10px;font-size:13px;width:100%;border-color:#d0702c;color:#b4561a';b.textContent=w.textContent;b.onclick=()=>w.click();const wr=document.createElement('div');wr.appendChild(r0);wr.appendChild(b);return wr}}catch(e){}return r0}
