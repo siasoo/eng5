@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.6.1</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.7.0</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.6.1"></script>
+<script src="data1.js?v11.7.0"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2046,7 +2046,7 @@ const LS_N=()=>qN('ls_n',1); /* 12/6 엄마: 듣기는 하루 12분 안에 → �
 const lsPs=()=>{const me=lsMe();if(!me)return [];const P=[];(me.days||[]).forEach((d,di)=>(d.q||[]).forEach((q,qi)=>{if(q[7]&&q[7].length)P.push({di,qi,t:d.t,q})}));return P};
 const lsToday=()=>{const s=lsSt();s.v2=s.v2||{pk:0,again:[]};const v=s.v2,t=today();if(v.day&&v.day.d===t)return v.day;
   if(v.day&&!v.day.done){const i0=v.day.i||0;if(i0>0){v.day.L=v.day.L.slice(i0);v.day.i=0;v.day.st={}}v.day.L=v.day.L.slice(0,LS_N());v.day.d=t;save();return v.day} /* 12/7 엄마: 어제 다 못 한 날 — 이미 끝낸 지문은 빼고 이어서 */
-  const P=lsPs(),N=LS_N(),L=[];const ag=(v.again||[]).slice(0,1);ag.forEach(k=>L.push({k,ag:1}));for(let k=v.pk;k<P.length&&L.length<N; /* 다시 듣기 지문이 있으면 그날은 그것 1개 (12분) */k++)L.push({k});
+  const P=lsPs(),N=LS_N(),L=[];const ag=(v.again||[]).slice(0,1);ag.forEach(k=>L.push({k,ag:1}));const NP=typeof paceRoom==='function'&&isKidN()?paceRoom('ls',N):N;if(!ag.length&&NP<1&&v.pk>0)L.push({k:v.pk-1,ag:1});for(let k=v.pk;k<P.length&&L.length<Math.min(N,ag.length+NP); /* 다시 듣기 지문이 있으면 그날은 그것 1개 (12분) */k++)L.push({k});
   v.again=(v.again||[]).slice(ag.length);v.day={d:t,L,i:0,st:{},done:false};save();return v.day};
 function lsCard(box){if(!lsOn()||!box)return;const s=lsSt(),day=lsToday(),P=lsPs(),me=lsMe();
   const el=document.createElement('div');el.id='lsCard';el.style.cssText='margin:0 0 12px;padding:12px;border-radius:14px;background:#f1f7ec;border:2px solid #8cbf6a;text-align:center';
@@ -2215,7 +2215,7 @@ function rtCard(box){if(!rtOn()||!box)return;const s=rtSt(),D=rtAll(),day=rtToda
   const el=document.createElement('div');el.id='rtCard';el.style.cssText='margin:0 0 12px;padding:12px;border-radius:14px;background:#fbf3ea;border:2px solid #d8a26b;text-align:center';
   const step=(t,on,dn,lock)=>`<div style="padding:5px 0;${dn?'color:#a08a70;text-decoration:line-through':on?'font-weight:800':'color:#a09380'}">${dn?'✅':lock?'🔒':on?'▶':'·'} ${t}</div>`;
   /* 12/6 엄마: 민지가 정답 해석을 다시 보는 걸 싫어해요(이미 했다고) → 엄마 ✅ 누르면 그날 독해 끝 · 정답 해석은 보고 싶을 때만 · 틀린 곳은 📝 틀린 곳 다시 공부로 */
-  if(P&&!day.ex&&day.st===2&&!day.done){day.done=true;day.auto=1;s.i=day.i+1;s.log.push({d:day.d,id:P.id});save()}
+  if(P&&!day.ex&&day.st===2&&!day.done){day.done=true;day.auto=1;rdAdv(day,s);s.log.push({d:day.d,id:P.id});save()}
   let body='';
   if(!P&&!(day.done&&D[day.i]))body='<div style="font-size:14px">다음 지문은 준비 중이에요 · 엄마에게 알려 주세요</div>';
   else if(day.done)body='<div style="font-size:15px">✅ 오늘 독해 끝!</div>'+(D[day.i]&&!day.ex?'<button class="btn ghost" id="rtView" style="width:100%;margin-top:6px;font-size:13.5px">📖 정답 해석 보기 (보고 싶을 때만)</button>':'');
@@ -2457,7 +2457,7 @@ async function rt2Run(P,day){RTB=(P&&P.b)||2;const s=rtSt(),m=stcBox();let stop=
     await new Promise(res=>{const draw=msg=>{H.innerHTML=box(`<b>📒 내가 모은 문장 요약</b><div style="font-size:13.5px;margin-top:4px">${P.s.map((_,j)=>NT[j]?`${j+1}. ${esc(NT[j])}`:'').filter(Boolean).join('<br>')||'—'}</div>`,'#fffdf5')+box('<b>글 전체를 가장 잘 요약한 것은?</b> <span style="color:#888;font-size:12.5px">뼈대(주제·이유·결론)를 찾아요</span>')+ord.map(o=>`<button class="btn ghost" data-o="${o}" style="display:block;width:100%;text-align:left;margin:6px 0 0;font-size:14.5px;line-height:1.5;white-space:normal;${gone.has(o)?'opacity:.35;text-decoration:line-through':''}" ${gone.has(o)?'disabled':''}>${esc(ops[o][0])}</button>`).join('')+(msg||'');
       H.querySelectorAll('[data-o]').forEach(e=>e.onclick=()=>{const o=+e.dataset.o;if(o===0){res();return}try{alog('📖 리딩튜터 전체 요약',P.id+' 글 전체 요약',ops[o][0],ans,false)}catch(e){}gone.add(o);s.sumWr=(s.sumWr||0)+1;draw(box(`❌ ${esc(ops[o][1])}`,'#fdecea'))})};draw()});if(!live())return;
     H.innerHTML=box(`⭕ <b>전체 요약</b><br>${esc(ans)}`,'#eaf7ec')+box('🦴 좋은 요약 = 글의 질문에 답 · 이유 다 있음 · 세부(숫자·이름)는 빼기 · 글에 없는 말 없음','#f7f9ff')+box('📘 <b>이제 책에서 문제 4개를 풀어요</b><br><span style="color:#666;font-size:13px">다 풀면 아래 버튼</span>')+btn('rtB','✅ 책 문제 다 풀었어요');await wait('rtB');if(!live())return}
-  day.done=true;s.i=day.i+1;s.log.push({d:day.d,id:P.id});save();rtSend(`📖 ${LB().name} 영어 독해 ${P.id} 끝`,`틀린 문장 ${s.wr.filter(w=>w.id===P.id).length}개 · 책 문제까지 다 했어요`);
+  day.done=true;rdAdv(day,s);s.log.push({d:day.d,id:P.id});save();rtSend(`📖 ${LB().name} 영어 독해 ${P.id} 끝`,`틀린 문장 ${s.wr.filter(w=>w.id===P.id).length}개 · 책 문제까지 다 했어요`);
   H.innerHTML=box('<div style="text-align:center;font-size:40px">🎉</div><div style="text-align:center;font-weight:800;font-size:18px">오늘 독해 끝!</div><div style="text-align:center;color:#666">틀린 문장은 월·수 복습에 다시 나와요</div>')+btn('rtX','닫기');H.querySelector('#rtX').onclick=close}
 /* 🖨 주말 프린트: 이번 주(월~) 틀린 문장 + 문장 요약 칸 + 그 주 끝낸 지문 요약 틀 */
 function rt2WkList(){const s=rtSt();const t=today(),w=(new Date(t+'T12:00:00').getDay()+6)%7,mon=addDays(t,-w),pm=addDays(mon,-2);return (s.wr||[]).filter(x=>x.d>=pm)}
@@ -3294,11 +3294,11 @@ rvX.rt=n=>{const D=stcJ('rtjson')||[];if(!D.length){toast('리딩튜터 자료�
    맞히면 다음 날 한 번 더 → 또 맞히면 끝 · 틀리면 다음 날 또 */
 const fxSt=()=>{const b=LB();b.fx=b.fx||{L:[],log:[]};return b.fx};
 function fxParse(txt){const i=String(txt).indexOf('📲 앱반영');if(i<0)return [];const out=[];
-  String(txt).slice(i).replace(/^📲\s*앱반영\s*[:：]?/,'').split('\n').forEach(l=>{l=l.replace(/^\s*[-•·]\s*/,'');const p=l.split('|').map(x=>x.trim());if(p.length<3)return;const sim=/\+|비슷|유사/.test(p[0]);const k=p[0].replace(/비슷|유사/g,'').replace(/[^가-힣]/g,'');const n0=out.length;if(k==='고쳐쓰기'&&p.length>=6){out.push({k:'g',q:p[1],my:p[2],kw:p[3],tip:p[4],ex:p[5]});return}
+  String(txt).slice(i).replace(/^📲\s*앱반영\s*[:：]?/,'').split('\n').forEach(l=>{l=l.replace(/^\s*[-•·]\s*/,'');const p=l.split('|').map(x=>x.trim());if(p.length<3)return;const sim=/\+|비슷|유사/.test(p[0]);const k=p[0].replace(/비슷|유사/g,'').replace(/[^가-힣]/g,'');const n0=out.length;if(k==='고쳐쓰기'&&p.length>=6){out.push({k:'g',q:p[1],my:p[2],kw:p[3],tip:p[4],ex:p[5]});return}if(k==='단어'&&p[1]&&p[2]){out.push({k:'v',w:p[1],ko:p[2]});return}
     const myI=p.findIndex((c,i)=>i>=2&&/^(민지|민채|내\s*답|아이\s*답)\s*[:：]/.test(c));const my=myI>=0?p[myI].replace(/^[^:：]*[:：]\s*/,''):'';const P2=myI>=0?p.filter((c,i)=>i!==myI):p; /* 12/8 엄마: 아이가 쓴 답도 */if(k==='영작'&&/\[.+\]/.test(P2[2]))out.push({k:'w',ko:P2[1],en:P2[2],why:P2[3]||'',my});
     else if((k==='리딩'||k==='구조')&&/\[.+\]/.test(p[1])){const o=p[2].split(/\s*\/\s*/).filter(Boolean);if(o.length>=2)out.push({k:'r',sv:k==='구조'?1:0,en:p[1],o,why:p[3]||''})}if(sim&&out.length>n0)out[out.length-1].sim=1});return out}
 function fxAdd(txt){try{const i=String(txt).indexOf('📲 앱반영');if(i>=0)String(txt).slice(i).split('\n').forEach(l=>{const m=l.match(/^\s*점수\s*\|\s*(\d+)\s*월\s*(\d+)\s*일\s*\|\s*(\d+)\s*\/\s*(\d+)/);if(m&&typeof mgScoreIn==='function'){const r=mgScoreIn(+m[1],+m[2],+m[3],+m[4]);if(r)setTimeout(()=>toast(r),1800)}})}catch(e){} /* 12/8 엄마: 점수 줄로 단원 다시 */const A=fxParse(txt);if(!A.length)return 0;const s=fxSt(),t=today();let n=0;
-  A.forEach(x=>{const id=(x.k+'|'+(x.k==='g'?x.my:x.en)).toLowerCase();const old=s.L.find(y=>y.id===id);if(old){if(x.my&&!old.my){old.my=x.my;n++}return}s.L.push(Object.assign(x,{id,due:t,n:0,a:t}));n++});save();return n}
+  A.forEach(x0=>{let x=x0;if(x.k==='v'){try{const D=pvAll(),w=String(x.w).toLowerCase().trim();const j=D.findIndex(it=>String(it.w||'').toLowerCase().trim()===w);if(j>=0){const ps=pvSt();ps.wr=ps.wr||{};if(!ps.wr[j]){ps.wr[j]=t;n++}return}}catch(e){}x={k:'w',ko:x.ko+' (단어)',en:'['+x.w+']',why:'프린트 단어 시험에서 틀린 단어',my:''}}const id=(x.k+'|'+(x.k==='g'?x.my:x.en)).toLowerCase();const old=s.L.find(y=>y.id===id);if(old){if(x.my&&!old.my){old.my=x.my;n++}return}s.L.push(Object.assign(x,{id,due:t,n:0,a:t}));n++});save();return n}
 const fxDue=()=>{try{const t=today();return fxSt().L.filter(x=>x.due<=t).slice(0,10)}catch(e){return []}}; /* 12/6 엄마: 앱이 너무 길면 힘들어요 → 하루 최대 10문제, 나머지는 다음 날 */
 const fxStrip=txt=>{const i=String(txt).indexOf('📲 앱반영');return i<0?txt:String(txt).slice(0,i).trim()};
 const fxNorm=s=>String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -5668,8 +5668,8 @@ function scRun(done,K='sc'){const SC=scD(K),st=scSt(K),t=today(),dn=dnumT(t),m=d
         box.querySelectorAll('[data-sq]').forEach(c=>{c.disabled=true;if(+c.dataset.sq===q[2])c.style.background='#d8f0dc';else if(c===b)c.style.background='#f8d7d4'});
         if(!AG){if(right){if(tag==='re'){const w=st.wr[key];if(w!=null){st.ws=st.ws||{};st.ws[key]=(st.ws[key]||0)+1;if(st.ws[key]>=4){delete st.wr[key];delete st.ws[key]}else st.wr[key]=dn+[0,3,7,14][st.ws[key]]}}}else{st.wr[key]=dn+1;st.ws=st.ws||{};st.ws[key]=0}save();}
         $('sqR').innerHTML=`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:${right?'#eaf7ec':'#fdecea'}"><b>${right?'⭕ 딩동댕!':'❌ 정답: '+esc(q[1][q[2]])}</b><div style="font-size:14px;margin-top:4px">💡 ${esc(q[3])}</div>${right?'':'<div style="font-size:13px;color:#888;margin-top:4px">끝에 한 번 더 · 내일도 다시 나와요</div>'}</div><button class="btn green" id="sqN" style="width:100%;margin-top:10px">다음 ▶</button>`;$('sqN').onclick=()=>{i++;one()}})};one()};
-  let wtx='';const finish=()=>{st.log[t]={n:idx,t:X.t,ok,tot,rv,w:wtx};if(!fin0)st.i++;st.dc=st.dc&&st.dc.d===t?st.dc:{d:t,n:0,tg:scTg(K)};st.dc.n++;save();
-    if(!fin0&&st.i<SC.length&&st.dc.n<st.dc.tg){box.innerHTML=head('한 장면 더!')+`<div style="text-align:center;padding:24px;background:#fff;border-radius:18px"><div style="font-size:44px">👍</div><b style="font-size:19px">${esc(X.t)} 끝!</b><div style="margin-top:8px;color:#666">개학 전까지 끝내려면 오늘은 ${st.dc.tg}장면이에요 (${st.dc.n}/${st.dc.tg})</div></div><button class="btn green" id="scMore" style="width:100%;margin-top:12px">다음 장면 ▶</button>`;bx();$('scMore').onclick=()=>{m.remove();scRun(done,K)};return}
+  let wtx='';const finish=()=>{st.log[t]={n:idx,t:X.t,ok,tot,rv,w:wtx};let held=0;if(!fin0){if(isKidN()&&tot>=4&&ok/tot<0.5&&(st.hold||0)<2){st.hold=(st.hold||0)+1;held=1;st.log[t].hold=st.hold}else{st.hold=0;st.i++}}st.dc=st.dc&&st.dc.d===t?st.dc:{d:t,n:0,tg:scTg(K)};st.dc.n++;save();
+    if(held){box.innerHTML=head('내일 한 번 더')+`<div style="text-align:center;padding:24px;background:#fff;border-radius:18px"><div style="font-size:44px">🔁</div><b style="font-size:19px">${esc(X.t)}</b><div style="margin-top:8px;color:#666">처음 답 ${ok}/${tot} · 내일 이 장면을 한 번 더 꼼꼼히 봐요 (${st.hold+1}일째)</div></div><button class="btn green" id="scHd" style="width:100%;margin-top:12px">알겠어요 ✅</button>`;bx();markDone(K);$('scHd').onclick=()=>{m.remove();done&&done()};return}if(!fin0&&st.i<SC.length&&st.dc.n<st.dc.tg){box.innerHTML=head('한 장면 더!')+`<div style="text-align:center;padding:24px;background:#fff;border-radius:18px"><div style="font-size:44px">👍</div><b style="font-size:19px">${esc(X.t)} 끝!</b><div style="margin-top:8px;color:#666">개학 전까지 끝내려면 오늘은 ${st.dc.tg}장면이에요 (${st.dc.n}/${st.dc.tg})</div></div><button class="btn green" id="scMore" style="width:100%;margin-top:12px">다음 장면 ▶</button>`;bx();$('scMore').onclick=()=>{m.remove();scRun(done,K)};return}
     markDone(K);
     box.innerHTML=head('오늘 끝!')+`<div style="text-align:center;padding:24px;background:#fff;border-radius:18px"><div style="font-size:48px">🔬</div><b style="font-size:20px">${esc(X.t)}</b><div style="margin-top:8px;font-size:17px">퀴즈 ${ok} / ${tot}</div><div style="margin-top:6px;color:#888">${st.i}/${SC.length} 장면 · ${LB().name==='민채'?'5학년 되기 전에':'중학교 가기 전에'} 한 바퀴!</div></div><button class="btn green" id="scEnd" style="width:100%;margin-top:12px">닫기</button>`;bx();$('scEnd').onclick=close};
   if(fin0){/* 한 바퀴 끝: 틀린 것 + 랜덤 3 */const L=QL.concat(shuffle(allQ()).slice(0,3-Math.min(3,QL.length)).map(([n,k])=>[n,k,'']));return quiz(L,'복습 퀴즈',finish)}
@@ -9992,5 +9992,6 @@ function tutorRun(m,B,items,isStop){return new Promise(async res=>{try{const G=t
       await mgrFillAt(m,H.querySelector('.tutF'),[L[si][0]||'',L[si][1]],isStop,'👩‍🏫 비슷한 문제')}}
   B.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:40px">👩‍🏫</div><b style="font-size:18px">틀린 것 공부 끝!</b><div style="color:#666;margin-top:6px">그래도 틀린 건 일요일 프린트에 또 나와요</div></div>`;await new Promise(r=>setTimeout(r,1200));res()}catch(e){res()}})}
 
-</script></body>
+</script><script>function paceTd(sub){try{const C=PACE_CAT[sub]||[],n=((LB().al||{})[today()]||{}).n||{};let ok=0,tot=0;for(const k in n)if(C.some(c=>k.startsWith(c))){ok+=n[k][0]||0;tot+=n[k][1]||0}return tot>=4?{ok,tot,p:ok/tot}:null}catch(e){return null}}
+function rdAdv(day,s){if(isKidN&&isKidN()){const r=paceTd('rd');if(r&&r.p<0.5&&(s.rhold||0)<2){s.rhold=(s.rhold||0)+1;s.i=day.i;try{rtSend('📖 '+LB().name+' 독해 내일 같은 지문 한 번 더','처음 답 '+r.ok+'/'+r.tot+' · '+(s.rhold+1)+'일째')}catch(e){}return}}s.rhold=0;s.i=day.i+1}</script></body>
 </html>
