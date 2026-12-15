@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.7.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.7.2</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.7.0"></script>
+<script src="data1.js?v11.7.2"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -3298,8 +3298,8 @@ function fxParse(txt){const i=String(txt).indexOf('📲 앱반영');if(i<0)retur
     const myI=p.findIndex((c,i)=>i>=2&&/^(민지|민채|내\s*답|아이\s*답)\s*[:：]/.test(c));const my=myI>=0?p[myI].replace(/^[^:：]*[:：]\s*/,''):'';const P2=myI>=0?p.filter((c,i)=>i!==myI):p; /* 12/8 엄마: 아이가 쓴 답도 */if(k==='영작'&&/\[.+\]/.test(P2[2]))out.push({k:'w',ko:P2[1],en:P2[2],why:P2[3]||'',my});
     else if((k==='리딩'||k==='구조')&&/\[.+\]/.test(p[1])){const o=p[2].split(/\s*\/\s*/).filter(Boolean);if(o.length>=2)out.push({k:'r',sv:k==='구조'?1:0,en:p[1],o,why:p[3]||''})}if(sim&&out.length>n0)out[out.length-1].sim=1});return out}
 function fxAdd(txt){try{const i=String(txt).indexOf('📲 앱반영');if(i>=0)String(txt).slice(i).split('\n').forEach(l=>{const m=l.match(/^\s*점수\s*\|\s*(\d+)\s*월\s*(\d+)\s*일\s*\|\s*(\d+)\s*\/\s*(\d+)/);if(m&&typeof mgScoreIn==='function'){const r=mgScoreIn(+m[1],+m[2],+m[3],+m[4]);if(r)setTimeout(()=>toast(r),1800)}})}catch(e){} /* 12/8 엄마: 점수 줄로 단원 다시 */const A=fxParse(txt);if(!A.length)return 0;const s=fxSt(),t=today();let n=0;
-  A.forEach(x0=>{let x=x0;if(x.k==='v'){try{const D=pvAll(),w=String(x.w).toLowerCase().trim();const j=D.findIndex(it=>String(it.w||'').toLowerCase().trim()===w);if(j>=0){const ps=pvSt();ps.wr=ps.wr||{};if(!ps.wr[j]){ps.wr[j]=t;n++}return}}catch(e){}x={k:'w',ko:x.ko+' (단어)',en:'['+x.w+']',why:'프린트 단어 시험에서 틀린 단어',my:''}}const id=(x.k+'|'+(x.k==='g'?x.my:x.en)).toLowerCase();const old=s.L.find(y=>y.id===id);if(old){if(x.my&&!old.my){old.my=x.my;n++}return}s.L.push(Object.assign(x,{id,due:t,n:0,a:t}));n++});save();return n}
-const fxDue=()=>{try{const t=today();return fxSt().L.filter(x=>x.due<=t).slice(0,10)}catch(e){return []}}; /* 12/6 엄마: 앱이 너무 길면 힘들어요 → 하루 최대 10문제, 나머지는 다음 날 */
+  A.forEach(x0=>{let x=x0;if(x.k==='v'){try{const D=pvAll(),w=String(x.w).toLowerCase().trim();const j=D.findIndex(it=>String(it.w||'').toLowerCase().trim()===w);if(j>=0){const ps=pvSt();ps.wr=ps.wr||{};if(!ps.wr[j]){ps.wr[j]=t;n++}return}}catch(e){}x={k:'w',ko:x.ko+' (단어)',en:'['+x.w+']',why:'프린트 단어 시험에서 틀린 단어',my:''}}const id=(x.k+'|'+(x.k==='g'?x.my:x.en)).toLowerCase();const old=s.L.find(y=>y.id===id);if(old){if(x.my&&!old.my){old.my=x.my;n++}return}s.L.push(Object.assign(x,{id,due:addDays(t,1),n:0,a:t}));n++});save();return n}
+const fxDue=()=>{try{const t=today();return fxSt().L.filter(x=>x.due<=t).map((x,i)=>[x,i]).sort((a,b)=>((a[0].n||0)-(b[0].n||0))||(a[1]-b[1])).map(z=>z[0]).slice(0,10)}catch(e){return []}}; /* 12/6 엄마: 앱이 너무 길면 힘들어요 → 하루 최대 10문제, 나머지는 다음 날 */
 const fxStrip=txt=>{const i=String(txt).indexOf('📲 앱반영');return i<0?txt:String(txt).slice(0,i).trim()};
 const fxNorm=s=>String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 function fxCard(box){if(!box||!isKidN())return;const s=fxSt(),D=fxDue(),done=s.day===today()&&!D.length;if(!D.length&&!done)return;
@@ -3314,11 +3314,11 @@ function fxRun(){const s=fxSt(),D=fxDue();if(!D.length)return;const m=stcBox();l
   const hi=en=>esc(en).replace(/\[([^\]]+)\]/g,'<span style="background:#fff2b8;border-bottom:3px solid #f0b400;padding:0 3px;font-weight:800">$1</span>');
   const full=en=>String(en).replace(/[\[\]]/g,'');const res=[];
   (async()=>{for(let k=0;k<D.length&&live();k++){const x=D[k];let ok=false;
-    if(x.k==='g'){x.n=Math.max(x.n||0,1);const KW=String(x.kw||'').split(/\s*,\s*/).filter(Boolean);
+    if(x.k==='g'){x.n=Math.max(x.n||0,1);const KW=String(x.kw||'').split(/\s*,\s*/).filter(w=>w&&!/^(누구|무엇|무얼|뭘|왜|어떻게|언제|어디|어느|몇)/.test(w.trim()));let fxTry=0;
       const c=card(`<div style="font-size:12.5px;color:#a0602c">✏ 어제 글 고쳐 쓰기 ${k+1} / ${D.length} · 이 문장 하나만 고쳐요</div><div style="font-size:14px;color:#666;margin:6px 0">${esc(x.q)}</div><div style="padding:9px 11px;border-radius:10px;background:#f5f5f5;font-size:16px;line-height:1.6"><span style="font-size:12.5px;color:#888">✍ 내가 쓴 문장</span><br>${esc(x.my)}</div><div style="margin-top:8px;padding:10px 12px;border-radius:10px;background:#fff3d6;font-size:16px;font-weight:700;line-height:1.6">✨ ${esc(x.tip)}</div><textarea class="fxT" rows="3" style="width:100%;box-sizing:border-box;margin-top:8px;font-size:16px;padding:10px;border:2px solid #d9c9ad;border-radius:12px" placeholder="팁대로 고쳐서 다시 써요"></textarea><div class="fxM" style="min-height:20px;margin-top:6px"></div><button class="btn fxC" style="width:100%;margin-top:6px">다 고쳤어요 ✔</button>`);
       const T=c.querySelector('.fxT');await new Promise(r2=>{c.querySelector('.fxC').onclick=()=>{const v=T.value.trim(),nv=v.replace(/\s/g,'');const miss=KW.filter(w=>!w.split('/').some(a=>nv.includes(a.replace(/\s/g,''))));
         if(nv.length<8||nv===String(x.my).replace(/\s/g,'')){c.querySelector('.fxM').innerHTML='<span style="color:#c0392b;font-weight:800">✋ 팁대로 고쳐서 다시 써 봐요</span>';return}
-        if(miss.length){c.querySelector('.fxM').innerHTML=`<span style="color:#c0392b;font-weight:800">✋ 팁의 '${esc(miss[0].split('/')[0])}'을(를) 넣어서 다시 고쳐 봐요</span>`;return}
+        if(miss.length&&++fxTry<3){c.querySelector('.fxM').innerHTML=`<span style="color:#c0392b;font-weight:800">✋ 팁의 '${esc(miss[0].split('/')[0])}'을(를) 넣어서 다시 고쳐 봐요</span>`;return}
         T.disabled=true;c.querySelector('.fxC').remove();try{alog('✏ 고쳐 쓰기',x.q,v,x.ex,true,'w')}catch(e){}
         c.querySelector('.fxM').innerHTML=`<div style="font-weight:800;color:#2e7d32">✅ 팁대로 고쳤어요!</div><div style="margin-top:6px;padding:10px 12px;border-radius:10px;background:#eaf7ec;font-size:15.5px;line-height:1.6"><b>✏ 예시 문장</b><br>${esc(x.ex)}</div><div style="font-size:13px;color:#777;margin-top:4px">👀 내 문장과 비교해 봐요</div>`;ok=true;r2()}})}
     else if(x.k==='w'){const ans=(x.en.match(/\[([^\]]+)\]/)||[])[1]||'';
