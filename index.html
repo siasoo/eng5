@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.0</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.1</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -561,7 +561,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.0"></script>
+<script src="data1.js?v11.12.1"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -10184,7 +10184,7 @@ function kgRun(done,n){const st=kgSt(),t=today(),rev=n!=null;if(!rev)n=st.log[t]
    ② 나머지 4개는 바로 이어듣기 → 🤔 안 들린 줄만 한글+영어 다시 ③ 끝에 5개 통째로 1.2배
    복습 1·3·7·21일 (이어듣기만, 1.2→1.3→1.4배 · 🤔면 한 단계 느리게) · 일요일 확인(한글 듣고 먼저 말하기, ⭕ 3번 연속 = 외운 문장) · 몰아 듣기 · 화면 켜 두기 */
 const SC_INT=[1,3,7,21],SC_SPD=[1.2,1.3,1.3,1.4];
-let EARD=null;const EARDV='31e338e1';const earAll=()=>EARD||{S:[],D:[]};
+let EARD=null;const EARDV='64adcc49';const earAll=()=>EARD||{S:[],D:[]};
 let __earL=null;function earLoad(){if(EARD)return Promise.resolve(EARD);if(__earL)return __earL;__earL=(async()=>{try{const c=JSON.parse(localStorage.getItem('eng5_scd')||'null');if(c&&c.v===EARDV){EARD=c.d;return EARD}}catch(e){}
   try{const r=await fetch('sc_data.json?v='+EARDV);if(r.ok){EARD=await r.json();try{localStorage.setItem('eng5_scd',JSON.stringify({v:EARDV,d:EARD}))}catch(e){}try{renderAll()}catch(e){}}}catch(e){}__earL=null;return EARD})();return __earL}
 setTimeout(()=>{try{if((LB()||{}).name==='나')earLoad()}catch(e){}},1500);
@@ -10199,18 +10199,19 @@ function earHomeBtn(){try{if((LB()||{}).name!=='나')return '';if(!earAll().S.le
   return `<button class="btn" id="eaHomeB" onclick="try{earRun()}catch(e){alert(e.message)}" style="width:100%;margin-bottom:10px;background:#1f3b63;color:#fff;font-size:17px;text-align:left;padding:12px 14px">🎧 귀로 듣는 영어 ${dn&&!rv?'✅':''}<div style="font-size:13px;font-weight:600;opacity:.9;margin-top:3px">${nd>=0&&!dn?`🆕 ${esc(earAll().D[nd].c)} 장면 5개`:dn?'오늘 새 장면 끝':'새 장면 준비 중'} · 🔁 복습 ${rv}장면 · 들은 장면 ${seen}/${earAll().S.length} · 외운 문장 ${earMem()}${sun?' · 📝 오늘은 확인하는 날':''}</div></button>`}catch(e){return ''}}
 let __earWL=null;async function earWake(on){try{if(on){if('wakeLock' in navigator)__earWL=await navigator.wakeLock.request('screen')}else{if(__earWL){await __earWL.release();__earWL=null}}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('eaBox'))earWake(true)});
-function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast('🎧 장면 파일을 못 받았어요. 인터넷 연결을 확인해 주세요')});return}const st=earSt(),t=today(),D=earAll();const m=stcBox();m.id='eaBox';let stop=false,pause=false,showT=true;const live=()=>!stop&&document.body.contains(m);
+function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast('🎧 장면 파일을 못 받았어요. 인터넷 연결을 확인해 주세요')});return}const st=earSt(),t=today(),D=earAll();const m=stcBox();m.id='eaBox';let stop=false,pause=false,showT=true,showP=true;try{showP=localStorage.getItem('eng5_eaP')!=='0'}catch(e){}const live=()=>!stop&&document.body.contains(m);
   const close=()=>{stop=true;try{stopSeg()}catch(e){}earWake(false);m.remove();document.body.style.overflow='';renderAll()};
   const L=stcHead(m,`<b>🎧 귀로 듣는 영어</b> <span id="eaSp" style="font-size:12.5px;color:#7a6650"></span>`);m.querySelector('#stcQ').onclick=close;earWake(true);
-  const bar=`<div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap"><button class="btn ghost sm" id="eaPa">⏸ 멈춤</button><button class="btn ghost sm" id="eaTx">🙈 글자 숨기기</button></div>`;
+  const bar=`<div style="display:flex;gap:6px;margin:8px 0;flex-wrap:wrap"><button class="btn ghost sm" id="eaPa">⏸ 멈춤</button><button class="btn ghost sm" id="eaTx">🙈 글자 숨기기</button><button class="btn ghost sm" id="eaPr">🔤 발음 ${showP?'끄기':'보기'}</button></div>`;
   const spd=r=>{const e=m.querySelector('#eaSp');if(e)e.textContent=r?'⏩ '+r.toFixed(1)+'배':''};
   const wait=async()=>{while(pause&&live())await sleep(250)};
   const P=async(s,e,r)=>{await wait();if(!live())return;spd(r);await earPlay(s,e,r);await wait()};
   const K=async x=>{await wait();if(!live())return;await earKo(x);await wait()};
-  const lineHtml=(sc,i,on)=>`<div class="eaLn" data-i="${i}" style="padding:7px 10px;border-radius:10px;margin:4px 0;${on?'background:#fff3c4;':''}"><div class="eaEn" style="font-size:17px;font-weight:700;${showT?'':'visibility:hidden'}">${esc(sc.L[i][2])}</div><div class="eaKoT" style="font-size:14px;color:#6b5a48;${showT?'':'visibility:hidden'}">${esc(sc.L[i][3])}</div></div>`;
+  const lineHtml=(sc,i,on)=>`<div class="eaLn" data-i="${i}" style="padding:7px 10px;border-radius:10px;margin:4px 0;${on?'background:#fff3c4;':''}"><div class="eaEn" style="font-size:17px;font-weight:700;${showT?'':'visibility:hidden'}">${esc(sc.L[i][2])}</div>${sc.L[i][4]?`<div class="eaPrT" style="font-size:14px;color:#2b7a4b;font-weight:600;${showP?'':'display:none;'}${showT?'':'visibility:hidden'}">${esc(sc.L[i][4])}</div>`:''}<div class="eaKoT" style="font-size:14px;color:#6b5a48;${showT?'':'visibility:hidden'}">${esc(sc.L[i][3])}</div></div>`;
   const view=(hd,sc,sub)=>{window.__scF=sc.a||1;L.innerHTML=`<div style="padding:10px 2px"><div style="font-size:13px;color:#7a6650">${hd}</div><b style="font-size:18px">${esc(sc.t)}</b> <span style="font-size:12.5px;color:#7a6650">${esc(sc.c)}</span><div id="eaSub" style="font-size:13.5px;margin-top:4px;color:#2b5d9a">${sub||''}</div>${bar}<div id="eaLs">${sc.L.map((_,i)=>lineHtml(sc,i,false)).join('')}</div><div id="eaAct" style="margin-top:10px"></div></div>`;
     m.querySelector('#eaPa').onclick=e=>{pause=!pause;e.target.textContent=pause?'▶ 계속':'⏸ 멈춤';if(pause)try{stopSeg()}catch(x){}};
-    m.querySelector('#eaTx').onclick=e=>{showT=!showT;e.target.textContent=showT?'🙈 글자 숨기기':'👀 글자 보기';m.querySelectorAll('.eaEn,.eaKoT').forEach(x=>x.style.visibility=showT?'':'hidden')}};
+    m.querySelector('#eaTx').onclick=e=>{showT=!showT;e.target.textContent=showT?'🙈 글자 숨기기':'👀 글자 보기';m.querySelectorAll('.eaEn,.eaKoT,.eaPrT').forEach(x=>x.style.visibility=showT?'':'hidden')};
+    m.querySelector('#eaPr').onclick=e=>{showP=!showP;try{localStorage.setItem('eng5_eaP',showP?'1':'0')}catch(x){}e.target.textContent='🔤 발음 '+(showP?'끄기':'보기');m.querySelectorAll('.eaPrT').forEach(x=>x.style.display=showP?'':'none')}};
   const hi=i=>{m.querySelectorAll('.eaLn').forEach(x=>x.style.background=+x.dataset.i===i?'#fff3c4':'');const x=m.querySelector(`.eaLn[data-i="${i}"]`);if(x)try{x.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}};
   const sub=s=>{const e=m.querySelector('#eaSub');if(e)e.innerHTML=s};
   const ask=(html,btns)=>new Promise(r=>{const A=m.querySelector('#eaAct');if(!A)return r(null);A.innerHTML=html+`<div style="display:grid;gap:8px;margin-top:8px">${btns.map((b,i)=>`<button class="btn ${b[1]||''}" data-k="${i}" style="width:100%">${b[0]}</button>`).join('')}</div>`;A.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{A.innerHTML='';r(+b.dataset.k)});try{A.scrollIntoView({behavior:'smooth',block:'end'})}catch(e){}});
@@ -10256,7 +10257,7 @@ function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast(
     C.sort((a,b)=>a[2]-b[2]||a[3]-b[3]);const Q=C.slice(0,20);if(!Q.length){fin('<b>확인할 문장이 없어요</b>');return}let ok=0;
     for(let x=0;x<Q.length&&live();x++){const [k,i]=Q[x],l=D.S[k].L[i],key=k+':'+i;window.__scF=D.S[k].a||1;L.innerHTML=`<div style="padding:12px 2px"><div style="font-size:13px;color:#7a6650">📝 이번 주 확인 ${x+1}/${Q.length}</div><div style="font-size:19px;font-weight:700;margin:12px 0">${esc(l[3])}</div><div id="eaW" style="font-size:15px;color:#2b5d9a">🔊 한글을 듣고 영어로 먼저 말해 보세요</div><div id="eaAct"></div></div>`;
       await K(l[3]);for(let c=5;c>0&&live();c--){const e=m.querySelector('#eaW');if(e)e.textContent=`🗣 영어로 말해 보세요… ${c}`;await sleep(1000)}if(!live())return;
-      m.querySelector('#eaW').innerHTML=`<div style="font-size:18px;font-weight:700;color:#1f3b63">${esc(l[2])}</div>`;await P(l[0],l[1],1);
+      m.querySelector('#eaW').innerHTML=`<div style="font-size:18px;font-weight:700;color:#1f3b63">${esc(l[2])}</div>${l[4]&&showP?`<div style="font-size:14px;color:#2b7a4b;font-weight:600;margin-top:3px">${esc(l[4])}</div>`:''}`;await P(l[0],l[1],1);
       const r=await ask('',[['⭕ 말했어요','green'],['❌ 못 했어요','']]);const w=st.wk[key]=st.wk[key]||{r:0};if(r===0){w.r++;ok++;if(w.r>=3)w.m=1}else{w.r=0;const s=st.s[k];s.q=[...new Set([...(s.q||[]),i])];s.w=[...new Set([...(s.w||[]),i])];if(s.n>=SC_INT.length){s.n=SC_INT.length-1;s.due=addDays(t,7)}}save()}
     if(live())fin(`<b style="font-size:18px">이번 주 확인 끝!</b><div style="margin-top:6px">⭕ ${ok}/${Q.length} · 외운 문장 ${earMem()}개</div><div style="font-size:13px;color:#777;margin-top:4px">❌ 문장은 다음 복습 때 한글+영어로 다시 들어요</div>`)}
 }
