@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.9</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.10</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -562,7 +562,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.9"></script>
+<script src="data1.js?v11.12.10"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1739,9 +1739,13 @@ function mgQuiz(day,only){const s=mgSt(),LA=mgQuizItems(day),L=only?LA.filter(x=
   const build=(x,k,C)=>{const head=t=>`<div style="font-size:12.5px;color:#56658a;margin:4px 0 6px">${k+1} / ${L.length}${t?' · '+t:''}</div>`;
     if(!x.ty){const qt=esc(x.q||'').replace(/\n/g,'<br>').replace('___','<span style="display:inline-block;min-width:4em;border-bottom:2px solid #333">&nbsp;</span>');
       C.innerHTML=`${head('')}<div style="${box}"><div style="font-weight:700;margin-bottom:6px">${esc(x.t||'')}</div>${x.b&&x.b.length?`<div style="margin:4px 0 8px;padding:6px 10px;border:1px solid #ccc;border-radius:8px;font-size:15px">${x.b.map(esc).join('<br>')}</div>`:''}${qt?`<div style="font-size:19px;font-family:Georgia,serif;line-height:1.6">${qt}</div>`:''}${KO(x)}</div><div class="mgo" style="display:grid;gap:8px;margin-top:10px">${x.o.map((o,j)=>`<button class="btn ghost" data-j="${j}" style="margin:0;text-align:left;font-size:16px;padding:12px">${MGC[j]} ${esc(o)}</button>`).join('')}</div><div class="mgf"></div>`;
-      C.querySelectorAll('.mgo button').forEach(b=>b.onclick=()=>{if(C.dataset.done)return;C.dataset.done=1;const j=+b.dataset.j;const okJ=x.ai!=null?x.ai:x.o.findIndex(o=>o.toLowerCase()===String(x.a).toLowerCase());const ok=j===okJ;try{alog('📐 문법',(x.q||x.t||x.s||'')+(x.ko?' ('+x.ko+')':''),x.o[j],x.o[okJ],ok)}catch(e){}
-        C.querySelectorAll('.mgo button').forEach((c,q)=>{c.disabled=true;c.style.opacity='1';if(q===okJ)c.style.cssText+=';background:#e6f6ea;border-color:#2e7d6b';if(q===j&&!ok)c.style.cssText+=';background:#fde8e8;border-color:#c0392b'});
-        res(ok,x);fb(C,ok,x,ok?'⭕ 맞았어요!':'❌ 정답: '+MGC[okJ]+' '+esc(x.o[okJ]));try{if(x.au){auReg(x.s,()=>playRange(x.au[0],x.au[1],x.au[2]));playRange(x.au[0],x.au[1],x.au[2])}}catch(e){}next(k,C)});return}
+      /* 12/16 엄마: 문법 객관식도 맞힐 때까지 — 틀린 보기는 지우고 다시 고르기 (처음 고른 답만 기록) */
+      C.querySelectorAll('.mgo button').forEach(b=>b.onclick=()=>{if(C.dataset.done)return;const j=+b.dataset.j;const okJ=x.ai!=null?x.ai:x.o.findIndex(o=>o.toLowerCase()===String(x.a).toLowerCase());const ok=j===okJ;
+        if(!ok){if(!C._w){C._w=x.o[j];try{alog('📐 문법',(x.q||x.t||x.s||'')+(x.ko?' ('+x.ko+')':''),x.o[j],x.o[okJ],false)}catch(e){}}C._n=(C._n||0)+1;b.disabled=true;b.style.cssText+=';background:#fde8e8;border-color:#c0392b;text-decoration:line-through;opacity:.7';
+          C.querySelector('.mgf').innerHTML=`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff0e0"><b style="color:#c0392b">❌ 다시 골라 봐요</b>${x.ko&&!mgNeedKo(x)?`<div style="margin-top:4px;font-size:14px;color:#555">💡 뜻: ${esc(x.ko)}</div>`:''}</div>`;return}
+        C.dataset.done=1;if(!C._w){try{alog('📐 문법',(x.q||x.t||x.s||'')+(x.ko?' ('+x.ko+')':''),x.o[j],x.o[okJ],true)}catch(e){}}C.querySelector('.mgf').innerHTML='';const ok1=!C._w;
+        C.querySelectorAll('.mgo button').forEach((c,q)=>{c.disabled=true;c.style.opacity='1';if(q===okJ)c.style.cssText+=';background:#e6f6ea;border-color:#2e7d6b'});
+        res(ok1,x);fb(C,ok1,x,ok1?'⭕ 맞았어요!':`⭕ ${C._n+1}번째에 맞혔어요 · 정답 ${MGC[okJ]} ${esc(x.o[okJ])}`);try{if(x.au){auReg(x.s,()=>playRange(x.au[0],x.au[1],x.au[2]));playRange(x.au[0],x.au[1],x.au[2])}}catch(e){}next(k,C)});return}
     const done=(ok,mine)=>{try{alog(x.ty==='x'?'📐 내신 서술형':'📐 문법 (쓰기)',(x.ty==='e'?x.w+' → ':'')+(x.q||x.t||x.s||'')+(x.ko?' ('+x.ko+')':''),mine||'',x.a,ok,x.ty==='x'?'w':'x')}catch(e){}res(ok,x);fb(C,ok,x,(ok?'⭕ 맞았어요!':'❌ 정답: '+(x.ty==='e'?esc(x.w)+' → ':'')+esc(x.a))+(!ok&&mine?`<div style="font-size:13px;color:#a33;font-weight:400">내가 쓴 답: ${esc(mine)}</div>`:''));try{if(x.au){auReg(x.s,()=>playRange(x.au[0],x.au[1],x.au[2]));playRange(x.au[0],x.au[1],x.au[2])}}catch(e){}next(k,C)};
     const lock=()=>{C.querySelector('.mgc').disabled=true;C.querySelector('.mgi').disabled=true};
     /* 12/16 엄마: 맞힐 때까지 — 막 쓴 답은 안 받고, 틀리면 1번 첫 글자 힌트 · 2번 반쯤 · 3번 정답 보고 똑같이 따라 쓰기 */
