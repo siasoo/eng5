@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.2</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.4</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -466,6 +466,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
         <div class="r"><b>🔤 스펠링 불러주기<br><small style="font-weight:400;color:var(--sub)">이 학습자만 · 틀렸을 때 철자를 몇 번</small></b><div class="seg" id="spNSeg"></div></div>
         <div class="r"><b>🎉 칭찬 화면<br><small style="font-weight:400;color:var(--sub)">이 학습자만 · 과정을 끝낼 때 캐리커처 축하</small></b><div class="seg" id="cheerSeg"></div></div>
         <div class="r"><b>📰 독해 수준<br><small style="font-weight:400;color:var(--sub)">이 학습자만 · 중학교 준비로 바꾸면 오늘의 학습이 독해 하나만 돼요</small></b><div class="seg" id="dkLvSeg"></div></div>
+        <div class="r"><b>🤒 목 쉬는 날<br><small style="font-weight:400;color:var(--sub)">이 학습자만 · 감기로 목이 아플 때 · 말하기는 속으로 · ✍️ 스펠링 2배 (용돈은 그대로) · 날짜 지나면 저절로 꺼져요</small></b><div class="seg" id="restSeg"></div></div>
         <div class="r"><b>한글 발음 표시<br><small style="font-weight:400;color:var(--sub)">이 학습자만</small></b><div class="seg" id="prSeg"></div></div>
         <div class="r" id="scopeRow"><b>학습 범위<br><small style="font-weight:400;color:var(--sub)">지금 과정만 · 단어는 하루에 한꺼번에</small></b><div class="seg" id="scopeSeg"></div></div>
         <div class="r"><b>시작 단원 바꾸기<br><small style="font-weight:400;color:var(--sub)">지금 과정 · 앞 단원은 끝난 걸로 (복습 없이)</small></b><div style="display:flex;gap:6px;align-items:center"><input type="number" id="jumpN" min="1" style="width:80px"><button class="btn ghost sm" id="jumpB">여기부터</button></div></div>
@@ -561,7 +562,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.2"></script>
+<script src="data1.js?v11.12.4"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1617,7 +1618,7 @@ const gtpForG=k=>{try{if(!k)return '';const id=Object.keys(GPMJ).find(x=>'G'+Str
 /* ✍️ 스펠링 — 12/5 엄마: 1회독 마지막 단계로 매일 조금씩 (직접 타이핑)
    민지 10개: 3일 전쯤 1회독한 필수 7 + 뜻 아는 중학 기본 3 · 민채: 토·일 8 / 월 3 / 그 밖 5 — 뜻 아는 Starter부터, 그다음 1회독한 단어
    틀린 단어는 다음 날 맨 먼저 */
-const spN=()=>{const n=LB().name;if(n==='민채'){const w=new Date(today()+'T12:00:00').getDay();return w===0||w===6?10:w===1?3:5}return 10}; /* 12/12 엄마: 민채 주말 스펠링 10 */
+const spN=()=>{const n=LB().name;if(n==='민채'){const w=new Date(today()+'T12:00:00').getDay();return (w===0||w===6?10:w===1?3:5)*((typeof restOn==='function'&&restOn())?2:1)}return 10*((typeof restOn==='function'&&restOn())?2:1)}; /* 12/12 엄마: 민채 주말 스펠링 10 · 12/16 🤒 목 쉬는 날엔 2배 */
 const spSt=()=>{const b=LB();b.spl=b.spl||{ok:{},bad:{},day:null};const s=b.spl;s.ok=s.ok||{};s.bad=s.bad||{};return s};
 function spPick(){const s=spSt(),N=spN(),D=pvAll(),ps=pvSt(),out=[],seen=new Set();const t3=addDays(today(),-3);
   const add=(w,g,pi)=>{w=String(w||'').trim();const k=w.toLowerCase();if(!w||/\s/.test(w)||seen.has(k)||s.ok[k]||!/^[a-zA-Z'-]+$/.test(w))return false;seen.add(k);out.push({w,g:String(g||''),pi});return true};
@@ -2054,8 +2055,9 @@ function lsCard(box){if(!lsOn()||!box)return;const s=lsSt(),day=lsToday(),P=lsPs
   const el=document.createElement('div');el.id='lsCard';el.style.cssText='margin:0 0 12px;padding:12px;border-radius:14px;background:#f1f7ec;border:2px solid #8cbf6a;text-align:center';
   const pk=(s.v2||{}).pk||0,pct=Math.round(Math.min(pk,P.length)/Math.max(1,P.length)*100);let kl=0;try{kl=kxOn()?kxLeft():0}catch(e){}
   const agN=(day.L||[]).slice(day.i||0).some(x=>x.ag);el.innerHTML=(agN?'<div style="font-size:13px;background:#fff4e0;border-radius:8px;padding:4px 8px;margin-bottom:6px;color:#a0602c">🔁 어제 틀린 지문을 한 번 더 들어요 — 이번엔 꼭 맞혀 봐요!</div>':'')+`<b>🎧 영어 듣기</b> <span style="font-size:12.5px;color:#5a7a45">${esc(me.nm)} · 지문 ${Math.min(pk,P.length)}/${P.length}</span><div style="height:8px;border-radius:4px;background:#d9ead0;overflow:hidden;margin:6px 0 8px"><div style="height:100%;width:${pct}%;background:#5a9a3c"></div></div>`+
-   (!day.L.length?`<div style="font-size:14px">다음 지문은 준비 중이에요 · 엄마에게 알려 주세요</div>`:day.done&&!kl?`<div style="font-size:15px">✅ 오늘 듣기 끝! ${esc(day.sc||'')}</div>`:`<div style="font-size:13.5px;color:#557">${kl?`🎯 중요 표현 ${kl}개 → `:''}📻 지문 ${day.L.length}개 · 4번씩 들어요</div><button class="btn" id="lsGo" style="width:100%;margin-top:8px">${day.i||(day.st&&Object.keys(day.st).length)?'▶ 이어서':'▶ 시작'}</button>`);
+   (!day.L.length?`<div style="font-size:14px">다음 지문은 준비 중이에요 · 엄마에게 알려 주세요</div>`:day.done&&!kl?`<div style="font-size:15px">✅ 오늘 듣기 끝! ${esc(day.sc||'')}</div><button class="btn ghost" id="lsFlH" style="width:100%;margin-top:8px">🎬 오늘 지문 이어서 듣기</button>`:`<div style="font-size:13.5px;color:#557">${kl?`🎯 중요 표현 ${kl}개 → `:''}📻 지문 ${day.L.length}개 · 4번씩 들어요</div><button class="btn" id="lsGo" style="width:100%;margin-top:8px">${day.i||(day.st&&Object.keys(day.st).length)?'▶ 이어서':'▶ 시작'}</button>`)+(day.done&&day.L.length?`<button class="btn ghost" id="lsFlH" style="width:100%;margin-top:8px">🎬 오늘 지문 이어서 듣기</button>`:'');
   const after=box.querySelector('#mgCard')||box.querySelector('#pvCard');if(after)after.after(el);else box.prepend(el);
+  {const fh=el.querySelector('#lsFlH');if(fh)fh.onclick=()=>{try{lsFlowRun()}catch(e){}}}
   const g=el.querySelector('#lsGo');if(g)g.onclick=()=>{let kl2=0;try{kl2=kxOn()?kxLeft():0}catch(e){}if(kl2&&!kxToday().done)kxRun(()=>{if(!lsToday().done)lsRun2(lsToday());else renderAll()});else lsRun2(day)}}
 const LS_STOP=new Set("a an the i you he she it we they me him her us them my your his its our their is am are was were be been do does did to of in on at for and or but so with this that these those what how can will would should could there here just very really not don't i'm it's you're let's she's he's yes no oh okay hi hello mom dad".split(' '));
 function lsBlanks(en,mc){let kw=null;try{const K=kxAll(),n=' '+String(en).toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ')+' ';for(const x of K){const e=' '+x.e.toLowerCase().replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim()+' ';if(e.split(' ').length>3&&n.includes(e)){kw=x.e.replace(/[.?!,]/g,'').split(' ');break}}}catch(e){}
@@ -2133,7 +2135,7 @@ function lsRun2(day){const m=stcBox();let stop=false;const live=()=>!stop&&docum
    day.sc=`문제 ${qo}/${day.L.length} · 안 들린 지문 ${ag}${day.miss?' · 🙊 안 따라함 '+day.miss+'문장':''}`;let ks='';try{const kd=kxToday();ks=kd.sum?' · '+kd.sum:''}catch(e){}save();
    try{lsFin2(day.sc+ks)}catch(e){}
    try{await lsVac(card,live,day,fade)}catch(e){}if(!live())return;
-   const F=card(`<div style="text-align:center"><div style="font-size:40px">🎉</div><h3 style="margin:4px 0">오늘 듣기 끝!</h3><div style="font-size:15px">${esc(day.sc)}</div><button class="btn" id="lsX" style="width:100%;margin-top:10px">닫기</button></div>`);F.querySelector('#lsX').onclick=close})()}
+   const F=card(`<div style="text-align:center"><div style="font-size:40px">🎉</div><h3 style="margin:4px 0">오늘 듣기 끝!</h3><div style="font-size:15px">${esc(day.sc)}</div><button class="btn green" id="lsFl" style="width:100%;margin-top:10px">🎬 오늘 지문 이어서 듣기</button><button class="btn ghost" id="lsX" style="width:100%;margin-top:8px">닫기</button></div>`);F.querySelector('#lsX').onclick=close;F.querySelector('#lsFl').onclick=()=>{close();setTimeout(()=>{try{lsFlowRun()}catch(e){}},50)}})()}
 function lsFin2(msg){const s=lsSt();s.log=s.log||[];s.log.push({d:today(),sc:msg});save();try{const tp=(S.ntfy||'').trim();if(tp)fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:`🎧 ${LB().name} 듣기 끝`,message:msg,tags:['headphones']})}).catch(()=>{})}catch(e){}}
 function lsFin(day,sc,msg){const s=lsSt();day.done=true;day.sc=sc;s.k=day.k+1;s.log.push({d:day.d,k:day.k,sc});save();
   try{const tp=(S.ntfy||'').trim();if(tp)fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:`🎧 ${LB().name} 듣기 ${sc}`,message:msg,tags:['headphones']})}).catch(()=>{})}catch(e){}}
@@ -6710,7 +6712,14 @@ function micUI(){
   return ui;
 }
 /* 11/14 엄마: 🤫 밖에서 하기 — 엄마만, 오늘만(다음 날 자동으로 꺼짐). 따라 말하기는 '말했어요 ▶', 채점(실력 확인 등)은 바로 직접 확인 */
-const quietOn=()=>{try{return !isKidN()&&LB().quietD===today()}catch(e){return false}};
+const restOn=()=>{try{const t=LB().restTo;return !!t&&today()<=t}catch(e){return false}};
+const quietOn=()=>{try{return restOn()||(!isKidN()&&LB().quietD===today())}catch(e){return false}};
+setTimeout(()=>{try{const h0=stcHear;stcHear=function(){return restOn()?sleep(1200).then(()=>null):h0.apply(this,arguments)}}catch(e){}
+  try{const f0=ftHear;ftHear=function(){return restOn()?Promise.resolve(null):f0.apply(this,arguments)}}catch(e){}
+  try{const m0=micInit;micInit=async function(){if(restOn())return false;return m0.apply(this,arguments)}}catch(e){}
+  try{const r0=renderAll;renderAll=function(){const v=r0.apply(this,arguments);try{restBan()}catch(e){}return v};restBan()}catch(e){}},0);
+function restBan(){const sp=document.querySelector('.brand span');if(!sp)return;if(!sp.dataset.o)sp.dataset.o=sp.innerHTML;
+  if(restOn()){const t=LB().restTo,md=t.slice(5).replace('-','/').replace(/^0/,'').replace('/0','/');sp.innerHTML='🤒 목 쉬는 날 (~'+md+') · 소리 안 내고 속으로 해요';sp.style.color='#c0392b'}else{sp.innerHTML=sp.dataset.o;sp.style.color=''}}
 async function speak(ui,need,recKey,tok,sil){
   ui.nagged=false;
   if(quietOn())return quietWait(ui,Math.min(7,Math.max(3,(need||0.5)*5)),tok); // 🤫 밖에서 하기: 생각할 시간 준 뒤 '생각했어요 ▶'
@@ -9789,6 +9798,7 @@ function renderSettings(){try{renderOff()}catch(e){}if($('placeTogB'))$('placeTo
   seg('spNSeg',['1','2','3'],()=>String(LB().spN||3),v=>{LB().spN=+v},v=>v+'번');
   seg('cheerSeg',['on','off'],()=>LB().cheerOff?'off':'on',v=>{LB().cheerOff=v==='off'},v=>v==='on'?'켜기':'끄기');
   seg('dkLvSeg',['e5','m1'],()=>LB().dkLv||'e5',v=>{const b=LB();const was=b.dkLv||'e5';b.dkLv=v;if(v==='m1'&&was!=='m1'&&confirm('오늘의 학습을 독해 하나만 남길까요?\n(취소를 누르면 지금 목록에 독해만 더해요)'))b.todayList=['dk'];else if(!(b.todayList||[]).includes('dk'))(b.todayList=b.todayList||[]).push('dk');b.dkAdd=1;setTimeout(renderAll,0)},v=>v==='e5'?'5학년':'중학교 준비');
+  seg('restSeg',['0','1','3','5','7'],()=>{const t=LB().restTo;if(!t||today()>t)return '0';return LB().restN||'3'},v=>{const b=LB();if(v==='0'){delete b.restTo;delete b.restN}else{b.restTo=addDays(today(),+v-1);b.restN=v}try{restBan()}catch(e){}},v=>v==='0'?'끄기':v==='1'?'오늘만':v+'일');
   seg('prSeg',['first','always','off'],()=>PRM(),v=>{LB().prMode=v},v=>({first:'처음 배울 때만 (추천)',always:'항상',off:'끄기'})[v]);
   seg('scopeSeg',['all','w','s'],()=>SCOPE(),v=>{if(!isIpy())return;LB()['scope_'+S.course]=v;const cu=L().cur;if(cu&&!cu.k){migCur(cu);cu.cg=null}const P=L().plan;if(P&&P.date===today()&&!P.tasks.some(x=>x.done))L().plan=null},v=>({all:'단어+문장',w:'단어만',s:'문장만'})[v]);
   seg('ipyNewSeg',S.course==='wd'?[10,20,30,40,50]:[5,7,10,15,20,25,30],()=>NEWR(),v=>{LB()['new_'+(isIpy()?S.course:'ipy')]=v;if(isIpy()){const cu=L().cur;if(cu&&!cu.k&&!(cu.hist&&cu.hist.length&&cu.cg&&0))cu.cg=null}const P=L().plan;if(isIpy()&&P&&P.date===today()&&!P.tasks.some(x=>x.done)){L().plan=null}},v=>v+'개');
@@ -10227,14 +10237,15 @@ function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast(
   /* 이어듣기: 한 장면 통째로 */
   const flow=async(sc,r)=>{window.__scF=sc.a||1;const a=sc.L[0][0],b=sc.L[sc.L.length-1][1];await wait();if(!live())return;spd(r);let tk=true;(async()=>{while(tk&&live()){let tt=0;try{tt=segA.currentTime||0}catch(e){}const i=sc.L.findIndex(l=>tt>=l[0]-0.1&&tt<l[1]+0.3);if(i>=0)hi(i);await sleep(250)}})();await earPlay(a,b,r);tk=false;hi(-1);await wait()};
   /* 🤔 장면들 다 듣고 → 전체 문장 띄우기 → 안 들린 문장 한꺼번에 고르기 → 문장마다 N번씩 (5~20) */
-  const pickAll=async(ks,hd)=>{let N=10;try{N=Math.min(20,Math.max(5,+localStorage.getItem('eng5_eaN')||10))}catch(e){}
+  const pickAll=async(ks,hd)=>{let N=10;try{N=Math.min(20,Math.max(5,+localStorage.getItem('eng5_eaN')||10))}catch(e){}let MD='f';try{MD=localStorage.getItem('eng5_eaMd')==='s'?'s':'f'}catch(e){}
     const pick=new Set();spd(0);
     L.innerHTML=`<div style="padding:10px 2px"><div style="font-size:13px;color:#7a6650">${hd}</div><b style="font-size:18px">🤔 안 들린 문장 고르기</b><div style="font-size:13.5px;color:#2b5d9a;margin-top:4px">안 들렸던 문장을 모두 눌러 고르고 ▶ 를 누르면 한 문장씩 여러 번 들려줘요</div>
-      <div style="padding:10px 0 4px;margin-top:8px;border-bottom:1px solid #e8e0d4"><div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:8px"><span>문장마다</span><button class="btn ghost sm" id="eaNm">−</button><b id="eaNv" style="font-size:18px;min-width:2.5em;text-align:center">${N}번</b><button class="btn ghost sm" id="eaNp">＋</button><span style="font-size:12.5px;color:#888">(5~20)</span></div>
+      <div style="padding:10px 0 4px;margin-top:8px;border-bottom:1px solid #e8e0d4"><div style="display:flex;align-items:center;gap:8px;justify-content:center;margin-bottom:8px"><span>문장마다</span><button class="btn ghost sm" id="eaNm">−</button><b id="eaNv" style="font-size:18px;min-width:2.5em;text-align:center">${N}번</b><button class="btn ghost sm" id="eaNp">＋</button><span style="font-size:12.5px;color:#888">(5~20)</span></div><div style="display:flex;gap:6px;justify-content:center;margin-bottom:8px"><button class="btn ghost sm eaMd" data-m="f">🎧 흘려듣기</button><button class="btn ghost sm eaMd" data-m="s">🗣 따라하기</button></div><div id="eaMdT" style="font-size:12.5px;color:#7a6650;text-align:center;margin-bottom:8px"></div>
       <button class="btn green" id="eaGo" style="width:100%">▶ 고른 문장 <span id="eaPc">0</span>개 · 각각 ${N}번 듣기</button><button class="btn ghost" id="eaOk" style="width:100%;margin-top:6px">😎 다 들렸어요 (넘어가기)</button></div>      ${ks.map(k=>{const sc=D.S[k];return `<div style="margin-top:12px;font-weight:800;color:#7a6650">${esc(sc.t)}</div>`+sc.L.map((l,i)=>`<div class="eaPk" data-k="${k}" data-i="${i}" style="padding:7px 10px;border-radius:10px;margin:4px 0;border:2px solid #e8e0d4;cursor:pointer"><div style="font-size:16.5px;font-weight:700">${esc(l[2])}${earVB(sc,l)}</div>${l[4]&&showP?`<div style="font-size:13.5px;color:#2b7a4b;font-weight:600">${esc(l[4])}</div>`:''}<div style="font-size:13.5px;color:#6b5a48">${esc(l[3])}</div></div>`).join('')}).join('')}
 <button class="btn green" id="eaGo2" style="width:100%;margin-top:12px">▶ 고른 문장 듣기</button></div>`;
     const upd=()=>{m.querySelector('#eaNv').textContent=N+'번';m.querySelector('#eaPc').textContent=pick.size;m.querySelector('#eaGo').innerHTML=`▶ 고른 문장 <span id="eaPc">${pick.size}</span>개 · 각각 ${N}번 듣기`;try{localStorage.setItem('eng5_eaN',N)}catch(e){}};
     m.querySelectorAll('.eaPk').forEach(x=>x.onclick=()=>{const key=x.dataset.k+':'+x.dataset.i;pick.has(key)?pick.delete(key):pick.add(key);x.style.borderColor=pick.has(key)?'#e08a2c':'#e8e0d4';x.style.background=pick.has(key)?'#fff3c4':'';upd()});
+    const mdU=()=>{m.querySelectorAll('.eaMd').forEach(b=>{const on=b.dataset.m===MD;b.style.background=on?'#1f3b63':'';b.style.color=on?'#fff':''});m.querySelector('#eaMdT').textContent=MD==='f'?'틈 없이 쭉 · 귀에 익히기':'한 번 듣고 → 쉬는 동안 소리 내서 따라 말하기';try{localStorage.setItem('eng5_eaMd',MD)}catch(e){}};mdU();m.querySelectorAll('.eaMd').forEach(b=>b.onclick=()=>{MD=b.dataset.m;mdU()});
     m.querySelector('#eaNm').onclick=()=>{N=Math.max(5,N-1);upd()};m.querySelector('#eaNp').onclick=()=>{N=Math.min(20,N+1);upd()};
     try{L.scrollTop=0;m.scrollTop=0}catch(e){}
     const go=await new Promise(r=>{m.querySelector('#eaGo').onclick=m.querySelector('#eaGo2').onclick=()=>{if(!pick.size){toast('안 들린 문장을 먼저 눌러 골라요');return}r(1)};m.querySelector('#eaOk').onclick=()=>r(0)});
@@ -10249,13 +10260,19 @@ function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast(
       let sk=false;m.querySelector('#eaSk').onclick=()=>{sk=true;try{stopSeg()}catch(e){}};const rc=t=>{const e=m.querySelector('#eaRc');if(e)e.textContent=t};
       rc('🇰🇷 한글 뜻');await K(l[3]);
       const VV=earVoices(D.S[k],l);
-      for(let n=1;n<=N&&live()&&!sk;n++){const v=VV[(n-1)%VV.length];rc(`🔊 ${n} / ${N}`+(VV.length>1?` · 🎙 ${(n-1)%VV.length+1}/${VV.length}${v.nm?' '+v.nm:''}`:''));await wait();if(!live())return;try{await v.play(1)}catch(e){await sleep(500)}await wait();if(sk)break;await sleep(Math.min(3000,(l[1]-l[0])*600+700))}}
+      for(let n=1;n<=N&&live()&&!sk;n++){const v=VV[(n-1)%VV.length];rc((MD==='s'?'🗣 따라하기 ':'🎧 ')+`${n} / ${N}`+(VV.length>1?` · 🎙 ${(n-1)%VV.length+1}/${VV.length}${v.nm?' '+v.nm:''}`:''));await wait();if(!live())return;try{await v.play(1)}catch(e){await sleep(500)}await wait();if(sk)break;if(MD==='s'){const e=m.querySelector('#eaRc');if(e)e.textContent='🗣 따라 말해요…';await sleep(Math.min(9000,(l[1]-l[0])*1300+1200))}else await sleep(450)}}
   };
+  /* 🎬 전체 듣기: 장면 통째로 1.2배 · 연속 5~20번 (12/16 엄마: 상황이 이해되게 쭉) */
+  const fullListen=async(ids,title)=>{let RN=10;try{RN=Math.min(20,Math.max(5,+localStorage.getItem('eng5_eaRN')||10))}catch(e){}spd(0);
+      const r=await new Promise(res=>{L.innerHTML=`<div style="padding:16px 2px;text-align:center"><b style="font-size:18px">${title}</b><div style="font-size:14px;color:#666;margin-top:6px">장면 ${ids.length}개를 끊지 않고 1.2배로 쭉 반복해서 들어요.<br>상황이 그려질 때까지 · 설거지·운전하면서 틀어 두기 좋아요.</div><div style="display:flex;align-items:center;gap:8px;justify-content:center;margin:14px 0"><span>연속</span><button class="btn ghost sm" id="eaRm">−</button><b id="eaRv" style="font-size:20px;min-width:2.8em">${RN}번</b><button class="btn ghost sm" id="eaRp">＋</button><span style="font-size:12.5px;color:#888">(5~20)</span></div><button class="btn green" id="eaRg" style="width:100%">🎬 이어듣기 시작</button><button class="btn ghost" id="eaRs" style="width:100%;margin-top:6px">⏭ 이번엔 건너뛰기</button></div>`;
+        const u=()=>{m.querySelector('#eaRv').textContent=RN+'번';try{localStorage.setItem('eng5_eaRN',RN)}catch(e){}};m.querySelector('#eaRm').onclick=()=>{RN=Math.max(5,RN-1);u()};m.querySelector('#eaRp').onclick=()=>{RN=Math.min(20,RN+1);u()};
+        m.querySelector('#eaRg').onclick=()=>res(0);m.querySelector('#eaRs').onclick=()=>res(1)});
+      if(r===0){let quit=false;outer:for(let n=1;n<=RN&&live();n++)for(let j=0;j<ids.length;j++){if(!live()||quit)break outer;view(`🎬 이어듣기 ${n}/${RN}번째 · 장면 ${j+1}/${ids.length} · 1.2배`,D.S[ids[j]],'<button class="btn ghost sm" id="eaQt">⏹ 이어듣기 그만</button>');if(n>1&&showT)m.querySelector('#eaTx').click();const q=m.querySelector('#eaQt');if(q)q.onclick=()=>{quit=true;try{stopSeg()}catch(e){}};await flow(D.S[ids[j]],1.2);await sleep(700)}}};
   const lineByLine=async sc=>{for(let i=0;i<sc.L.length&&live();i++){const l=sc.L[i];hi(i);sub(`한 줄씩 ${i+1}/${sc.L.length} · 🇰🇷 한글 뜻`);await K(l[3]);if(!live())return;sub(`한 줄씩 ${i+1}/${sc.L.length} · 🔊 영어`);await P(l[0],l[1],1);sub(`한 줄씩 ${i+1}/${sc.L.length} · 🗣 따라 말해 보세요`);await sleep(Math.min(8000,(l[1]-l[0])*1300+1200));await wait();sub(`한 줄씩 ${i+1}/${sc.L.length} · 🔊 한 번 더`);await P(l[0],l[1],1);
     const VV=earVoices(sc,l).slice(1,3);for(let j=0;j<VV.length&&live();j++){sub(`한 줄씩 ${i+1}/${sc.L.length} · 🎙 다른 성우 ${j+1}/${VV.length}${VV[j].nm?' · '+VV[j].nm:''}`);await sleep(350);await wait();try{await VV[j].play(1)}catch(e){}await wait()}
     window.__scF=sc.a||1;await sleep(400)}};
   const fin=(html)=>{L.innerHTML=`<div style="padding:20px 4px;text-align:center"><div style="font-size:40px">🎉</div>${html}<button class="btn green" id="eaEnd" style="width:100%;margin-top:14px">닫기</button></div>`;m.querySelector('#eaEnd').onclick=close;spd(0)};
-  if(mode==='free')return earFree();if(mode==='wk')return earWeek();
+  if(mode==='free')return earFree();if(mode==='today'){(async()=>{const lg=st.log[t];let ids=lg?D.D[lg.d].s.slice():[];if(!ids.length)ids=earDue();if(!ids.length)ids=Object.keys(st.s).map(Number).slice(-5);if(!ids.length){fin('<b>아직 들은 장면이 없어요</b>');return}await fullListen(ids,`오늘 장면 ${ids.length}개 이어듣기`);if(live())fin('<b style="font-size:18px">이어듣기 끝!</b>')})();return}if(mode==='wk')return earWeek();
   (async()=>{
     /* 1) 오늘 새 장면 */
     const nd=earNew();let lg=st.log[t];
@@ -10267,12 +10284,7 @@ function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast(
         st.s[k]=Object.assign(st.s[k]||{},{d0:t,n:0,due:addDays(t,1),sl:0});lg.k=j+1;save()}
       if(!live())return;
       if(!lg.pk){await pickAll(ids,`🆕 오늘 장면 ${ids.length}개 다 들었어요 · ${esc(day.c)}`);if(!live())return;lg.pk=1;save()}
-      /* 🎬 전체 듣기: 5장면 통째로 1.2배 · 연속 10~20번 */
-      let RN=10;try{RN=Math.min(20,Math.max(10,+localStorage.getItem('eng5_eaRN')||10))}catch(e){}
-      const r=await new Promise(res=>{const A=m.querySelector('#eaAct')||L;L.innerHTML=`<div style="padding:16px 2px;text-align:center"><b style="font-size:18px">오늘 장면 ${ids.length}개 끝!</b><div style="font-size:14px;color:#666;margin-top:6px">마지막으로 ${ids.length}개를 끊지 않고 1.2배로 쭉 반복해서 들어요.<br>설거지·운전하면서 틀어 두기 좋아요.</div><div style="display:flex;align-items:center;gap:8px;justify-content:center;margin:14px 0"><span>연속</span><button class="btn ghost sm" id="eaRm">−</button><b id="eaRv" style="font-size:20px;min-width:2.8em">${RN}번</b><button class="btn ghost sm" id="eaRp">＋</button><span style="font-size:12.5px;color:#888">(10~20)</span></div><button class="btn green" id="eaRg" style="width:100%">🎬 전체 듣기 시작</button><button class="btn ghost" id="eaRs" style="width:100%;margin-top:6px">건너뛰기</button></div>`;
-        const u=()=>{m.querySelector('#eaRv').textContent=RN+'번';try{localStorage.setItem('eng5_eaRN',RN)}catch(e){}};m.querySelector('#eaRm').onclick=()=>{RN=Math.max(10,RN-1);u()};m.querySelector('#eaRp').onclick=()=>{RN=Math.min(20,RN+1);u()};
-        m.querySelector('#eaRg').onclick=()=>res(0);m.querySelector('#eaRs').onclick=()=>res(1)});
-      if(r===0){let quit=false;outer:for(let n=1;n<=RN&&live();n++)for(let j=0;j<ids.length;j++){if(!live()||quit)break outer;view(`🎬 전체 듣기 ${n}/${RN}번째 · 장면 ${j+1}/${ids.length} · 1.2배`,D.S[ids[j]],'<button class="btn ghost sm" id="eaQt">⏹ 전체 듣기 그만</button>');if(n>1&&showT)m.querySelector('#eaTx').click();const q=m.querySelector('#eaQt');if(q)q.onclick=()=>{quit=true;try{stopSeg()}catch(e){}};await flow(D.S[ids[j]],1.2);await sleep(700)}}
+      await fullListen(ids,`오늘 장면 ${ids.length}개 끝!`);
       lg.done=true;st.i=Math.max(st.i,lg.d+1);save()}
     /* 2) 복습 (이어듣기만) */
     const due=earDue();for(let x=0;x<due.length&&live();x++){const k=due[x],sc=D.S[k],s=st.s[k];const r=Math.max(1.0,SC_SPD[s.n]-(s.sl?0.1:0));
@@ -10283,8 +10295,8 @@ function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast(
     if(due.length)await pickAll(due,`🔁 복습 ${due.length}장면 다 들었어요`);
     if(!live())return;
     const sun=new Date(t+'T12:00:00').getDay()===0;
-    fin(`<b style="font-size:18px">오늘 듣기 끝!</b><div style="margin-top:6px;color:#555">들은 장면 ${Object.keys(st.s).length}개 · 외운 문장 ${earMem()}개</div>${sun?'<button class="btn" id="eaWkB" style="width:100%;margin-top:10px">📝 이번 주 확인 (한글 듣고 먼저 말하기)</button>':''}<button class="btn ghost" id="eaFrB" style="width:100%;margin-top:8px">🎬 몰아 듣기 (지난 장면 쭉)</button>`);
-    const w=m.querySelector('#eaWkB');if(w)w.onclick=()=>{close();earRun('wk')};m.querySelector('#eaFrB').onclick=()=>{close();earRun('free')}})();
+    fin(`<b style="font-size:18px">오늘 듣기 끝!</b><div style="margin-top:6px;color:#555">들은 장면 ${Object.keys(st.s).length}개 · 외운 문장 ${earMem()}개</div>${sun?'<button class="btn" id="eaWkB" style="width:100%;margin-top:10px">📝 이번 주 확인 (한글 듣고 먼저 말하기)</button>':''}<button class="btn green" id="eaTdB" style="width:100%;margin-top:10px">🎬 오늘 장면 이어듣기 (5~20번 쭉)</button><button class="btn ghost" id="eaFrB" style="width:100%;margin-top:8px">🎬 몰아 듣기 (지난 장면 쭉)</button>`);
+    const w=m.querySelector('#eaWkB');if(w)w.onclick=()=>{close();earRun('wk')};m.querySelector('#eaFrB').onclick=()=>{close();earRun('free')};m.querySelector('#eaTdB').onclick=()=>{close();earRun('today')}})();
   /* 🎬 몰아 듣기: 들었던 장면 끊지 않고 */
   async function earFree(){const ks=Object.keys(st.s).map(Number);if(!ks.length){fin('<b>아직 들은 장면이 없어요</b>');return}let r=1.2;
     for(let x=0;live();x++){const k=ks[x%ks.length],sc=D.S[k];view(`🎬 몰아 듣기 ${x%ks.length+1}/${ks.length}`,sc,`<button class="btn ghost sm" id="eaR">⏩ ${r.toFixed(1)}배 바꾸기</button>`);const b=m.querySelector('#eaR');if(b)b.onclick=()=>{r=r>=1.4?1.0:Math.round((r+0.1)*10)/10;b.textContent=`⏩ ${r.toFixed(1)}배 바꾸기`};await flow(sc,r);await sleep(900)}}
@@ -10333,6 +10345,25 @@ async function lsVac(card,live,day,fade){const P=lsPs(),v=lsSt().v2;
   let skip=false;c.querySelector('.lsVS').onclick=()=>{skip=true;try{stopSeg()}catch(e){}};
   for(let x=0;x<ks.length&&live()&&!skip;x++){c.querySelector('.lsVF').textContent=`듣는 중… ${x+1}/${ks.length}`;try{await lsPlayR(P[ks[x]].q[4],r)}catch(e){}await sleep(600)}
   if(live()){c.querySelector('.lsVF').textContent='✅ 이어듣기 끝!';c.querySelector('.lsVS').remove();fade(c)}}
+/* 12/16 엄마: 평소에도 오늘 지문 이어서 쭉 듣기 — 횟수 1~5 (기본 3) · 민지 1.2배 · 민채 1.0배 · 대본은 숨김(👀로 보기) */
+function lsTodayKs(){const day=lsToday();return [...(day.L||[]).map(x=>x.k),...((day.vq&&day.vq.L)||[])]}
+function lsFlowRun(){const P=lsPs(),ks=lsTodayKs().filter(k=>P[k]);if(!ks.length){toast('오늘 들은 지문이 없어요');return}const r=lsFlowR();
+  const m=stcBox();let stop=false,quit=false;const live=()=>!stop&&document.body.contains(m);const close=()=>{stop=true;try{stopSeg()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
+  const L=stcHead(m,'<b>🎬 오늘 지문 이어듣기</b>');m.querySelector('#stcQ').onclick=close;
+  let N=3;try{N=Math.min(5,Math.max(1,+localStorage.getItem('eng5_lsFN')||3))}catch(e){}
+  L.innerHTML=`<div style="padding:18px 2px;text-align:center"><div style="font-size:40px">🎧</div><b style="font-size:18px">오늘 들은 지문 ${ks.length}개를 쭉 이어서</b><div style="font-size:14px;color:#666;margin-top:6px">${r.toFixed(1)}배 · 끊지 않고 들어요 · 무슨 상황인지 떠올리면서!</div>
+   <div style="display:flex;align-items:center;gap:8px;justify-content:center;margin:16px 0"><span>반복</span><button class="btn ghost sm" id="lfM">−</button><b id="lfV" style="font-size:20px;min-width:2.6em">${N}번</b><button class="btn ghost sm" id="lfP">＋</button><span style="font-size:12.5px;color:#888">(1~5)</span></div>
+   <button class="btn green" id="lfGo" style="width:100%">▶ 이어서 듣기 시작</button></div>`;
+  const u=()=>{L.querySelector('#lfV').textContent=N+'번';try{localStorage.setItem('eng5_lsFN',N)}catch(e){}};L.querySelector('#lfM').onclick=()=>{N=Math.max(1,N-1);u()};L.querySelector('#lfP').onclick=()=>{N=Math.min(5,N+1);u()};
+  L.querySelector('#lfGo').onclick=async()=>{let showS=false;
+    for(let n=1;n<=N&&live()&&!quit;n++)for(let x=0;x<ks.length&&live()&&!quit;x++){const p=P[ks[x]],q=p.q,ln=q[7]||[];
+      L.innerHTML=`<div style="padding:14px 2px;text-align:center"><div style="font-size:13px;color:#5a7a45;font-weight:700">🎬 ${n}/${N}번째 · 지문 ${x+1}/${ks.length} · ${r.toFixed(1)}배</div><div style="font-size:16px;font-weight:700;margin:6px 0">${esc(p.t)}</div><div style="font-size:40px;margin:8px 0">🎧</div>
+        <div style="display:flex;gap:8px;justify-content:center"><button class="btn ghost sm" id="lfS">${showS?'🙈 대본 숨기기':'👀 대본 보기'}</button><button class="btn ghost sm" id="lfQ">⏹ 그만 듣기</button></div>
+        <div id="lfT" style="text-align:left;margin-top:10px;${showS?'':'display:none'}">${ln.map(l=>`<div style="padding:6px 8px;border-radius:8px;margin:3px 0;background:#fff"><div style="font-size:16px;font-weight:700">${esc(l[0])}</div><div style="font-size:13.5px;color:#6b5a48">${esc(l[1]||'')}</div></div>`).join('')}</div></div>`;
+      L.querySelector('#lfS').onclick=e=>{showS=!showS;L.querySelector('#lfT').style.display=showS?'':'none';e.target.textContent=showS?'🙈 대본 숨기기':'👀 대본 보기'};
+      L.querySelector('#lfQ').onclick=()=>{quit=true;try{stopSeg()}catch(e){}};
+      try{await lsPlayR(q[4],r)}catch(e){}await sleep(800)}
+    if(!live())return;L.innerHTML=`<div style="padding:24px 2px;text-align:center"><div style="font-size:40px">🎉</div><b style="font-size:18px">이어듣기 끝!</b><button class="btn" id="lfX" style="width:100%;margin-top:14px">닫기</button></div>`;L.querySelector('#lfX').onclick=close}}
 
 </script></body>
 </html>
