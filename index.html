@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.8</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.9</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -562,7 +562,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.8"></script>
+<script src="data1.js?v11.12.9"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -5453,7 +5453,10 @@ async function ntfySend(R,test){const tp=(S.ntfy||'').trim();if(!tp)return false
   try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:test?'영어방 알림 테스트':R.night?`${R.nm} 하루 정리`:R.second?`${R.nm} 오늘 할 일 모두 끝!`:`${R.nm} 공부 ${R.allDone?'끝!':'기록'}`,message:reportText(R).slice(0,3900),...(R.delayAt?{delay:String(R.delayAt)}:{}),tags:[test?'bell':R.night?'crescent_moon':R.second?'white_check_mark':R.allDone?'tada':'memo']})});return r.ok}catch(e){return false}}
 let ntfyBusy=false;
 /* 📮 11/16 엄마: 홈 화면에서 아이에게 피드백 보내기 + 읽음 확인 (엄마 '나' 화면만) */
-function fbRe(x){return fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:String(S.ntfy).trim(),title:`📮 ${x.k}에게 엄마 피드백 (다시)`,message:`${x.k}: ${x.tx}`,tags:['memo'],priority:1} /* 11/22 엄마: 다시 보낼 땐 조용히 (소리·팝업 없이) */)}).catch(()=>{})}
+async function fbPost(k,tx,title,pri){const enc=new TextEncoder(),parts=[];let cur='';for(const ln of String(tx).split('\n')){const t=cur?cur+'\n'+ln:ln;if(enc.encode(t).length>3300&&cur){parts.push(cur);cur=ln}else cur=t}if(cur)parts.push(cur);
+  const id=Date.now().toString(36);for(let i=0;i<parts.length;i++){const msg=parts.length>1?`${k}: [${i+1}/${parts.length} #${id}] ${parts[i]}`:`${k}: ${parts[i]}`;const o={topic:String(S.ntfy).trim(),title:title+(parts.length>1?` (${i+1}/${parts.length})`:''),message:msg,tags:['memo']};if(pri)o.priority=pri;
+    const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw new Error('ntfy '+r.status);if(i<parts.length-1)await new Promise(z=>setTimeout(z,500))}return parts.length}
+function fbRe(x){return fbPost(x.k,x.tx,`📮 ${x.k}에게 엄마 피드백 (다시)`,1).catch(()=>{})}
 async function fbSendRender(){const el=$('fbSend');if(!el)return;if(LB().name!=='나'){el.innerHTML='';return}
   const kids=['민지','민채'],sent=(S.fbSent||[]).slice(-6);
   el.innerHTML=`<div style="margin-top:12px;padding:12px;border-radius:14px;background:#fff;border:1px solid var(--line,#e8e2d6)"><b style="font-size:17px">📮 아이에게 피드백 보내기</b>
@@ -5463,7 +5466,7 @@ async function fbSendRender(){const el=$('fbSend');if(!el)return;if(LB().name!==
     <button class="btn green" id="fbGo" style="width:100%;margin-top:6px">📮 보내기</button>
     <div id="fbSt" style="margin-top:8px;font-size:14px">${sent.length?'불러오는 중…':''}</div></div>`;
   $('fbGo').onclick=async()=>{const k=(el.querySelector('[name=fbKid]:checked')||{}).value,tx=$('fbTx').value.trim();if(!S.ntfy){toast('설정에서 알림 주소를 먼저 넣어요');return}if(!tx){toast('보낼 내용을 붙여 넣어요');return}
-    try{const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:String(S.ntfy).trim(),title:`📮 ${k}에게 엄마 피드백`,message:`${k}: ${tx}`,tags:['memo']})});if(!r.ok)throw 0}catch(e){toast('보내지 못했어요 · 인터넷을 확인해 주세요');return}
+    try{await fbPost(k,tx,`📮 ${k}에게 엄마 피드백`)}catch(e){toast('보내지 못했어요 · 인터넷을 확인해 주세요');return}
     S.fbSent=(S.fbSent||[]).concat([{k,t:Date.now(),last:Date.now(),n:tx.length,h:tx.slice(0,30),tx}]).slice(-20);save();toast(`📮 ${k}에게 보냈어요! 다음에 영어방을 열면 먼저 나와요`);fbSendRender()};
   if(!sent.length||!S.ntfy)return;
   let rd=[];try{const r=await fetch('https://ntfy.sh/'+encodeURIComponent(String(S.ntfy).trim())+'/json?poll=1&since=48h');const tx=await r.text();rd=tx.split('\n').filter(Boolean).map(z=>{try{return JSON.parse(z)}catch(e){return null}}).filter(m=>m&&m.event==='message'&&/^✅ .+ 엄마 피드백 읽음/.test(m.message||''))}catch(e){}
@@ -5482,7 +5485,7 @@ async function fbFetch(force){try{if(!isKidN()||!S.ntfy||(!force&&Date.now()-FB_
   const re=new RegExp('^\\s*(?:📮\\s*)?'+nm+'\\s*[:：]');
   const L=tx.split('\n').filter(Boolean).map(z=>{try{return JSON.parse(z)}catch(e){return null}}).filter(m=>m&&m.event==='message'&&m.message&&re.test(m.message)).sort((a,c)=>a.time-c.time);
   const seen=b.fbSeen||[],hs=new Set();const nw=L.filter(m=>{const h=fbH(m.message);if(seen.includes(m.id)||seen.includes(h)||hs.has(h))return false;hs.add(h);return true});if(!nw.length)return; /* 11/17: 엄마 앱이 다시 보낸 같은 피드백은 한 번만 */
-  const ids=nw.map(m=>m.id).concat(nw.map(m=>fbH(m.message)));if(b.fb&&b.fb.ids&&ids.every(i=>b.fb.ids.includes(i)))return;b.fb={ids,text:nw[nw.length-1].message.replace(re,'').trim()}; /* 11/18: 여러 개면 마지막 피드백만 보여 주고, 나머지는 같이 읽음 처리 */save();setTimeout(fbAuto,400)}catch(e){}}
+  const ids=nw.map(m=>m.id).concat(nw.map(m=>fbH(m.message)));if(b.fb&&b.fb.ids&&ids.every(i=>b.fb.ids.includes(i)))return;let ftx=nw[nw.length-1].message.replace(re,'').trim();{const pm=ftx.match(/^\[(\d+)\/(\d+) #(\w+)\]\s*/);if(pm){const U=new Map();L.forEach(m=>{const t=m.message.replace(re,'').trim(),q=t.match(/^\[(\d+)\/(\d+) #(\w+)\]\s*/);if(q&&q[3]===pm[3]){U.set(+q[1],t.slice(q[0].length));ids.push(m.id,fbH(m.message))}});if(U.size<+pm[2]){FB_T=0;return}ftx=[...U.keys()].sort((a,c)=>a-c).map(i=>U.get(i)).join('\n')}}b.fb={ids,text:ftx}; /* 11/18: 여러 개면 마지막 피드백만 보여 주고, 나머지는 같이 읽음 처리 */save();setTimeout(fbAuto,400)}catch(e){}}
 function fbAuto(){return}
 document.addEventListener('click',ev=>{try{const t=ev.target.closest&&ev.target.closest('#lsGo,#mgGo,#mcgGo,#rtGo,#pvGo,#stcGo,#fxGo,#kxGo,#rdwGo,#rdqGo,#ctGo');if(t&&isKidN()&&fbGate(()=>t.click())){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){}},true);
 function fbGate(cb){try{if(document.getElementById('fbBox'))return true;const b=LB();if(!isKidN()||!b.fb||!b.fb.ids||b.fb.ids.every(i=>(b.fbSeen||[]).includes(i)))return false;fbRun(b.fb,cb);return true}catch(e){return false}}
