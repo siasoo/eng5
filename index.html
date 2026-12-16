@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.6</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.8</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -562,7 +562,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.6"></script>
+<script src="data1.js?v11.12.8"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1554,8 +1554,8 @@ async function pvRun(){const D=pvAll(),s=pvSt(),day=pvToday();pvFixMc(day);if(da
       const v=await new Promise(async res=>{let fin=false;const end=r=>{if(fin)return;fin=true;cur=null;try{if(stcRec)stcRec.abort()}catch(e){}res(r)};cur=end;c.querySelector('.pvI').onclick=()=>end('x');
         const self=why=>{if(fin)return;c.querySelector('.pvI').style.display='none';msg(why);showA(false);pvWord(it);c.querySelector('.pvC').innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn ghost" data-v="v" style="margin:0;padding:9px 4px;font-size:14px">⭕ 맞게 말했어요</button><button class="btn ghost" data-v="x" style="margin:0;padding:9px 4px;font-size:14px">❌ 몰랐어요</button></div>`;c.querySelectorAll('.pvC button').forEach(b=>b.onclick=()=>end(b.dataset.v))};
         /* 12/12 엄마: 마이크 안 되면 단어마다 다시 켜기 + 엄마 화면에 🤫 개수 */
-        const quiet=()=>{day.nm=(day.nm||0)+1;save();self('맞게 말했어요?')};
-        const offUI=t=>{c.querySelector('.pvM').innerHTML=`<div style="font-size:13px;color:#c0392b;margin-bottom:6px">${t}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${SR?'<button class="btn" data-m="r" style="margin:0;padding:9px 4px;font-size:14px">🎤 마이크 다시 켜기</button>':''}<button class="btn ghost" data-m="q" style="margin:0;padding:9px 4px;font-size:14px${SR?'':';grid-column:1/3'}">🤫 속으로 말하기</button></div>`;c.querySelectorAll('.pvM button').forEach(b=>b.onclick=()=>{if(fin)return;if(b.dataset.m==='q')quiet();else{micFail=1;msg('🎤 영어로 말해요…');listen()}})};
+        let rtry=0;const quiet=()=>{day.nm=(day.nm||0)+1;save();self('맞게 말했어요?')};
+        const QOK=()=>!SR||rtry>0||(typeof restOn==='function'&&restOn());const offUI=t=>{c.querySelector('.pvM').innerHTML=`<div style="font-size:13px;color:#c0392b;margin-bottom:6px">${t}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${SR?`<button class="btn" data-m="r" style="margin:0;padding:9px 4px;font-size:14px${QOK()?'':';grid-column:1/3'}">🎤 마이크 다시 켜기</button>`:''}${QOK()?`<button class="btn ghost" data-m="q" style="margin:0;padding:9px 4px;font-size:14px${SR?'':';grid-column:1/3'}">🤫 속으로 말하기</button>`:''}</div>${QOK()?'':'<div style="font-size:12.5px;color:#7a6650;margin-top:6px">먼저 🎤 다시 켜기를 눌러 봐요</div>'}`;c.querySelectorAll('.pvM button').forEach(b=>b.onclick=()=>{if(fin)return;if(b.dataset.m==='q')quiet();else{rtry++;micFail=1;msg('🎤 영어로 말해요…');listen()}})};
         const listen=async()=>{for(let t=0;t<2&&!fin;t++){const alts=await stcHear();if(fin)return;if(alts===null){micFail++;if(micFail<2){msg('🎤 마이크 다시 켜는 중…');await wait(700);if(fin)return;t--;continue}offUI('🎤 마이크가 꺼져 있어요 (크롬 → 마이크 허용)');return}micFail=0; /* 12/12: 한 번은 자동으로 다시, 두 번 연속 안 되면 버튼 */if(stcHit(it.w,alts)){end('v');return}msg(t===0?`🎤 다시 한 번!${alts&&alts[0]?' (들린 말: '+alts[0]+')':''}`:`🎤 잘 안 들렸어요${alts&&alts[0]?' ("'+alts[0]+'")':''}`)}
           if(!fin)self(c.querySelector('.pvM').textContent)};
         if(noMic){offUI('🎤 이 브라우저는 음성인식이 안 돼요 (크롬으로 열기)');return}
@@ -1744,20 +1744,31 @@ function mgQuiz(day,only){const s=mgSt(),LA=mgQuizItems(day),L=only?LA.filter(x=
         res(ok,x);fb(C,ok,x,ok?'⭕ 맞았어요!':'❌ 정답: '+MGC[okJ]+' '+esc(x.o[okJ]));try{if(x.au){auReg(x.s,()=>playRange(x.au[0],x.au[1],x.au[2]));playRange(x.au[0],x.au[1],x.au[2])}}catch(e){}next(k,C)});return}
     const done=(ok,mine)=>{try{alog(x.ty==='x'?'📐 내신 서술형':'📐 문법 (쓰기)',(x.ty==='e'?x.w+' → ':'')+(x.q||x.t||x.s||'')+(x.ko?' ('+x.ko+')':''),mine||'',x.a,ok,x.ty==='x'?'w':'x')}catch(e){}res(ok,x);fb(C,ok,x,(ok?'⭕ 맞았어요!':'❌ 정답: '+(x.ty==='e'?esc(x.w)+' → ':'')+esc(x.a))+(!ok&&mine?`<div style="font-size:13px;color:#a33;font-weight:400">내가 쓴 답: ${esc(mine)}</div>`:''));try{if(x.au){auReg(x.s,()=>playRange(x.au[0],x.au[1],x.au[2]));playRange(x.au[0],x.au[1],x.au[2])}}catch(e){}next(k,C)};
     const lock=()=>{C.querySelector('.mgc').disabled=true;C.querySelector('.mgi').disabled=true};
+    /* 12/16 엄마: 맞힐 때까지 — 막 쓴 답은 안 받고, 틀리면 1번 첫 글자 힌트 · 2번 반쯤 · 3번 정답 보고 똑같이 따라 쓰기 */
+    const gate=(v,ans,ok,mine,self)=>{const F=C.querySelector('.mgf'),I=C.querySelector('.mgi');const msg=h=>{F.innerHTML=`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff0e0">${h}</div>`};
+      if(!ok&&wJunk(v,ans)){msg('<b style="color:#b5521b">🙅 아무 글자나 쓰면 안 돼요! 생각해서 다시 써요</b>');if(!C._jk){C._jk=1;wJunkLog(x.ty==='x'?'📐 내신 서술형':'📐 문법 (쓰기)',x.q||x.t||'',v,ans)}I.value='';I.focus();return}
+      if(ok){lock();if(!C._n)return done(true,mine);return done(false,C._w+` → ${C._n+1}번째에 맞춤`)}
+      C._n=(C._n||0)+1;if(!C._w)C._w=mine;I.value='';
+      const sb=self?`<button class="btn ghost mgXo" style="margin:8px 0 0;font-size:13.5px;padding:6px 10px">⭕ 내 답도 맞아요 (뜻이 같아요)</button>`:'';
+      if(C._n===1)msg(`<b style="color:#c0392b">❌ 다시 생각해 봐요</b><div style="margin-top:4px">💡 힌트: <span style="font-family:Georgia,serif;font-size:18px;letter-spacing:1px">${esc(wMask(ans,1))}</span></div>${sb}`);
+      else if(C._n===2)msg(`<b style="color:#c0392b">❌ 한 번 더!</b><div style="margin-top:4px">💡 힌트: <span style="font-family:Georgia,serif;font-size:18px;letter-spacing:1px">${esc(wMask(ans,2))}</span></div>${sb}`);
+      else msg(`<b style="color:#c0392b">정답: <span style="font-family:Georgia,serif">${esc(ans)}</span></b><div style="margin-top:4px">✍️ 정답을 보고 <b>똑같이 따라 써요</b></div>${sb}`);
+      const so=F.querySelector('.mgXo');if(so)so.onclick=()=>{lock();done(true,C._w)};I.focus()};
     if(x.ty==='x'){C.innerHTML=`${head('📝 내신 서술형')}<div style="${box}"><div style="font-weight:700;margin-bottom:6px">${esc(x.t||'')}</div>${x.b&&x.b.length?`<div style="padding:6px 10px;border:1px solid #ccc;border-radius:8px;font-size:15px;line-height:1.6">${x.b.map(esc).join('<br>')}</div>`:''}<div style="font-size:11px;color:#999;margin-top:4px">${esc(x.src||'')}</div></div>${inp}<div class="mgf"></div>`;
-      const go=()=>{const v=C.querySelector('.mgi').value;if(!v.trim())return;lock();const sq=t=>nrm(t).replace(/[^a-z0-9가-힣①-⑤ⓐ-ⓔ]/g,'');
-        if(sq(v)===sq(x.a)||sq(v)===sq(x.a.replace(/\[[^\]]*\]/g,'')))return done(true,v);
+      const go=()=>{const v=C.querySelector('.mgi').value;if(!v.trim())return;const sq=t=>nrm(t).replace(/[^a-z0-9가-힣①-⑤ⓐ-ⓔ]/g,'');
+        const okX=sq(v)===sq(x.a)||sq(v)===sq(x.a.replace(/\[[^\]]*\]/g,''));const bg=t=>{const r=new Set();for(let i=0;i<t.length-1;i++)r.add(t.slice(i,i+2));return r};const A2=bg(sq(x.a)),V2=bg(sq(v));let cm=0;V2.forEach(z=>{if(A2.has(z))cm++});const sim=(A2.size+V2.size)?2*cm/(A2.size+V2.size):0;
+        return gate(v,x.a,okX,v,sim>=0.5);
         C.querySelector('.mgf').innerHTML=`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff8e6"><b>정답: ${esc(x.a)}</b><div style="font-size:13px;color:#555">내가 쓴 답: ${esc(v)}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px"><button class="btn ghost mgXo" style="margin:0">⭕ 내 답도 맞아요</button><button class="btn ghost mgXx" style="margin:0">❌ 틀렸어요</button></div></div>`;
         C.querySelector('.mgXo').onclick=()=>done(true,v);C.querySelector('.mgXx').onclick=()=>done(false,v)};
       C.querySelector('.mgc').onclick=go;C.querySelector('.mgi').onkeydown=e=>{if(e.key==='Enter')go()};return}
     if(x.ty==='f'){const qt=esc(x.q).replace('___','<span style="display:inline-block;min-width:4em;border-bottom:2px solid #333">&nbsp;</span>');
       C.innerHTML=`${head('✏️ 빈칸에 알맞게 바꿔 쓰기')}<div style="${box}"><div style="font-size:19px;font-family:Georgia,serif;line-height:1.6">${qt}</div>${KO(x)}</div>${inp}<div class="mgf"></div>`;
-      const go=()=>{const v=C.querySelector('.mgi').value;if(!v.trim())return;lock();done(nrm(v)===nrm(x.a),v)};C.querySelector('.mgc').onclick=go;C.querySelector('.mgi').onkeydown=e=>{if(e.key==='Enter')go()};return}
+      const go=()=>{const v=C.querySelector('.mgi').value;if(!v.trim())return;gate(v,x.a,nrm(v)===nrm(x.a),v)};C.querySelector('.mgc').onclick=go;C.querySelector('.mgi').onkeydown=e=>{if(e.key==='Enter')go()};return}
     const ws=x.q.split(' ');let pick=-1;
     C.innerHTML=`${head('🔍 틀린 단어를 누르고 바르게 고쳐 쓰기')}<div style="${box}"><div class="mgw" style="font-size:19px;font-family:Georgia,serif;line-height:2">${ws.map((w,i)=>`<span data-i="${i}" style="cursor:pointer;padding:2px 3px;border-radius:6px;border-bottom:1px dashed #aab">${esc(w)}</span>`).join(' ')}</div>${mgNeedKo(x)?`<div style="font-size:14px;color:#66736d">${esc(x.ko||'')}</div>`:''}</div><div class="mgs" style="font-size:14px;color:#56658a;margin-top:8px">👆 틀린 단어를 눌러요</div>${inp}<div class="mgf"></div>`;
     C.querySelectorAll('.mgw span').forEach(sp=>sp.onclick=()=>{if(C.querySelector('.mgc').disabled)return;pick=+sp.dataset.i;C.querySelectorAll('.mgw span').forEach(e=>e.style.background='');sp.style.background='#ffe1e1';C.querySelector('.mgs').textContent=`고칠 단어: ${ws[pick]} → 바르게 고쳐 써요`;C.querySelector('.mgi').focus()});
-    const go=()=>{const v=C.querySelector('.mgi').value;if(pick<0){C.querySelector('.mgs').textContent='👆 먼저 틀린 단어를 눌러요';return}if(!v.trim())return;lock();
-      const okW=nrm(ws[pick])===nrm(x.w)||nrm(ws[pick]).startsWith(nrm(x.w));done(okW&&nrm(v)===nrm(x.a),`${ws[pick]} → ${v}`)};C.querySelector('.mgc').onclick=go;C.querySelector('.mgi').onkeydown=e=>{if(e.key==='Enter')go()}};
+    const go=()=>{const v=C.querySelector('.mgi').value;if(pick<0){C.querySelector('.mgs').textContent='👆 먼저 틀린 단어를 눌러요';return}if(!v.trim())return;
+      const okW=nrm(ws[pick])===nrm(x.w)||nrm(ws[pick]).startsWith(nrm(x.w));if(!okW&&!wJunk(v,x.a)&&(C._n||0)>=1)C.querySelector('.mgs').textContent=`👆 고칠 단어는 「${x.w}」예요`;gate(v,x.a,okW&&nrm(v)===nrm(x.a),`${ws[pick]} → ${v}`)};C.querySelector('.mgc').onclick=go;C.querySelector('.mgi').onkeydown=e=>{if(e.key==='Enter')go()}};
   L.forEach((x,k)=>{const C=document.createElement('div');C.dataset.mk=k;C.style.cssText='margin:0 0 16px;padding-bottom:12px;border-bottom:1px dashed #d9d2c4'+(k>z.i?';opacity:.55':'');H.appendChild(C);
     if(k<z.i){C.innerHTML=`<div style="font-size:13px;color:#888;padding:6px 0">${k+1} / ${L.length} · ✔ 풀었어요</div>`;return}build(x,k,C)});
   if(z.i>=L.length)fin();else setTimeout(()=>{const c=H.querySelector(`[data-mk="${z.i}"]`);if(c&&z.i>0)c.scrollIntoView({block:'start'})},200)}
@@ -1973,6 +1984,12 @@ function mgKid(id){const k=MG_KID[id];if(!k)return '';const P=(()=>{try{const x=
   return `<div style="margin:12px 0;padding:14px;border-radius:14px;background:#fffbe9;border:2px solid #f0c94a;font-size:16px;line-height:1.65"><div style="font-size:19px;font-weight:800;color:#7a5600">⭐ ${esc(k[0])}</div><div style="margin-top:6px">🧸 ${esc(k[1])}</div><div style="margin-top:6px">🔀 <b>헷갈려요</b> ${esc(k[2])}</div><div style="margin-top:6px;color:#a33">🎯 <b>시험 함정</b> ${esc(k[3])}</div></div>`}
 function mgKidWhy(id){const k=MG_KID[id];if(!k)return '';return `<div style="font-size:13.5px;color:#7a5600;margin-top:4px;background:#fffbe9;border-radius:8px;padding:5px 8px;font-weight:400">❓ 왜? ⭐ ${esc(k[0])}<br>🎯 ${esc(k[3])}</div>`}
 
+/* 12/16 엄마: 막 쓴 답(d, dd, h, aoii, ㅋㅋ) 막기 + 맞힐 때까지 힌트 */
+function wJunk(v,a){const n=t=>String(t||'').toLowerCase().trim();const V=n(v),A=n(a);if(!V)return true;if(V===A)return false;const c=t=>t.replace(/[^a-z가-힣ㄱ-ㅎㅏ-ㅣ0-9]/g,'');const Vc=c(V),Ac=c(A);
+  if(!Vc)return true;if(/^[ㄱ-ㅎㅏ-ㅣ]+$/.test(Vc))return true;if(Vc.length>=2&&Ac.includes(Vc))return false;if(Vc.length===1&&Ac.length>1)return true;if(/^(.)\1+$/.test(Vc))return true;
+  if(/^[a-z]+$/.test(Vc)){if(!/[aeiouy]/.test(Vc))return true;if(Vc.length>=3&&/^[aeiouy]+$/.test(Vc))return true;if(/^(asdf|qwer|zxcv|jkl|sdf|wer|xcv|hjk|uio|fgh|ghj|dfg|ert|rty|tyu|yui|cvb|vbn|bnm)/.test(Vc))return true}return false}
+function wMask(a,lv){return String(a).replace(/[A-Za-z가-힣]+/g,w=>lv<2?w[0]+'_'.repeat(w.length-1):[...w].map((ch,i)=>i%2===0?ch:'_').join(''))}
+function wJunkLog(kind,q,v,a){try{alog('🙅 막 쓴 답',(kind?kind+' · ':'')+q,v,a,false)}catch(e){}}
 /* 12/14 엄마: 민지 프린트 영작 — ① 그림 규칙(한 칸씩·소리·O/X 맞혀야 다음) ② 조각 맞추기 ③ 핵심만 직접 쓰기(틀리면 맞힐 때까지) · ④ 통째 쓰기는 일요일 프린트 */
 const MGR_EXTRA={
  n3:[['민채','"하나도 없다"는 어떻게 말해?','민지','<b>There is no</b> yogurt. / There are <b>no</b> socks. "없다"는 <b>no</b> 하나면 끝! not이랑 같이 쓰면 ❌'],['민채','지금이랑 예전은?','민지','지금 있다·없다 → <b>is / are</b> · 예전에 있었다 → <b>was / were</b>']],
@@ -2016,7 +2033,7 @@ function mgrFill(m,B,x,isStop,wb){return mgrFillAt(m,B.querySelector('#pwM'),x,i
 function mgrFillAt(m,H,x,isStop,kind){const B=H;return new Promise(res=>{let first=true;const go=()=>{if(isStop())return;const {W,B:K}=mgrBlanks(x[1]);const at={};K.forEach((k,j)=>at[k.i]=j);
   H.innerHTML=`<div style="margin-top:12px;padding:12px;border-radius:12px;background:#f3f7ff;border:2px solid #7f9bd6"><b style="font-size:15.5px">✍️ 이번엔 조각 없이 빈칸만 직접 써요</b><div style="font-family:Georgia,serif;font-size:20px;line-height:2.1;margin-top:6px">${W.map((w,i)=>at[i]==null?esc(w):`${esc(K[at[i]].pre)}<input class="mgrI" data-j="${at[i]}" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:${Math.max(2.2,K[at[i]].ans.length*0.75+1)}em;font-size:19px;border:none;border-bottom:3px solid #3f7fd8;background:#eef5ff;text-align:center;font-family:Georgia,serif">${esc(K[at[i]].post)}`).join(' ')}</div><button class="btn" id="mgrC" style="width:100%;margin-top:8px">확인</button><div id="mgrF"></div></div>`;
   const I=[...B.querySelectorAll('.mgrI')];setTimeout(()=>{try{I[0].focus()}catch(e){}},200);I.forEach((el,j)=>el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(I[j+1])I[j+1].focus();else B.querySelector('#mgrC').click()}});
-  B.querySelector('#mgrC').onclick=()=>{const v=I.map(el=>el.value.trim());if(v.some(t=>!t)){try{toast('빈칸을 다 채워요')}catch(e){}return}const ok=I.every((el,j)=>{const k=K[+el.dataset.j],v=mgPwNorm(el.value);return v===mgPwNorm(k.ans)||(k.pre&&v===mgPwNorm(k.pre+k.ans))});
+  B.querySelector('#mgrC').onclick=()=>{const v=I.map(el=>el.value.trim());if(v.some(t=>!t)){try{toast('빈칸을 다 채워요')}catch(e){}return}if(I.some(el=>wJunk(el.value,K[+el.dataset.j].ans))){const F0=B.querySelector('#mgrF');F0.innerHTML=`<div style="margin-top:8px;padding:10px;border-radius:10px;background:#fff0e0;color:#b5521b;font-weight:800">🙅 아무 글자나 쓰면 안 돼요! 생각해서 다시 써요</div>`;if(!B._jk){B._jk=1;wJunkLog(kind,x[0],v.join(' / '),x[1])}I.forEach(el=>{if(wJunk(el.value,K[+el.dataset.j].ans))el.value=''});try{I.find(el=>!el.value).focus()}catch(e){}return}const ok=I.every((el,j)=>{const k=K[+el.dataset.j],v=mgPwNorm(el.value);return v===mgPwNorm(k.ans)||(k.pre&&v===mgPwNorm(k.pre+k.ans))});
     if(first){first=false;try{alog(kind,x[0]+' (빈칸 쓰기)',v.join(' / '),x[1],ok)}catch(e){}}
     B.querySelector('#mgrC').remove();I.forEach(el=>el.disabled=true);mgSay(x[1]);const F=B.querySelector('#mgrF');
     if(ok){F.innerHTML=`<div style="margin-top:8px;color:#2e7d4f;font-weight:800;font-size:17px">⭕ 직접 썼어요! 👏</div><button class="btn" id="pwN" style="width:100%;margin-top:8px">다음 ▶</button>`;F.querySelector('#pwN').onclick=()=>res()}
