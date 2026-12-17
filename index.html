@@ -238,7 +238,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.16</span></div>
+    <div class="brand"><h1>말하는 <b>영어방</b></h1><span>소리 내서 말해야 넘어가요 · v11.12.17</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -562,7 +562,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.16"></script>
+<script src="data1.js?v11.12.17"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1686,7 +1686,9 @@ function mgSpeak(day){const G=mgSt();if(!G.spw){G.spw=[];try{const A=LB().al||{}
   const hearOk=async x=>{if(mgNM())return null;try{const a=await stcHear();if(a===null){mgNoMic=true;return null}return mgSaid(x.s,a)}catch(e){return null}};
   const step=async(c,x,n,first)=>{if(!live())return;c.style.opacity='1';c.style.borderColor='#7f9bd6';c.dataset.on='1';c.scrollIntoView({behavior:'smooth',block:'center'});const S=c.querySelector('.mgS'),E=c.querySelector('.mgE');
     if(first){E.style.visibility='visible';S.textContent='🔊 잘 들어요 (한글 발음 보며)';await play(x);if(!live())return;S.textContent='🗣 따라 말해요';await play(x);if(!live())return;await sayWait(S,live);if(!live())return;E.style.visibility='hidden'}
-    S.textContent='🙊 한글 보고 영어로 말해요 🎤';const ok=await Promise.race([hearOk(x),sleep(Math.max(3500,Math.min(6000,x.s.length*100))).then(()=>undefined)]);try{if(stcRec)stcRec.abort()}catch(e){}if(!live())return;
+    S.textContent='🙊 한글 보고 영어로 말해요 🎤';const ok=await Promise.race([hearOk(x),sleep(Math.max(8000,Math.min(12000,x.s.length*180))).then(()=>undefined)]);try{if(stcRec)stcRec.abort()}catch(e){}if(!live())return;
+    /* 12/17 엄마: 말하기도 전에 ⭕ → 마이크가 못 들으면(꺼짐·시간 끝) 바로 넘기지 않고 '말했으면 눌러요' 기다리기 */
+    if(ok!==true&&ok!==false){S.textContent='🙊 한글 보고 영어로 말해요';await new Promise(r=>{const b=document.createElement('button');b.className='btn green mgGo';b.textContent='말했으면 눌러요 ▶ (정답 보기)';b.style.cssText='display:block;margin:8px 0 0;padding:9px 14px;font-size:14.5px';let t=0;const done=()=>{clearInterval(t);b.remove();r()};b.onclick=ev=>{ev.stopPropagation();done()};S.appendChild(b);t=setInterval(()=>{if(!live()||!document.body.contains(b))done()},300)});if(!live())return}
     E.style.visibility='visible';if(res[n]==null)res[n]=ok===false?false:true;if(ok===true)S.textContent='⭕ 잘했어요!';mk(c,n);await play(x);if(!live())return;
     if(!first){S.textContent='🗣 따라 말해요';await sayWait(S,live)}if(!live())return;S.textContent='';c.style.borderColor='#e4ddd0';delete c.dataset.on};
   H.innerHTML='';/* 12/17 엄마: 입영작 맨 위에 그 단원 문법 그림 */try{const pw=document.createElement('div');pw.innerHTML=gpnTag(day.u,[gpMj(day.u)]);H.appendChild(pw)}catch(e){}const box=document.createElement('div');H.appendChild(box);const C=L.map((x,n)=>card(x,n,box,x.rv?'🔁 지난번 틀린 문장 · ':''));const fin=document.createElement('div');H.appendChild(fin);
@@ -3338,7 +3340,7 @@ function fxParse(txt){const i=String(txt).indexOf('📲 앱반영');if(i<0)retur
     else if((k==='리딩'||k==='구조')&&/\[.+\]/.test(p[1])){const o=p[2].split(/\s*\/\s*/).filter(Boolean);if(o.length>=2)out.push({k:'r',sv:k==='구조'?1:0,en:p[1],o,why:p[3]||''})}if(sim&&out.length>n0)out[out.length-1].sim=1});return out}
 function fxAdd(txt){try{const i=String(txt).indexOf('📲 앱반영');if(i>=0)String(txt).slice(i).split('\n').forEach(l=>{const m=l.match(/^\s*점수\s*\|\s*(\d+)\s*월\s*(\d+)\s*일\s*\|\s*(\d+)\s*\/\s*(\d+)/);if(m&&typeof mgScoreIn==='function'){const r=mgScoreIn(+m[1],+m[2],+m[3],+m[4]);if(r)setTimeout(()=>toast(r),1800)}})}catch(e){} /* 12/8 엄마: 점수 줄로 단원 다시 */const A=fxParse(txt);if(!A.length)return 0;const s=fxSt(),t=today();let n=0;
   A.forEach(x0=>{let x=x0;if(x.k==='v'){try{const D=pvAll(),w=String(x.w).toLowerCase().trim();const j=D.findIndex(it=>String(it.w||'').toLowerCase().trim()===w);if(j>=0){const ps=pvSt();ps.wr=ps.wr||{};if(!ps.wr[j]){ps.wr[j]=t;n++}return}}catch(e){}x={k:'w',ko:x.ko+' (단어)',en:'['+x.w+']',why:'프린트 단어 시험에서 틀린 단어',my:''}}const id=(x.k+'|'+(x.k==='g'?x.my:x.en)).toLowerCase();const old=s.L.find(y=>y.id===id);if(old){if(x.my&&!old.my){old.my=x.my;n++}return}s.L.push(Object.assign(x,{id,due:addDays(t,1),n:0,a:t}));n++});save();return n}
-const fxDue=()=>{try{const t=today();return fxSt().L.filter(x=>x.due<=t).map((x,i)=>[x,i]).sort((a,b)=>((a[0].n||0)-(b[0].n||0))||(a[1]-b[1])).map(z=>z[0]).slice(0,10)}catch(e){return []}}; /* 12/6 엄마: 앱이 너무 길면 힘들어요 → 하루 최대 10문제, 나머지는 다음 날 */
+const fxDue=()=>{try{const t=today();if(fxSt().day===t)return [];/* 12/17 엄마: 오늘 끝냈으면 남은 건 내일 */return fxSt().L.filter(x=>x.due<=t).map((x,i)=>[x,i]).sort((a,b)=>((a[0].n||0)-(b[0].n||0))||(a[1]-b[1])).map(z=>z[0]).slice(0,10)}catch(e){return []}}; /* 12/6 엄마: 앱이 너무 길면 힘들어요 → 하루 최대 10문제, 나머지는 다음 날 */
 const fxStrip=txt=>{const i=String(txt).indexOf('📲 앱반영');return i<0?txt:String(txt).slice(0,i).trim()};
 const fxNorm=s=>String(s||'').toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
 function fxCard(box){if(!box||!isKidN())return;const s=fxSt(),D=fxDue(),done=s.day===today()&&!D.length;if(!D.length&&!done)return;
@@ -3372,8 +3374,8 @@ function fxRun(){const s=fxSt(),D=fxDue();if(!D.length)return;const m=stcBox();l
       c.querySelectorAll('.fxO').forEach(b=>{b.disabled=true;const q=+b.dataset.j;if(q===0){b.style.background='#e6f4ef';b.style.borderColor='#2e7d4f'}else if(q===j){b.style.background='#fdeaea';b.style.borderColor='#c0392b'}else b.style.opacity='.45'});
       c.querySelector('.fxM').innerHTML=`<div style="font-weight:800;color:${ok?'#2e7d32':'#c27a12'};margin-top:6px">${ok?'⭕ 맞았어요!':'정답: '+esc(x.o[0])}</div>${x.why?`<div style="font-size:14px;color:#7a5a3a;margin-top:4px">💡 ${esc(x.why)}</div>`:''}`}
     if(!live())return;const c2=H.lastElementChild;if(x.k==='g'){await new Promise(r3=>{const b=document.createElement('button');b.className='btn';b.style.cssText='width:100%;margin-top:8px';b.textContent='다음 ▶';c2.appendChild(b);sc(b);b.onclick=()=>{b.remove();r3()}})}else{const S=document.createElement('div');S.innerHTML='<div style="margin-top:8px;background:#eef5ff;border-radius:12px;padding:9px;text-align:center;color:#3f5e9c;font-weight:800">🗣️ 문장 전체를 소리 내서 읽어요</div>';c2.appendChild(S);sc(S);await sayWait(S,live);if(!live())return;S.innerHTML='<div style="text-align:center;color:#2e7d4f;font-weight:800;margin-top:6px">⭕</div>';}
-    const t=today();if(ok){x.n++;if(x.n>=1){s.L=s.L.filter(y=>y!==x);s.log.push({d:t,id:x.id,ok:1})}else x.due=addDays(t,1)}else{x.due=addDays(t,1)}res.push(ok);save();c2.style.opacity='.6'}
-    if(!live())return;s.day=today();save();const o=res.filter(Boolean).length;
+    const t=today();if(ok){x.n++;if(x.n>=1){s.L=s.L.filter(y=>y!==x);s.log.push({d:t,id:x.id,ok:1})}else x.due=addDays(t,1)}else{x.due=addDays(t,1)}res.push(ok);try{const D0=new Date();s.at=t+' '+String(D0.getHours()).padStart(2,'0')+':'+String(D0.getMinutes()).padStart(2,'0')}catch(e){}save();c2.style.opacity='.6'}
+    if(!live())return;s.day=today();try{syncDirty(LB().name);syPush(true)}catch(e){}save(); /* 12/17 엄마: 끝내자마자 튕겨도 다른 기기·클라우드 옛 기록이 덮어쓰지 않게 바로 올려요 */const o=res.filter(Boolean).length;
     try{rtSend(`📝 ${LB().name} 틀린 곳 다시 공부 끝 ✅`,`${o}/${res.length} 맞음 · 남은 문장 ${fxSt().L.length}개`)}catch(e){}
     const F=card(`<div style="text-align:center"><div style="font-size:38px">🎉</div><h3 style="margin:4px 0">다시 공부 끝!</h3><div>${o} / ${res.length} 맞았어요 · 맞힌 건 내일 한 번 더, 틀린 건 내일 또 나와요</div><button class="btn" id="fxX" style="width:100%;margin-top:10px">닫기</button></div>`);F.querySelector('#fxX').onclick=close})()}
 
@@ -9906,7 +9908,7 @@ $('exportBtn').onclick=exportAll;
 /* ===== 한 사람 진도만 옮기기 (태블릿 ↔ 휴대폰) ===== */
 const ROMAN={'민채':'minchae','민지':'minji'};
 function lrKeys(nm){const r=ROMAN[nm],out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.includes(nm)||(r&&k.includes(r))))out.push(k)}return out}
-function lrStamp(b){let m='';try{const A=b.al||{};for(const d in A){const L=(A[d]&&A[d].L)||[];for(const e of L){const x=d+' '+(e.t||'00:00');if(x>m)m=x}}const k=(b.amd&&b.amd.k)||{};for(const c in k){const x=b.amd.d+' '+k[c];if(x>m)m=x}const W=b.wrDay||{};}catch(e){}return m}
+function lrStamp(b){let m='';try{const A=b.al||{};for(const d in A){const L=(A[d]&&A[d].L)||[];for(const e of L){const x=d+' '+(e.t||'00:00');if(x>m)m=x}}const k=(b.amd&&b.amd.k)||{};for(const c in k){const x=b.amd.d+' '+k[c];if(x>m)m=x}const W=b.wrDay||{};if(b.fx&&b.fx.at&&b.fx.at>m)m=b.fx.at;}catch(e){}return m}
 function lrLast(b){let m='';const sc=o=>{if(o&&typeof o==='object'&&o.days)for(const d in o.days)if(d>m)m=d};sc(b);for(const k in b)sc(b[k]);if(b.onT&&b.onT.d>m)m=b.onT.d;const pg=(b.piggy&&b.piggy.log)||[];if(pg.length&&pg[pg.length-1].d>m)m=pg[pg.length-1].d;return m}
 async function exportOne(){const b=LB(),nm=b.name;const ls={};for(const k of lrKeys(nm))ls[k]=localStorage.getItem(k);
   const br={};try{const o=brFor(nm);for(const d in o)for(const c in o[d]){const x=o[d][c];if(x&&(!x.who||x.who===nm))(br[d]=br[d]||{})[c]=x}}catch(e){}
