@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.23</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.24</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.23"></script>
+<script src="data1.js?v11.12.24"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -10509,5 +10509,36 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   o.innerHTML=`<div style="background:#fff;border-radius:16px;padding:14px;max-width:520px;width:100%"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#2f4a86;font-size:16px">📐 ${esc(t[0])} <span style="font-family:Georgia,serif;background:#fff3a8;padding:0 4px;border-radius:4px">${esc(h)}</span></b><button type="button" class="btn ghost sm eaGpX">닫기</button></div><div style="font-size:14px;margin:6px 0 10px;line-height:1.5">🔎 ${esc(String(t[1]||'').split('\n')[0])}</div>${Array.isArray(k)?k.map(rtgpPic).join(''):rtgpPic(k)}</div>`;
   o.onclick=ev=>{if(ev.target===o||ev.target.closest('.eaGpX'))o.remove()};document.body.appendChild(o)},true);
 
-</script></body>
+</script><script>/* 12/18 엄마: 아이 기록을 비공개 저장소(eng5-log)에 자동으로 올리고, Claude가 매일 쓴 피드백을 받아요
+   올림: log/<이름>/<날짜>.json (오늘·어제, 10분마다 바뀐 것만) · 받음: fb/<이름>/<날짜>.txt → 📮 엄마 피드백과 똑같이 (📲 앱반영 포함) */
+const LG_REPO='siasoo/eng5-log',LGK='eng5_lg';
+const lgG=()=>{try{return JSON.parse(localStorage.getItem(LGK)||'{}')}catch(e){return {}}},lgS=o=>{try{localStorage.setItem(LGK,JSON.stringify(o))}catch(e){}};
+const lgP=p=>p.split('/').map(encodeURIComponent).join('/');
+const lgB64=s=>{const b=new TextEncoder().encode(s);let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)};
+const lgUn=s=>new TextDecoder().decode(Uint8Array.from(atob(String(s).replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const lgTx=x=>String(x==null?'':x).replace(/<[^>]+>/g,'').trim();
+function lgDay(L,d){const R=kvDay(L,d);const pace={};try{const c0=S.cur;S.cur=S.learners.indexOf(L);try{['kh','mg','mcg','rd','ls','kx','sc','pv'].forEach(k=>{const p=paceOf(k,L);if(!p.none)pace[k]={lv:p.lv,ok:p.ok,tot:p.tot,d:p.d}})}finally{S.cur=c0}}catch(e){}
+  return {name:L.name,date:d,app:(document.querySelector('.brand span')||{}).textContent||'',min:Math.round((R.tm||0)/60),
+    done:R.rows.map(r=>({n:lgTx(r.n),d:!!r.d,info:lgTx(r.info||'')})),score:R.n,pace,
+    wrong:R.wrong.map(e=>({c:lgTx(e.c),q:lgTx(e.q),a:lgTx(e.a),r:lgTx(e.r),ok:e.ok?1:0})),
+    wr:R.wr.map(e=>({c:lgTx(e.c),q:lgTx(e.q),a:lgTx(e.a)}))}}
+async function lgPut(path,txt,msg){const o=lgG();o.h=o.h||{};o.sha=o.sha||{};const h=fbH(txt);if(o.h[path]===h)return 0;
+  const put=sha=>ghApi('/repos/'+LG_REPO+'/contents/'+lgP(path),{method:'PUT',body:JSON.stringify(Object.assign({message:msg,content:lgB64(txt)},sha?{sha}:{}))});
+  let r;try{r=await put(o.sha[path])}catch(e){let sha;try{sha=(await ghApi('/repos/'+LG_REPO+'/contents/'+lgP(path))).sha}catch(e2){}r=await put(sha)}
+  const o2=lgG();o2.h=o2.h||{};o2.sha=o2.sha||{};o2.h[path]=h;o2.sha[path]=r&&r.content&&r.content.sha;lgS(o2);return 1}
+let lgBusy=0,lgT=0;
+async function lgRun(force){try{if(lgBusy||!isKidN()||!syG().tok||(typeof SESS!=='undefined'&&SESS&&!force))return;if(!force&&Date.now()-lgT<10*60e3)return;lgBusy=1;lgT=Date.now();
+  const L=LB(),t=today();for(const d of [addDays(t,-1),t]){const j=lgDay(L,d);if(!j.done.some(r=>r.d)&&!j.wrong.length&&!j.wr.length&&!j.min)continue;await lgPut('log/'+L.name+'/'+d+'.json',JSON.stringify(j,null,1),`${L.name} ${d} 기록`)}
+  const o=lgG();o.ok=Date.now();delete o.err;lgS(o)}catch(e){const o=lgG();o.err=String(e&&e.message||e);lgS(o)}finally{lgBusy=0}}
+let lgFbT=0;
+async function lgFb(){try{if(!isKidN()||!syG().tok||Date.now()-lgFbT<5*60e3)return;lgFbT=Date.now();const b=LB(),nm=b.name;if(b.fb&&b.fb.ids&&!b.fb.ids.every(i=>(b.fbSeen||[]).includes(i)))return; /* 아직 안 읽은 피드백이 있으면 기다려요 */
+  let L;try{L=await ghApi('/repos/'+LG_REPO+'/contents/'+lgP('fb/'+nm))}catch(e){return}const old=addDays(today(),-2),seen=b.fbSeen||[];
+  const F=(L||[]).filter(f=>/^\d{4}-\d{2}-\d{2}.*\.txt$/.test(f.name)&&f.name.slice(0,10)>=old).sort((a,c)=>a.name<c.name?-1:1).filter(f=>!seen.includes('gh:'+f.path+':'+f.sha));if(!F.length)return;
+  const f=F[F.length-1],g=await ghApi('/repos/'+LG_REPO+'/contents/'+lgP(f.path));const text=lgUn(g.content).trim();if(!text)return;
+  b.fb={ids:F.map(x=>'gh:'+x.path+':'+x.sha),text};save();try{toast('📮 새 피드백이 왔어요 · 공부 시작할 때 보여요')}catch(e){}}catch(e){}}
+{const _st=sySt;sySt=function(t){_st(t);try{const e=$('syncSt');if(!e||t||!isKidN())return;const o=lgG();e.textContent+=o.err?' · ⚠️ 기록 못 올림 (열쇠 권한 확인)':o.ok?' · 기록 올림 '+new Date(o.ok).toTimeString().slice(0,5):''}catch(e){}}}
+setInterval(()=>{lgRun();lgFb()},60e3);setTimeout(()=>{lgRun();lgFb()},8000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lgT=0;lgRun(true)}});
+</script>
+</body>
 </html>
