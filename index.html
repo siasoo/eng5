@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.28</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.29</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.28"></script>
+<script src="data1.js?v11.12.29"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -10509,8 +10509,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   o.innerHTML=`<div style="background:#fff;border-radius:16px;padding:14px;max-width:520px;width:100%"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#2f4a86;font-size:16px">📐 ${esc(t[0])} <span style="font-family:Georgia,serif;background:#fff3a8;padding:0 4px;border-radius:4px">${esc(h)}</span></b><button type="button" class="btn ghost sm eaGpX">닫기</button></div><div style="font-size:14px;margin:6px 0 10px;line-height:1.5">🔎 ${esc(String(t[1]||'').split('\n')[0])}</div>${Array.isArray(k)?k.map(rtgpPic).join(''):rtgpPic(k)}</div>`;
   o.onclick=ev=>{if(ev.target===o||ev.target.closest('.eaGpX'))o.remove()};document.body.appendChild(o)},true);
 
-</script><script>/* 12/18 엄마: 아이 하루 기록을 ntfy로 Claude에게 보내요 → Claude가 매일 밤 피드백을 ntfy로 보내면 지금처럼 앱이 받아서 과목별로 반영해요
-   기록 주소: <알림 주소>-log (엄마 폰 알림은 안 울려요) · 오늘·어제 · 바뀐 것만 10분마다, 안 바뀌어도 5시간마다 한 번 더 (ntfy는 12시간만 보관) */
+</script><script>/* 12/20 엄마: ntfy가 막혀서 → 아이 하루 기록은 자동 저장(Gist)의 kvlog_<이름>.json에 같이 넣고 (Claude가 읽어요),
+   Claude 피드백은 영어방 사이트의 잠근 파일(fb/<열쇠>.json)로 받아요 · 열쇠 = 우리 집 자동 저장 Gist 번호 (사이트는 공개라도 이 번호 없이는 못 읽어요)
+   받은 피드백은 📮 엄마 피드백과 똑같이 과목별로 보여 주고 📲 앱반영도 해요 */
 const LGK='eng5_lg';
 const lgG=()=>{try{return JSON.parse(localStorage.getItem(LGK)||'{}')}catch(e){return {}}},lgS=o=>{try{localStorage.setItem(LGK,JSON.stringify(o))}catch(e){}};
 const lgTx=(x,n)=>String(x==null?'':x).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim().slice(0,n||300);
@@ -10519,21 +10520,35 @@ function lgDay(L,d){const R=kvDay(L,d);const pace={};try{['kh','mg','mcg','rd','
     done:R.rows.map(r=>[lgTx(r.n,40),r.d?1:0,lgTx(r.info||'',60)]),score:R.n,pace,
     wrong:R.wrong.map(e=>[lgTx(e.c,40),lgTx(e.q,200),lgTx(e.a,120),lgTx(e.r,120)]),
     wr:R.wr.map(e=>[lgTx(e.c,40),lgTx(e.q,200),lgTx(e.a,600)])}}
-async function lgZ(tx){try{if(typeof CompressionStream==='undefined')return null;const st=new Blob([tx]).stream().pipeThrough(new CompressionStream('deflate-raw'));const b=new Uint8Array(await new Response(st).arrayBuffer());let r='';for(let i=0;i<b.length;i+=0x8000)r+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000));return btoa(r)}catch(e){return null}}
-/* 12/19: ntfy 무료는 하루 보낼 수 있는 수가 정해져 있어서 압축해서 1~2개로 보내요 */
-async function lgSend(tp,j){const tx=JSON.stringify(j),z=await lgZ(tx),tag=z?'LOGZ':'LOG',body=z||tx,enc=new TextEncoder(),parts=[];let cur='';
-  if(z){for(let i=0;i<body.length;i+=3600)parts.push(body.slice(i,i+3600))}else{for(const ch of body){if(enc.encode(cur+ch).length>3000){parts.push(cur);cur=ch}else cur+=ch}if(cur)parts.push(cur)}
-  const id=Date.now().toString(36);for(let i=0;i<parts.length;i++){const r=await fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify({topic:tp,title:`LOG ${j.name} ${j.date}`,message:`${tag}|${j.name}|${j.date}|${i+1}/${parts.length}|${id}|${parts[i]}`,priority:1})});if(!r.ok){let b='';try{b=(await r.text()).slice(0,80)}catch(e){}throw new Error('ntfy '+r.status+' '+b)}if(i<parts.length-1)await new Promise(z=>setTimeout(z,400))}return parts.length}
+function lgMerge(a,b){if(!a)return b;const u=(x,y)=>{const m=new Map();[...(x||[]),...(y||[])].forEach(e=>{const k=JSON.stringify(e.slice(0,3));if(!m.has(k))m.set(k,e)});return [...m.values()]};
+  const dn=new Map();[...(a.done||[]),...(b.done||[])].forEach(r=>{const o=dn.get(r[0]);dn.set(r[0],o?[r[0],o[1]||r[1],(r[2]||'').length>(o[2]||'').length?r[2]:o[2]]:r)});
+  const sc=Object.assign({},a.score||{});for(const [k,v] of Object.entries(b.score||{}))if(!sc[k]||(v[1]||0)>=(sc[k][1]||0))sc[k]=v;
+  return Object.assign({},b,{min:Math.max(a.min||0,b.min||0),done:[...dn.values()],score:sc,pace:Object.keys(b.pace||{}).length?b.pace:a.pace,wrong:u(a.wrong,b.wrong),wr:u(a.wr,b.wr)})}
 let lgBusy=0,lgT=0;
-async function lgRun(force){try{const tp=String(S.ntfy||'').trim();if(lgBusy||!tp||(typeof SESS!=='undefined'&&SESS&&!force))return;if(!force&&Date.now()-lgT<10*60e3)return;lgBusy=1;lgT=Date.now();
-  const t=today(),o=lgG();o.h=o.h||{};o.at=o.at||{};
-  for(const L of (S.learners||[]).filter(x=>['민지','민채'].includes(x.name)))for(const d of [addDays(t,-1),t]){let j;try{j=lgDay(L,d)}catch(e){throw new Error('기록 만들기 '+L.name+' '+d+': '+(e&&e.message||e))}if(!j.done.some(r=>r[1])&&!j.wrong.length&&!j.wr.length&&!j.min)continue;
-    const k=L.name+'|'+d,h=fbH(JSON.stringify(j)),ago=Date.now()-(o.at[k]||0);if(o.h[k]===h?ago<5*3600e3:ago<40*60e3)continue; /* 바뀌어도 40분에 한 번만 */await lgSend(tp+'-log',j);o.h[k]=h;o.at[k]=Date.now()}
-  for(const k of Object.keys(o.h))if(k.split('|')[1]<addDays(t,-3)){delete o.h[k];delete o.at[k]}
+async function lgRun(force){try{if(lgBusy||!syG().tok||(typeof SESS!=='undefined'&&SESS&&!force))return;if(!force&&Date.now()-lgT<10*60e3)return;lgBusy=1;lgT=Date.now();
+  const t=today(),o=lgG();o.h=o.h||{};o.at=o.at||{};const files={};let g=null;
+  for(const L of (S.learners||[]).filter(x=>['민지','민채'].includes(x.name))){const fn='kvlog_'+(ROMAN[L.name]||'x')+'.json';const loc={};
+    for(const d of [addDays(t,-1),t]){try{const j=lgDay(L,d);if(j.done.some(r=>r[1])||j.wrong.length||j.wr.length||j.min)loc[d]=j}catch(e){}}
+    const h=fbH(JSON.stringify(loc)),ago=Date.now()-(o.at[fn]||0);if(!Object.keys(loc).length||(o.h[fn]===h?ago<5*3600e3:ago<20*60e3))continue;
+    if(!g){const gid=await syGist();g=await ghApi('/gists/'+gid)}let cur={};try{const f=(g.files||{})[fn];if(f){let tx=f.content;if(f.truncated||!tx)tx=await (await fetch(f.raw_url)).text();cur=JSON.parse(tx).days||{}}}catch(e){}
+    const days={};Object.keys(cur).filter(d=>d>=addDays(t,-6)).forEach(d=>days[d]=cur[d]);for(const d in loc)days[d]=lgMerge(cur[d],loc[d]);
+    files[fn]={content:JSON.stringify({kind:'kvlog',name:L.name,up:new Date().toISOString(),days})};o.h[fn]=h;o.at[fn]=Date.now()}
+  if(Object.keys(files).length){await ghApi('/gists/'+await syGist(),{method:'PATCH',body:JSON.stringify({files})})}
   o.ok=Date.now();delete o.err;lgS(o)}catch(e){const o=lgG();o.err=String(e&&e.message||e);lgS(o)}finally{lgBusy=0}}
-{const _st=sySt;sySt=function(t){_st(t);try{const e=$('syncSt');if(!e||t||!S.ntfy)return;const o=lgG();e.textContent+=o.err?' · ⚠️ 기록 못 보냄 ('+String(o.err).slice(0,90)+')':o.ok?' · 기록 보냄 '+new Date(o.ok).toTimeString().slice(0,5):''}catch(e){}}}
-setInterval(()=>lgRun(),60e3);setTimeout(()=>lgRun(),8000);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lgT=0;lgRun(true)}});
+/* 피드백 받기 */
+const lgB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function lgKey(gid){const h=new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('eng5fb|'+gid)));const name=[...h.slice(0,8)].map(x=>x.toString(16).padStart(2,'0')).join('');
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(gid),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('eng5-fb'),iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['decrypt']);return {name,key}}
+let lgFbT=0;
+async function lgFb(){try{if(!isKidN()||Date.now()-lgFbT<5*60e3)return;const gid=syG().gid;if(!gid||!crypto.subtle)return;lgFbT=Date.now();const b=LB(),nm=b.name;
+  if(b.fb&&b.fb.ids&&!b.fb.ids.every(i=>(b.fbSeen||[]).includes(i)))return; /* 아직 안 읽은 피드백이 있으면 기다려요 */
+  const K=await lgKey(gid);const r=await fetch('fb/'+K.name+'.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const E=await r.json();
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:lgB(E.iv)},K.key,lgB(E.ct));const D=JSON.parse(new TextDecoder().decode(pt));const x=D[nm];if(!x||!x.text||!x.id)return;
+  const id='enc:'+nm+':'+x.id;if((b.fbSeen||[]).includes(id)||x.id<addDays(today(),-2))return;b.fb={ids:[id],text:String(x.text)};save();try{toast('📮 새 피드백이 왔어요 · 공부 시작할 때 보여요')}catch(e){}}catch(e){}}
+{const _st=sySt;sySt=function(t){_st(t);try{const e=$('syncSt');if(!e||t)return;const o=lgG(),gid=syG().gid;e.textContent+=(o.err?' · ⚠️ 기록 못 넣음 ('+String(o.err).slice(0,60)+')':o.ok?' · 기록 넣음 '+new Date(o.ok).toTimeString().slice(0,5):'')+(gid?' · 기록함 '+gid:'')}catch(e){}}}
+setInterval(()=>{lgRun();lgFb()},60e3);setTimeout(()=>{lgRun();lgFb()},8000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){lgT=0;lgRun(true)}else{lgFbT=0;lgFb()}});
 </script>
 </body>
 </html>
