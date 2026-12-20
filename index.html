@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.33</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.34</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.33"></script>
+<script src="data1.js?v11.12.34"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -10103,7 +10103,7 @@ function fbSplit(txt){const T=fxStrip(String(txt)).split('\n');const secs=[],res
   return {secs:Object.keys(M).map(k=>({k,txt:M[k]})),rest:rest.join('\n').trim()}}
 const FB_NM={so:'사회',sc:'과학',lit:'문학',ko:'국어',kh:'한국사',rd:'영어 독해',pw:'문법·영작 프린트',pv:'영어 단어'};
 function fbKeyOfRow(tt){const t=String(tt).slice(0,40);const R=[[/사회/,'so'],[/🔬|과학/,'sc'],[/📜|문학/,'lit'],[/💬|오늘의 말|국어/,'ko'],[/🏛️|한국사/,'kh'],[/📖 (리딩|영어 독해)|영어 독해/,'rd'],[/📐 문법|📘 문법|✏️ 문법|문법 \+ 영작/,'pw']];const m=R.find(([r])=>r.test(t));return m?m[1]:null}
-function fbQFor(k){try{const b=LB(),q=b.fbq||[],old=addDays(today(),-2);const seen={};b.fbq=q.filter(x=>{const h=x.k+'|'+x.txt;if(seen[h])return false;seen[h]=1;return true}); /* 같은 피드백 두 번 → 한 번만 */return b.fbq.filter(x=>x.k===k||x.d<=old)}catch(e){return []}}
+function fbQFor(k){try{const b=LB(),q=b.fbq||[],old=addDays(today(),-2);const seen={};b.fbq=q.filter(x=>{const h=x.k+'|'+x.txt;if(seen[h])return false;seen[h]=1;return true}); /* 같은 피드백 두 번 → 한 번만 */return b.fbq.filter(x=>x.k===k||(k==='ko'&&x.k==='lit')||x.d<=old)} /* 12/20: 📜 문학은 오늘의 국어 안에서 해요 */catch(e){return []}}
 function fbNoteShow(q,cb){const m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:246;background:#fffaf2;overflow:auto;padding:16px';
   const fm=t=>esc(t).split('\n').map(l=>/^\s*✏/.test(l)?`<b style="color:#2e7d32;font-size:18px">${l}</b>`:l).join('\n');
   m.innerHTML=`<div style="max-width:560px;margin:0 auto"><div style="font-size:21px;font-weight:900">📬 엄마 피드백 · ${esc(q.map(x=>FB_NM[x.k]||'').filter(Boolean).filter((v,i,a)=>a.indexOf(v)===i).join(' · '))}</div><div style="color:#888;font-size:13.5px;margin:2px 0 10px">읽고 바로 공부 시작해요</div>${q.map(x=>`<div style="background:#fff;border-radius:16px;padding:14px;margin-bottom:10px;white-space:pre-wrap;font-size:16.5px;line-height:1.7;box-shadow:0 2px 8px rgba(0,0,0,.07)">${fm(x.txt)}</div>`).join('')}<button class="btn green" id="fbNq" style="width:100%;margin:6px 0 40px">👇 끝까지 내려서 읽어요</button></div>`;
