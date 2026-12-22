@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.55</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.56</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.55"></script>
+<script src="data1.js?v11.12.56"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1468,7 +1468,7 @@ const pvH=h=>{const D=pvAll();return h.ids?h.ids.filter(i=>D[i]&&!pvKn(D[i].w)):
 /* 민채: 테스트에서 틀린 단어 먼저 → 아직 테스트 안 한 단어 · 10개마다 쉬운 단어(Starter) 8 + 어려운 단어(중학 기본) 2 */
 function pvMcNext(s,n){const D=pvAll(),L=new Set(s.L||[]),sp=w=>{for(const k of ['st','gbN']){try{const r=(stcSt(k).sp||{})[w];if(r)return r[0]}catch(e){}}return null};
   const P={x:{st:[],gb:[]},u:{st:[],gb:[]}};D.forEach((it,i)=>{if(L.has(i)||pvKn(it.w))return;P[sp(it.w)==='x'?'x':'u'][it.lv==='gb'?'gb':'st'].push(i)});
-  const out=[];for(const g of ['x','u']){const A=P[g].st,B=[]; /* 12/22: 처음 보는 단어도 */ /* 12/5 엄마: 민채는 우선 Starter 틀린 단어만 */while(out.length<n&&(A.length||B.length))out.push(((out.length%10>=8)&&B.length)||!A.length?B.shift():A.shift())}return out}
+  const out=[];for(const g of ['x']){const A=P[g].st,B=[]; /* 12/5 엄마: 민채는 우선 Starter 틀린 단어만 */while(out.length<n&&(A.length||B.length))out.push(((out.length%10>=8)&&B.length)||!A.length?B.shift():A.shift())}return out}
 const pvLeftN=()=>{const D=pvAll(),s=pvSt();if(!pvMc())return D.length-s.pos;const L=new Set(s.L||[]);let X={};try{X=stcSt('st').sp||{}}catch(e){}return D.filter((it,i)=>!L.has(i)&&it.lv==='st'&&(!X[it.w]||X[it.w][0]==='x')&&!pvKn(it.w)).length};
 const pvTot=()=>pvSt().pos+pvLeftN();
 const pvR=(a,b)=>{const D=pvAll(),r=[];for(let i=a;i<b&&i<D.length;i++)if(!pvKn(D[i].w))r.push(i);return r};
@@ -1476,7 +1476,7 @@ const pvShuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.fl
 const PV_WK=25; /* 12/22 엄마: 한 번에 50개는 너무 많아요 → 하루 15~25개 */const pvDs=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
 /* 12/22 엄마: 듣기에서 나온 단어로 새 단어 대체 — 이미 푼 듣기 지문(채점까지 끝낸 것)에 나온 단어 중 아직 안 배운 것을 그날 새 단어 수량 안에서 먼저 */
 const PVLS_IRR={went:'go',gone:'go',ate:'eat',eaten:'eat',saw:'see',seen:'see',bought:'buy',took:'take',taken:'take',made:'make',got:'get',came:'come',gave:'give',given:'give',found:'find',told:'tell',said:'say',thought:'think',knew:'know',known:'know',felt:'feel',left:'leave',met:'meet',ran:'run',sat:'sit',stood:'stand',wrote:'write',written:'write',began:'begin',brought:'bring',caught:'catch',taught:'teach',won:'win',lost:'lose',sent:'send',spent:'spend',slept:'sleep',swam:'swim',drank:'drink',drove:'drive',flew:'fly',forgot:'forget',heard:'hear',held:'hold',kept:'keep',paid:'pay',sang:'sing',sold:'sell',spoke:'speak',broke:'break',broken:'break',chose:'choose',fell:'fall',fought:'fight',hid:'hide',built:'build',grew:'grow',wore:'wear',children:'child',men:'man',women:'woman',feet:'foot',teeth:'tooth',mice:'mouse'};
-function pvLsW(n,P0){try{if(!n)return [];const D=pvAll(),s=pvSt(),mc=pvMc();
+function pvLsW(n,P0,mode){try{if(!n)return [];const D=pvAll(),s=pvSt(),mc=pvMc();
   /* 12/22 엄마: 듣기·문법에서 배운 문장의 단어 → 영어 단어 새 단어 수량 안에서 먼저 (넘치면 다음 날) */
   const GS=[];const lsG=[];try{if(typeof lsOn==='function'&&lsOn()){const pk=((lsSt().v2||{}).pk)||0;const P=P0||lsPs().slice(0,pk);for(const x of P){const LN=(x.q[7]&&x.q[7].length?x.q[7]:(x.q[6]||[]));for(const z of LN)lsG.push({e:String(z[0]||''),k:String(z[1]||''),la:(x.q[7]&&z.length>3&&x.q[4])?[x.q[4][0],+z[2],+z[3]]:null,ls:1})}}}catch(e){}
   GS.push(lsG);
@@ -1486,7 +1486,7 @@ function pvLsW(n,P0){try{if(!n)return [];const D=pvAll(),s=pvSt(),mc=pvMc();
   const V=new Map(),PH=[];D.forEach((it,i)=>{const w=String(it.w||'').trim().toLowerCase();if(!w)return;if(/\s/.test(w))PH.push([w,i]);else if(!V.has(w))V.set(w,i)});
   const STP=new Set('a an the i you he she it we they me him her us them my your his its our their this that these those is am are was were be been do does did have has had will would can could shall should may might must not no yes and or but so if than to of in on at for with from by about as into up out over under too also just very oh hi hello ok okay well let'.split(' '));const lem=t=>{let w=t.toLowerCase().replace(/^'+|'+$/g,'');if(PVLS_IRR[w])return PVLS_IRR[w];if(V.has(w))return w;for(const [a,r] of [['ies','y'],['ied','y'],['ing',''],['ing','e'],['ed',''],['ed','e'],['es',''],['s',''],['er',''],['est',''],['ly','']]){if(w.endsWith(a)&&w.length-a.length>=2){const c=w.slice(0,-a.length)+r;if(V.has(c))return c;if((a==='ing'||a==='ed')&&c.length>=3&&c.at(-1)===c.at(-2)&&V.has(c.slice(0,-1)))return c.slice(0,-1)}}return w};
   const LL=new Set(s.L||[]),LX=new Set(s.lx||[]);let SP=null;const sp=w=>{if(!SP){SP={};for(const k of ['st','gbN']){try{Object.assign(SP,Object.fromEntries(Object.entries(stcSt(k).sp||{}).map(([a,b])=>[a,b&&b[0]])))}catch(e){}}}return SP[w]};
-  const ok=i=>{const it=D[i];if(!it||LX.has(i)||pvKn(it.w))return false;if(mc)return !LL.has(i);return i>=s.pos}; /* 12/22 엄마: 민채는 처음 보는(테스트 안 한) 단어도 */
+  const ok=i=>{const it=D[i];if(!it||LX.has(i)||pvKn(it.w))return false;if(mc)return !LL.has(i)&&(mode==='probe'?!sp(it.w):sp(it.w)==='x');return i>=s.pos}; /* 12/22 엄마: 민채 — 테스트에서 틀린 단어만 공부 · 처음 보는 단어는 먼저 확인(probe) */ /* 12/22 엄마: 민채는 처음 보는(테스트 안 한) 단어도 */
   const pick=(G,cap)=>{const o=[];for(const z of G){const l=z.e;for(const t of (l.match(/[A-Za-z][A-Za-z'-]*/g)||[])){if(STP.has(t.toLowerCase()))continue;const w=lem(t);if(STP.has(w))continue;const i=V.get(w);if(i==null)continue;if(t[0]!==t[0].toLowerCase()&&!V.has(t.toLowerCase())&&!PVLS_IRR[t.toLowerCase()])continue;if(ok(i)&&!o.some(x=>x[0]===i))o.push([i,z]);if(o.length>=cap)return o}
       if(!mc){const lt=' '+l.toLowerCase().replace(/[^a-z' ]/g,' ')+' ';for(const [w,i] of PH){if(ok(i)&&!o.some(x=>x[0]===i)&&lt.includes(' '+w+' ')){o.push([i,z]);if(o.length>=cap)return o}}}}return o};
   const C=GS.map(G=>pick(G,n));const out=[],EX={};out.ex=EX;
@@ -1501,9 +1501,9 @@ function pvPlan(){const s=pvSt(),D=pvAll(),k=s.n+1,steps=[];const news=s.hist.fi
     if(pick.length){steps.push({t:'test',ids:pick,ti:`📅 주말 복습 · 이번 주 단어 ${pick.length}개 (${dw===6?'토':'일'})`});steps.push({t:'echo'});steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});return {d:T,kind:'week',k,steps,i:0,wrong:[],wt:pick,wk2:1}}}}
   const lh=s.hist[s.hist.length-1],y=lh&&lh.t==='new'?lh:null;const yIds=y?pvH(y):[];
   const wrIds=Object.keys(s.wr).map(Number).filter(i=>!yIds.includes(i)).slice(0,20);
-  if(yIds.length||wrIds.length){const PVN0=(()=>{try{return PVW_N()}catch(e){return 10}})();const rv=wrIds.concat(pvShuf(yIds).filter(i=>!wrIds.includes(i))).slice(0,pvMc()?10:Math.max(8,25-PVN0));steps.push({t:'test',ids:pvShuf(rv),ti:'⚡ 틀린 단어 · 어제 단어 확인'})}
+  if(yIds.length||wrIds.length){const PVN0=(()=>{try{return PVW_N()}catch(e){return 10}})();const rv=wrIds.concat(pvShuf(yIds).filter(i=>!wrIds.includes(i))).slice(0,pvMc()?7:Math.max(8,25-PVN0));steps.push({t:'test',ids:pvShuf(rv),ti:'⚡ 틀린 단어 · 어제 단어 확인'})}
   if(k>1&&k%14===1){const old=[];news.slice(0,-6).forEach(h=>old.push(...pvH(h)));if(old.length){const cn=Math.max(5,Math.min(10,25-(()=>{try{return PVW_N()}catch(e){return 10}})()-Math.min(yIds.length+wrIds.length,10)));steps.push({t:'test',ids:pvShuf(old).slice(0,cn),ti:`🔁 지난 단어 다시 보기 ${Math.min(cn,old.length)}개`})}}
-  if(pvMc()&&qN('pv_probe',0)>0){try{const D2=stcSet('st'),S2=stcSt('st');const un=D2.o.map(i=>D2.w[i]).filter(w=>!S2.sp[w]);const D=pvAll();const ids=[];for(const w of un){const j=D.findIndex(it=>it.lv==='st'&&it.w===w);if(j>=0)ids.push(j);if(ids.length>=qN('pv_probe',20))break}if(ids.length)steps.push({t:'test',probe:1,ids,ti:`🔎 처음 보는 Starter 단어 확인 ${ids.length}개`})}catch(e){}} /* 12/5 엄마: 민채 테스트 하루 50개 · 틀린 건 내일부터 1회독 */
+  if(pvMc()&&qN('pv_probe',5)>0){try{const PN=qN('pv_probe',5);const ids=pvLsW(PN,null,'probe');if(ids.ex&&Object.keys(ids.ex).length)s.lse=Object.assign(s.lse||{},ids.ex);const nC=ids.length;if(ids.length<PN){const D2=stcSet('st'),S2=stcSt('st');const un=D2.o.map(i=>D2.w[i]).filter(w=>!S2.sp[w]);for(const w of un){const j=D.findIndex(it=>it.lv==='st'&&it.w===w);if(j>=0&&!ids.includes(j))ids.push(j);if(ids.length>=PN)break}}if(ids.length)steps.push({t:'test',probe:1,ids:ids.slice(),ti:`🔎 아는 단어인지 먼저 확인 ${ids.length}개`+(nC?` · 듣기·문법·리딩 문장 단어 ${nC}개`:'')})}catch(e){}} /* 12/22 엄마: 민채 — 문장 속 단어를 먼저 한글→영어로 확인, 틀린 것만 다음 날부터 새 단어로 */ /* 12/5 엄마: 민채 테스트 하루 50개 · 틀린 건 내일부터 1회독 */
   const a=s.pos;let b=a;let nids=[];const PVN=typeof pvNnew==='function'?pvNnew(PVW_N()):PVW_N();const LW=pvLsW(PVN),LXs=new Set(s.lx||[]);if(LW.ex&&Object.keys(LW.ex).length){s.lse=Object.assign(s.lse||{},LW.ex)}if(pvMc())nids=PVN?LW.concat(pvMcNext(s,PVN+LW.length).filter(i=>!LW.includes(i))).slice(0,PVN):[];else{nids=LW.slice();while(b<D.length&&nids.length<PVN){if(!pvKn(D[b].w)&&!LXs.has(b)&&!nids.includes(b))nids.push(b);b++}} /* 12/22 🎧 듣기 단어 먼저 */
   if((pvMc()?!nids.length:a>=D.length)&&!(k>1&&k%14===1)){const all=[];for(const i of (pvMc()?(pvSt().L||[]).filter(i=>D[i]&&!pvKn(D[i].w)):pvR(0,D.length)))if(!yIds.includes(i)&&!wrIds.includes(i))all.push(i);steps.push({t:'test',ids:pvShuf(all).slice(0,20),ti:'🔁 1회독 끝 · 섞어서 복습 20개'})} /* 1회독 끝나면 매일 섞어서 복습 */
   {const isId=i=>{const x=D[i]||{};return /\s/.test(String(x.w||'').trim())||String(x.src||'').startsWith('숙어')};const nw=nids.filter(i=>!isId(i)),ni=nids.filter(isId);nids=nw.concat(ni); /* 12/5 엄마: 단어와 숙어는 섞지 않기 · 단어 먼저, 숙어는 따로 */
@@ -3727,7 +3727,7 @@ const QTYD=[
  ['dk_tot','📗 오늘의 낱말 (복습 포함 전체)',n=>n==='민지'?15:20,'개'],
  ['dk_ck','📗 └ 그중 빠른 확인',n=>12,'개 · 월요일은 반'],
  ['pv_new','🔤 영어 새 단어',n=>n==='민채'?10:qVac()?15:6,'개'],
- ['pv_probe','🔤 처음 보는 Starter 단어 확인',n=>n==='민채'?0:null,'개'],
+ ['pv_probe','🔤 아는 단어인지 먼저 확인 (민채)',n=>n==='민채'?5:null,'개'],
  ['rg_w','📖 리딩 새 단어 (5지선다)',n=>6,'개'],
  ['rg_p','📖 리딩 오늘의 패턴 문제',n=>3,'문제'],
  ['gr_n','✏️ 문법 앱 문제',n=>n==='민지'?10:null,'문제'],
