@@ -2143,7 +2143,7 @@ function lsBlanks(en,mc){let kw=null;try{const K=kxAll(),n=' '+String(en).toLowe
   c=[...new Set(c)].sort((a,b)=>(kw&&kw.includes(b)?1:0)-(kw&&kw.includes(a)?1:0)||b.length-a.length);return c.slice(0,mc?1:(ws.length<=7?1:2))}
 function lsRun2(day){const m=stcBox();let stop=false;const live=()=>!stop&&document.body.contains(m);const P=lsPs(),me=LB().name,MC=me==='민채';
   const close=()=>{stop=true;try{stopSeg()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
-  const H=stcHead(m,`<b>🎧 영어 듣기</b> <span style="font-size:12px;color:#888">· 지문 ${day.L.length}개 · 4번씩</span>`);m.querySelector('#stcQ').onclick=close;
+  const H=stcHead(m,`<b>🎧 영어 듣기</b> <span style="font-size:12px;color:#888">· 듣기 → 단어 → 문법 → 다시 듣기</span>`);m.querySelector('#stcQ').onclick=close;
   const sc=el=>setTimeout(()=>{if(live())el.scrollIntoView({behavior:'smooth',block:'center'})},200);
   const card=(h,bd)=>{const c=document.createElement('div');c.style.cssText=`margin:10px 0;padding:12px;border-radius:16px;background:#fff;border:2px solid ${bd||'#7fbf6a'}`;c.innerHTML=h;H.appendChild(c);sc(c);return c};
   const head=(t,sub)=>{const c=card(`<div style="font-weight:800;color:#3f6b2a">${t}</div>${sub?`<div style="font-size:13px;color:#888">${sub}</div>`:''}`);c.style.background='#f1f7ec';return c};
