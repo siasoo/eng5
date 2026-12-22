@@ -1469,7 +1469,7 @@ const pvH=h=>{const D=pvAll();return h.ids?h.ids.filter(i=>D[i]&&!pvKn(D[i].w)):
 function pvMcNext(s,n){const D=pvAll(),L=new Set(s.L||[]),sp=w=>{for(const k of ['st','gbN']){try{const r=(stcSt(k).sp||{})[w];if(r)return r[0]}catch(e){}}return null};
   const P={x:{st:[],gb:[]},u:{st:[],gb:[]}};D.forEach((it,i)=>{if(L.has(i)||pvKn(it.w))return;P[sp(it.w)==='x'?'x':'u'][it.lv==='gb'?'gb':'st'].push(i)});
   const out=[];for(const g of ['x']){const A=P[g].st,B=[]; /* 12/5 엄마: 민채는 우선 Starter 틀린 단어만 */while(out.length<n&&(A.length||B.length))out.push(((out.length%10>=8)&&B.length)||!A.length?B.shift():A.shift())}return out}
-const pvLeftN=()=>{const D=pvAll(),s=pvSt();if(!pvMc())return D.length-s.pos-(s.lx||[]).filter(i=>i>=s.pos).length;const L=new Set(s.L||[]);let X={};try{X=stcSt('st').sp||{}}catch(e){}return D.filter((it,i)=>!L.has(i)&&it.lv==='st'&&(!X[it.w]||X[it.w][0]==='x')&&!pvKn(it.w)).length};
+const pvLeftN=()=>{const D=pvAll(),s=pvSt();if(!pvMc())return D.length-s.pos;const L=new Set(s.L||[]);let X={};try{X=stcSt('st').sp||{}}catch(e){}return D.filter((it,i)=>!L.has(i)&&it.lv==='st'&&(!X[it.w]||X[it.w][0]==='x')&&!pvKn(it.w)).length};
 const pvTot=()=>pvSt().pos+pvLeftN();
 const pvR=(a,b)=>{const D=pvAll(),r=[];for(let i=a;i<b&&i<D.length;i++)if(!pvKn(D[i].w))r.push(i);return r};
 const pvShuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
