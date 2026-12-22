@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.79</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.80</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.79"></script>
+<script src="data1.js?v11.12.80"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -1516,7 +1516,7 @@ function pvPlan(){const s=pvSt(),D=pvAll(),k=s.n+1,steps=[];const news=s.hist.fi
   for(let c=0;c<nw.length;c+=PVW_CH){const ids=nw.slice(c,c+PVW_CH);steps.push({t:'learn',ids,ti:`📖 새 단어 ${c+1}~${c+ids.length}`+((()=>{const m=ids.filter(i=>LW.includes(i)).length;return m?` · 듣기·문법·리딩·대화에서 나온 단어 ${m}개`:''})())});steps.push({t:'mc',ids:pvShuf(ids),ti:'✅ 영어 보고 뜻 고르기'});steps.push({t:'test',ids:pvShuf(ids),ti:'🗣 한글 보고 영어로 말하기'})}
   for(let c=0;c<ni.length;c+=PVW_CH){const ids=ni.slice(c,c+PVW_CH);const mix=pvShuf(ids);steps.push({t:'learn',ids,ti:`🧩 새 숙어 ${c+1}~${c+ids.length}`});steps.push({t:'mc',ids:mix,ti:'✅ 숙어 뜻 고르기'});steps.push({t:'test',ids:pvShuf(mix),ti:'🗣 숙어 영어로 말하기'})}}
   /* 12/5 엄마: 다음 날 복습·누적 테스트는 단어·숙어 섞어서 (배운 날만 따로) */
-  steps.push({t:'echo'});steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});return {d:today(),kind:(pvMc()?nids.length:(b>a||LW.length))?'new':'review',k,a,b,ids:nids,lw:LW,steps,i:0,wrong:[]}}
+  steps.push({t:'echo'});{const sn=pvSnSay();if(sn.length)steps.push({t:'test',ids:pvShuf(sn),ti:`🗣 수능 단어 한글 보고 영어로 · 3일 전에 배운 ${sn.length}개`})}steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});return {d:today(),kind:(pvMc()?nids.length:(b>a||LW.length))?'new':'review',k,a,b,ids:nids,lw:LW,steps,i:0,wrong:[]}}
 const pvToday=()=>{const d0=pvToday0();try{if(d0&&!d0.done&&d0.kind==='week'&&!d0.wk2){const x=(d0.steps||[]).find(t=>t.t==='test');if(x){const Q=x.Q||x.ids.slice(),ag=x.again||[],rem=x.ids.filter(i=>Q.includes(i)&&!ag.includes(i)),did=x.ids.length-rem.length;if(did>=PV_WK){x.Q=Q.filter(i=>ag.includes(i));d0.wt=x.ids.filter(i=>!rem.includes(i))}else{const keep=rem.slice(0,PV_WK-did);x.Q=Q.filter(i=>keep.includes(i)||!rem.includes(i));d0.wt=x.ids.filter(i=>!rem.includes(i)||keep.includes(i))}x.ti='📅 주말 복습 · 이번 주 단어 (토)'}d0.wk2=1;save()}}catch(e){} /* 12/12 엄마: 이미 하던 100개 → 50개에서 끝 (남은 건 일요일) */try{if(d0&&!d0.done&&d0.steps&&!d0.steps.some(x=>x.t==='spell')){d0.steps.push({t:'spell',ti:`✍️ 스펠링 ${spN()}개`});save()}}catch(e){}return d0};
 const pvToday0=()=>{const s=pvSt();if(!s.day||s.day.d!==today()){if(s.day&&!s.day.done)s.day.d=today(); /* 어제 못 끝낸 날은 이어서 */ else s.day=pvPlan();save()}return s.day};
 const pvMark=(e,w)=>{const base=String(w).replace(/one's|oneself/g,'').trim().split(/\s+/).sort((x,y)=>y.length-x.length)[0]||w;const st=base.slice(0,Math.max(3,base.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return esc(e).replace(new RegExp('\\b('+st+'[a-z]*)','i'),'<mark style="background:#fff1b8;border-radius:4px;padding:0 2px">$1</mark>')};
@@ -1660,6 +1660,8 @@ const gtpForG=k=>{try{if(!k)return '';const id=Object.keys(GPMJ).find(x=>'G'+Str
 /* ✍️ 스펠링 — 12/5 엄마: 1회독 마지막 단계로 매일 조금씩 (직접 타이핑)
    민지 10개: 3일 전쯤 1회독한 필수 7 + 뜻 아는 중학 기본 3 · 민채: 토·일 8 / 월 3 / 그 밖 5 — 뜻 아는 Starter부터, 그다음 1회독한 단어
    틀린 단어는 다음 날 맨 먼저 */
+const pvSnW=it=>/^수능/.test(String((it&&it.src)||''));
+function pvSnSay(){try{const s=pvSt(),D=pvAll(),t3=addDays(today(),-3);s.snS=s.snS||{};const out=[];s.hist.filter(h=>h.t==='new'&&h.d<=t3).forEach(h=>pvH(h).forEach(i=>{const it=D[i];if(out.length<spN()&&it&&pvSnW(it)&&!s.snS[it.w]&&!out.includes(i))out.push(i)}));out.forEach(i=>{s.snS[D[i].w]=today()});return out}catch(e){return []}} /* 12/22 엄마: 수능 단어는 스펠링 대신 3일 뒤 '한글 보고 영어로 말하기' */
 const spN=()=>{const n=LB().name;if(n==='민채'){const w=new Date(today()+'T12:00:00').getDay();return (w===0||w===6?10:w===1?3:5)*((typeof restOn==='function'&&restOn())?2:1)}return 10*((typeof restOn==='function'&&restOn())?2:1)}; /* 12/12 엄마: 민채 주말 스펠링 10 · 12/16 🤒 목 쉬는 날엔 2배 */
 const spSt=()=>{const b=LB();b.spl=b.spl||{ok:{},bad:{},day:null};const s=b.spl;s.ok=s.ok||{};s.bad=s.bad||{};return s};
 function spPick(){const s=spSt(),N=spN(),D=pvAll(),ps=pvSt(),out=[],seen=new Set();const t3=addDays(today(),-3);
@@ -1667,7 +1669,7 @@ function spPick(){const s=spSt(),N=spN(),D=pvAll(),ps=pvSt(),out=[],seen=new Set
   const di=w=>{const k=String(w).toLowerCase();const i=D.findIndex(x=>String(x.w).toLowerCase()===k);return i};
   /* 틀린 단어 먼저 */
   const BM=LB().name==='민채'?2:3;let nb=0;s.seen=s.seen||{};Object.keys(s.bad).filter(k=>s.seen[k]!==today()&&!(s.wait&&s.wait[k]>today())).sort((a,b)=>(s.seen[a]||'')<(s.seen[b]||'')?-1:(s.seen[a]||'')>(s.seen[b]||'')?1:(s.bad[a]<s.bad[b]?-1:1)).forEach(k=>{if(out.length>=N||nb>=BM)return;nb++;s.seen[k]=today();const b0=s.bad[k];const i=di(k);delete s.ok[k];if(!seen.has(k)){seen.add(k);out.push({w:(D[i]||{}).w||k,g:(D[i]||{}).g||'',pi:i})}});
-  const learned=[];ps.hist.filter(h=>h.t==='new'&&h.d<=t3).forEach(h=>pvH(h).forEach(i=>{const it=D[i];if(it&&!String(it.src||'').startsWith('숙어'))learned.push(i)}));
+  const learned=[];ps.hist.filter(h=>h.t==='new'&&h.d<=t3).forEach(h=>pvH(h).forEach(i=>{const it=D[i];if(it&&!String(it.src||'').startsWith('숙어')&&!pvSnW(it))learned.push(i)})); /* 12/22 엄마: 스펠링은 중학 단어까지 — 수능 단어는 한글 보고 영어로 말하기 */
   const known=(k)=>{const A=[];try{const S2=stcSet(k),T=stcSt(k).sp||{};S2.o.forEach(i=>{const w=S2.w[i],r=T[w];if(r&&r[0]&&r[0]!=='x')A.push([w,S2.g[i]])})}catch(e){}return A};
   if(LB().name==='민채'){for(const [w,g] of known('st')){if(out.length>=N)break;add(w,g,di(w))}for(const i of learned){if(out.length>=N)break;add(D[i].w,D[i].g,i)}}
   else{const nL=Math.max(0,N-3-out.length);let c=0;for(const i of learned){if(c>=nL||out.length>=N)break;if(add(D[i].w,D[i].g,i))c++}
