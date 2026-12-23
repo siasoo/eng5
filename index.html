@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.84</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.85</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.84"></script>
+<script src="data1.js?v11.12.85"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -10459,12 +10459,12 @@ function kgRun(done,n){const st=kgSt(),t=today(),rev=n!=null;if(!rev)n=st.log[t]
    ② 나머지 4개는 바로 이어듣기 → 🤔 안 들린 줄만 한글+영어 다시 ③ 끝에 5개 통째로 1.2배
    복습 1·3·7·21일 (이어듣기만, 1.2→1.3→1.4배 · 🤔면 한 단계 느리게) · 일요일 확인(한글 듣고 먼저 말하기, ⭕ 3번 연속 = 외운 문장) · 몰아 듣기 · 화면 켜 두기 */
 const SC_INT=[1,3,7,21],SC_SPD=[1.2,1.3,1.3,1.4];
-let EARD=null;const EARDV='e4bf5c0d';const earAll=()=>EARD||{S:[],D:[]};
+let EARD=null;const EARDV='h23a0389'; /* 12/23 엄마: 고1~고3·실전 듣기 대화 367장면 추가 */const earAll=()=>EARD||{S:[],D:[]};
 let __earL=null;function earLoad(){if(EARD)return Promise.resolve(EARD);if(__earL)return __earL;__earL=(async()=>{try{const c=JSON.parse(localStorage.getItem('eng5_scd')||'null');if(c&&c.v===EARDV){EARD=c.d;return EARD}}catch(e){}
   try{const r=await fetch('sc_data.json?v='+EARDV);if(r.ok){EARD=await r.json();try{localStorage.setItem('eng5_scd',JSON.stringify({v:EARDV,d:EARD}))}catch(e){}try{renderAll()}catch(e){}}}catch(e){}__earL=null;return EARD})();return __earL}
 setTimeout(()=>{try{if((LB()||{}).name==='나')earLoad()}catch(e){}},1500);
 function earSt(){const b=LB();b.sc=b.sc||{i:0,log:{},s:{},wk:{}};['log','s','wk'].forEach(k=>b.sc[k]=b.sc[k]||{});return b.sc}
-const earPlay=(s,e,r)=>{const f=window.__scF||1,K='I:SC'+f;try{if(!AUTOURL.has(K))AUTOURL.set(K,'sc'+f+'.mp3')}catch(x){}return Promise.race([Promise.resolve(playRange(K,s,e,(r||1)/((S&&S.rate)||1))).catch(()=>false),sleep(((e-s)/(r||1))*1000+8000)])};
+const earPlay=(s,e,r)=>{const f=window.__scF||1,hs=typeof f==='string',K=hs?'I:'+f.toUpperCase():'I:SC'+f;try{if(!AUTOURL.has(K))AUTOURL.set(K,hs?f+'.mp3':'sc'+f+'.mp3')}catch(x){}return Promise.race([Promise.resolve(playRange(K,s,e,(r||1)/((S&&S.rate)||1))).catch(()=>false),sleep(((e-s)/(r||1))*1000+8000)])};
 
 /* 12/16 엄마: 같은 문장 다른 성우 — 다른 장면 + 듣기 교재(kx) + 앱 다른 과정(여행·365·입영작·기적) */
 function earVoices(sc,l){const out=[],seen=new Set();const add=(k,f,nm)=>{if(seen.has(k))return;seen.add(k);out.push({nm,play:f})};
@@ -10508,13 +10508,16 @@ document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.targe
   window.__scF=sc.a||1;if(__eaVBrun===my){earVBchip(pa?'🎙 다 들었어요 · <b>▶ 계속</b>을 누르면 장면이 이어져요':'🎙 다 들었어요');setTimeout(()=>{if(__eaVBrun===my)earVBchip('')},3500)}},true);
 const earKo=t=>{try{return say(t,'ko-KR')}catch(e){return Promise.resolve()}};
 function earDue(){const st=earSt(),t=today();return Object.keys(st.s).map(Number).filter(k=>{const x=st.s[k];return x.n<SC_INT.length&&x.due<=t}).sort((a,b)=>st.s[a].due<st.s[b].due?-1:1)}
-function earNew(){const st=earSt(),t=today();if(st.log[t])return st.log[t].d;return st.i<earAll().D.length?st.i:-1}
+function earNew(){const st=earSt(),t=today();if(st.log[t])return st.log[t].d;earCarry();return st.i<earAll().D.length?st.i:-1}
+/* 12/23 엄마: 듣기 했던 게 또 나와요 → 끝까지 못 한 날의 장면은 다음 날 들은 데부터 이어서 · 다 들었으면 다음 묶음으로 */
+function earCarry(){try{const st=earSt(),D=earAll().D;let g=0;while(st.i<D.length&&g++<50){const L=Object.values(st.log).concat(Object.values(st.mlog||{})).filter(x=>x&&x.d===st.i);const k=Math.max(0,...L.map(x=>x.k||0));if(L.some(x=>x.done)||k>=D[st.i].s.length){st.i++;continue}st.cK=k>0?{d:st.i,k}:null;break}}catch(e){}}
+const earN=()=>{const v=+(LB().scN||5);return v>=5&&v<=20?v:5}; /* 12/23 엄마: 하루 새 장면 5~20개 고르기 */
 function earMem(){const st=earSt();return Object.values(st.wk).filter(x=>x.m).length}
 /* 12/22 엄마: 🎧 귀로 듣는 영어를 맨 위로 (찾기 힘들어요) */
 function earTop(){try{const A=[...document.querySelectorAll('#eaHomeB')];if(!A.length)return;const h=document.querySelector('header');if(!h)return;const keep=A[A.length-1];A.forEach(x=>{if(x!==keep)x.remove()});if(h.nextElementSibling!==keep){keep.style.margin='8px 0 12px';h.after(keep)}}catch(e){}}
 function earHomeBtn(){try{if((LB()||{}).name!=='나')return '';setTimeout(earTop,0);if(!earAll().S.length){earLoad();return ''}const st=earSt(),t=today(),nd=earNew(),L=st.log[t],dn=L&&L.done,rv=earDue().length,sun=new Date(t+'T12:00:00').getDay()===0;
   const seen=Object.keys(st.s).length;
-  return `<button class="btn" id="eaHomeB" onclick="try{earRun()}catch(e){alert(e.message)}" style="width:100%;margin-bottom:10px;background:#1f3b63;color:#fff;font-size:17px;text-align:left;padding:12px 14px">🎧 귀로 듣는 영어 ${dn&&!rv?'✅':''}<div style="font-size:13px;font-weight:600;opacity:.9;margin-top:3px">${nd>=0&&!dn?`🆕 ${esc(earAll().D[nd].c)} 장면 5개`:dn?'오늘 새 장면 끝':'새 장면 준비 중'} · 🔁 복습 ${rv}장면 · 들은 장면 ${seen}/${earAll().S.length} · 외운 문장 ${earMem()}${earCkN()?' · ☑ 체크 '+earCkN():''}${sun?' · 📝 오늘은 확인하는 날':''}</div></button>`}catch(e){return ''}}
+  return `<button class="btn" id="eaHomeB" onclick="try{earRun()}catch(e){alert(e.message)}" style="width:100%;margin-bottom:10px;background:#1f3b63;color:#fff;font-size:17px;text-align:left;padding:12px 14px">🎧 귀로 듣는 영어 ${dn&&!rv?'✅':''}<div style="font-size:13px;font-weight:600;opacity:.9;margin-top:3px">${nd>=0&&!dn?`🆕 ${esc(earAll().D[nd].c)} 장면 ${earN()}개`:dn?'오늘 새 장면 끝':'새 장면 준비 중'} · 🔁 복습 ${rv}장면 · 들은 장면 ${seen}/${earAll().S.length} · 외운 문장 ${earMem()}${earCkN()?' · ☑ 체크 '+earCkN():''}${sun?' · 📝 오늘은 확인하는 날':''}</div><div style="margin-top:7px;font-size:13px;font-weight:700">하루 새 장면 ${[5,10,15,20].map(n=>`<span onclick="event.stopPropagation();event.preventDefault();LB().scN=${n};save();renderAll()" style="display:inline-block;margin:2px 2px 0 0;padding:3px 10px;border-radius:999px;${earN()===n?'background:#f6c344;color:#1f3b63':'background:rgba(255,255,255,.18);color:#fff'}">${n}</span>`).join('')}</div></button>`}catch(e){return ''}}
 let __earWL=null;async function earWake(on){try{if(on){if('wakeLock' in navigator)__earWL=await navigator.wakeLock.request('screen')}else{if(__earWL){await __earWL.release();__earWL=null}}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.getElementById('eaBox'))earWake(true)});
 function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast('🎧 장면 파일을 못 받았어요. 인터넷 연결을 확인해 주세요')});return}const st=earSt(),t=today(),D=earAll();const m=stcBox();m.id='eaBox';let stop=false,pause=false,showT=true,showP=true;try{showP=localStorage.getItem('eng5_eaP')!=='0'}catch(e){}const live=()=>!stop&&document.body.contains(m);
@@ -10592,12 +10595,15 @@ function earRun(mode){if(!EARD){earLoad().then(d=>{if(d)earRun(mode);else toast(
       lg.done=true;st.i=Math.max(st.i,lg.d+1);save()};
   const moreBtn=()=>st.i<D.D.length?`<button class="btn" id="eaMoB" style="width:100%;margin-top:10px;background:#1f3b63;color:#fff">➕ 다음 장면 더 듣기 (진도 나가기 · ${D.D[st.i].s.length}장면)</button>`:'';
   const moreBind=()=>{const b=m.querySelector('#eaMoB');if(b)b.onclick=()=>{close();earRun('more')}};
-  if(mode==='more'){(async()=>{st.mlog=st.mlog||{};if(st.i>=D.D.length){fin('<b>🎉 모든 장면을 다 들었어요!</b>');return}const key=t+'#'+st.i;const lg=st.mlog[key]=st.mlog[key]||{d:st.i,k:0,done:false};save();await runNew(lg,'➕ 더');if(!live())return;fin(`<b style="font-size:18px">진도 더 나갔어요! 👏</b><div style="margin-top:6px;color:#555">들은 장면 ${Object.keys(st.s).length}개 · 내일부터 복습에 나와요</div>`+moreBtn());moreBind()})();return}
+  if(mode==='more'){(async()=>{st.mlog=st.mlog||{};if(st.i>=D.D.length){fin('<b>🎉 모든 장면을 다 들었어요!</b>');return}const key=t+'#'+st.i;const lg=st.mlog[key]=st.mlog[key]||{d:st.i,k:(st.cK&&st.cK.d===st.i?st.cK.k:0),done:false};save();await runNew(lg,'➕ 더');if(!live())return;fin(`<b style="font-size:18px">진도 더 나갔어요! 👏</b><div style="margin-top:6px;color:#555">들은 장면 ${Object.keys(st.s).length}개 · 내일부터 복습에 나와요</div>`+moreBtn());moreBind()})();return}
   if(mode==='free')return earFree();if(mode==='ck'){(async()=>{const keys=Object.keys(earCk()).sort((a,b)=>earCk()[a]<earCk()[b]?-1:1);if(!keys.length){fin('<b>체크한 문장이 없어요</b><div style="margin-top:6px;color:#555">장면 들을 때 문장 왼쪽 네모 ☐ 를 눌러 체크해요</div>');return}const ks=[...new Set(keys.map(x=>+x.split(':')[0]))];await pickAll(ks,`체크한 문장 ${keys.length}개`,keys);if(live())fin('<b style="font-size:18px">체크한 문장 공부 끝!</b><div style="margin-top:6px;color:#555">다 익힌 문장은 네모를 다시 눌러 체크를 빼요</div>')})();return}if(mode==='today'){(async()=>{const lg=st.log[t];let ids=lg?D.D[lg.d].s.slice():[];if(!ids.length)ids=earDue();if(!ids.length)ids=Object.keys(st.s).map(Number).slice(-5);if(!ids.length){fin('<b>아직 들은 장면이 없어요</b>');return}await fullListen(ids,`오늘 장면 ${ids.length}개 이어듣기`);if(live())fin('<b style="font-size:18px">이어듣기 끝!</b>')})();return}if(mode==='wk')return earWeek();
   (async()=>{
     /* 1) 오늘 새 장면 */
     const nd=earNew();let lg=st.log[t];
-    if(nd>=0&&!(lg&&lg.done)){if(!lg){lg=st.log[t]={d:nd,k:0,done:false};save()}await runNew(lg,'오늘');if(!live())return}
+    if(nd>=0&&!(lg&&lg.done)){if(!lg){const ck=st.cK&&st.cK.d===nd?st.cK.k:0;lg=st.log[t]={d:nd,k:ck,done:false};save()}await runNew(lg,'오늘');if(!live())return}
+     /* 12/23 엄마: 고른 개수(5~20)만큼 다음 묶음도 이어서 */
+     {st.mlog=st.mlog||{};let cnt=()=>{const a=st.log[t]?(earAll().D[st.log[t].d]||{s:[]}).s.length:0;return a+Object.keys(st.mlog).filter(k=>k.startsWith(t+'#')).reduce((n,k)=>n+(st.mlog[k].done?D.D[st.mlog[k].d].s.length:0),0)};
+      while(live()&&st.log[t]&&st.log[t].done&&cnt()<earN()&&st.i<D.D.length){const key=t+'#'+st.i;const ml=st.mlog[key]=st.mlog[key]||{d:st.i,k:0,done:false};save();await runNew(ml,'오늘 더');if(!ml.done)break}if(!live())return}
     /* 2) 복습 (이어듣기만) */
     const due=earDue();for(let x=0;x<due.length&&live();x++){const k=due[x],sc=D.S[k],s=st.s[k];const r=Math.max(1.0,SC_SPD[s.n]-(s.sl?0.1:0));
       view(`🔁 복습 ${x+1}/${due.length} · ${SC_INT[s.n]}일째`,sc,`🎬 이어듣기 · ${r.toFixed(1)}배 · 글자 숨기고 들어 봐요`);if(showT)m.querySelector('#eaTx').click();await flow(sc,r);if(!live())return;
