@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.87</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.88</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.87"></script>
+<script src="data1.js?v11.12.88"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2491,6 +2491,19 @@ function rt2Today(){const s=rtSt();s.wr=s.wr||[];s.notes=s.notes||{};
   if(s.day&&s.day.wk){s.day=s.dayPrev||null;delete s.dayPrev;save()}
   if(!s.day||s.day.d!==today()||!s.day.v2){if(s.day&&s.day.v2&&!s.day.done)s.day.d=today();else{const prev=s.day&&s.day.v2?s.day:null;let i=s.i,h=0;if(prev&&prev.done&&prev.h===0&&prev.i===s.i)h=1;s.day={d:today(),v2:1,i,h,k:-1,done:false}}save()}return s.day}
 const rt2Plain=t=>String(t||'').replace(/\{[SV]:|\}/g,'');
+/* 12/25 엄마: ✂️ 끊어 읽기 처음 3일은 시범 — 앱이 끊어 보여 주고, 소리 내서 따라 읽어야 넘어가요 */
+function rtDemo(){try{const s=rtSt();s.cdm=s.cdm||[];return s.cdm.includes(today())||s.cdm.length<3}catch(e){return false}}
+async function rtDemoCut(H,head,box,x,A,live){try{const s=rtSt();s.cdm=s.cdm||[];if(!s.cdm.includes(today())){s.cdm.push(today());save()}}catch(e){}
+  const raw=String(x[3]||x[0]).split(' / ');const ko=x[5]?String(x[5]).split(' / ').map(t=>t.trim()):[];
+  const chH=raw.map((c,i)=>`<span style="${/\{S:/.test(c)?'background:#dbeafe;':/\{V:/.test(c)?'background:#fde2e2;':''}border-radius:6px;padding:1px 4px">${esc(rt2Plain(c).trim())}</span>`).join(' <b style="color:#6d4ee0;font-size:22px">/</b> ');
+  const koH=ko.length===raw.length?`<div style="font-size:13.5px;color:#66736d;margin-top:6px">${ko.map(esc).join(' <b style="color:#6d4ee0">/</b> ')}</div>`:`<div style="font-size:13.5px;color:#66736d;margin-top:6px">${esc(x[1]||'')}</div>`;
+  H.innerHTML=head+box(`✂️ <b>이렇게 끊어 읽어요</b> <span style="font-size:12.5px;color:#888">(시범 ${Math.min(3,(rtSt().cdm||[]).length)}/3일째)</span><div style="font-size:13px;color:#555;margin-top:3px"><span style="background:#dbeafe;border-radius:4px;padding:0 3px">파랑 = 주어</span> · <span style="background:#fde2e2;border-radius:4px;padding:0 3px">빨강 = 동사</span> · <b style="color:#6d4ee0">/</b> 에서 잠깐 쉬어요</div>`,'#f4f0ff')+box(`<div style="font-family:Georgia,serif;font-size:18px;line-height:2">${chH}</div>${koH}`)+`<div class="rtDm" style="margin:8px 0;padding:10px;border-radius:12px;background:#fff8e6;font-size:15px;text-align:center">🔊 먼저 들어요</div><button class="btn ghost rtDl" style="width:100%">🔊 다시 듣기</button>`;
+  const st=H.querySelector('.rtDm'),pl=()=>playRange(rtKey(),x[2][0],x[2][1]).catch(()=>{});H.querySelector('.rtDl').onclick=pl;await pl();if(!live())return;
+  let tries=0;for(;live();){st.innerHTML='🗣 <b>/ 에서 쉬면서 소리 내서 따라 읽어요</b><div style="font-size:12.5px;color:#888;margin-top:2px">말해야 넘어가요</div>';
+    let a=null;try{a=await stcHear(Math.max(7000,String(x[0]).length*200),'en-US')}catch(e){a=null}if(!live())return;
+    if(a===null){st.innerHTML='🗣 소리 내서 읽었으면 눌러요';await new Promise(r=>{const b=document.createElement('button');b.className='btn green';b.style.cssText='width:100%;margin-top:6px';b.textContent='다 읽었어요 ▶';b.onclick=r;st.appendChild(b)});return}
+    if(a.length&&rdHit(x[0],a,tries>=3?0.4:0.55)){st.innerHTML='👍 <b>잘 읽었어요!</b>';await sleep(900);return}
+    tries++;st.innerHTML=`🙂 다시 또박또박 읽어요${a[0]?`<div style="font-size:12.5px;color:#888;margin-top:2px">들린 말: ${esc(String(a[0]).slice(0,60))}</div>`:''}`;await sleep(1400);if(tries%2===0)await pl()}}
 function rt2Parse(x){const raw=String(x[3]||x[0]).split(' / ');const ch=raw.map(c=>({t:rt2Plain(c).trim(),S:/\{S:/.test(c),V:/\{V:/.test(c)}));const ko=x[5]?String(x[5]).split(' / ').map(t=>t.trim()):[];
   const W=[],cw=[];ch.forEach((c,j)=>{c.t.split(/\s+/).filter(Boolean).forEach(w=>{W.push(w);cw.push(j)})});
   const cuts=new Set();for(let i=0;i<W.length-1;i++)if(cw[i]!==cw[i+1])cuts.add(i);
@@ -2539,7 +2552,7 @@ async function rt2Run(P,day){RTB=(P&&P.b)||2;const s=rtSt(),m=stcBox();let stop=
     const wordsH=(cut,sel)=>`<div style="font-family:Georgia,serif;font-size:17px;line-height:2.5">${A.W.map((w,i)=>{const st=sel&&sel(i)||'';return `<span data-w="${i}" style="border:2px solid #e3dccf;border-radius:7px;padding:2px 6px;background:#fff;cursor:pointer;${st}">${esc(w)}</span>${i<A.W.length-1?`<span data-g="${i}" style="display:inline-block;width:16px;text-align:center;cursor:pointer;color:${cut.has(i)?'#6d4ee0':'#ccc'};font-weight:900;font-size:${cut.has(i)?'20':'14'}px">${cut.has(i)?'/':'·'}</span>`:''}`}).join('')}</div>`;
     const hasSV=!!(A.S&&A.V&&A.W.length>2);
     /* a) 끊기 */
-    if(hasSV){const cut=new Set();await new Promise(res=>{const draw=(msg)=>{H.innerHTML=head+box('👆 끊을 곳(·)을 눌러 <b style="color:#6d4ee0">/</b> 넣어요 · 다시 누르면 지워져요')+box(wordsH(cut))+(msg||'')+btn('rtC','끊기 확인');au();
+    if(hasSV){const cut=new Set();if(rtDemo())await rtDemoCut(H,head,box,x,A,live);else await new Promise(res=>{const draw=(msg)=>{H.innerHTML=head+box('👆 끊을 곳(·)을 눌러 <b style="color:#6d4ee0">/</b> 넣어요 · 다시 누르면 지워져요')+box(wordsH(cut))+(msg||'')+btn('rtC','끊기 확인');au();
         H.querySelectorAll('[data-g]').forEach(g=>g.onclick=()=>{const i=+g.dataset.g;cut.has(i)?cut.delete(i):cut.add(i);draw()});
         H.querySelector('#rtC').onclick=()=>{const lack=[...A.req].filter(i=>!cut.has(i));if(!lack.length){res();return}bad=true;bs.add('끊기');lack.forEach(i=>cut.add(i));draw(box(`❗ 꼭 끊어야 하는 곳 ${lack.length}군데를 채웠어요 · <b>주어 / 동사</b> 앞뒤는 꼭 끊어요`,'#fdecea'))}};draw()});
       if(!live())return;
@@ -4217,9 +4230,11 @@ async function rgRdPost(n,tok,host){if(!rdwOn())return;const s=rgSt(),src='c'+n,
   return await rgPost(host,src,P.k,shuffle(pool),allKo,live)}
 
 /* ───────── 민지 (리딩튜터 독해 · 전체 듣기 다음에) ───────── */
+let RGXD=null;function rgXD(){if(RGXD)return RGXD;RGXD={};try{((window.__J||{}).pvjson||[]).forEach(x=>{if(x&&x.w&&x.g)RGXD[String(x.w).toLowerCase()]=x.g})}catch(e){}try{(stcJ('pvsn')||[]).forEach(x=>{if(x&&x.w&&x.g&&!RGXD[String(x.w).toLowerCase()])RGXD[String(x.w).toLowerCase()]=x.g})}catch(e){}return RGXD}
 async function rgRtPre(P,day,H,live){const s=rgSt(),src=P.id+'#'+day.h;if(s.pre[src]&&s.pre[src].done)return;try{await Promise.race([scPicsLoad(),sleep(4000)])}catch(e){} /* 12/12: 그림 파일이 늦어도 4초 뒤엔 시작 */try{await Promise.race([pvPicsLoad(),sleep(4000)])}catch(e){}
   const [a,b]=rt2Half(P)[day.h];const R=P.s.slice(a,b);const lowS=R.map(x=>String(x[0]).toLowerCase());
-  const W=[];Object.keys(MJW).forEach(w=>{const re=rgWre(w);const j=lowS.findIndex(t=>re.test(t));if(j<0)return;const id=P.id+'|'+w;if(s.w[id]!=null)return;const x=R[j];W.push({id,w,ko:MJW[w],en:x[0],sko:x[1],j,play:()=>{try{say(w,'en-US')}catch(e){}},src})});W.sort((p,q)=>p.j-q.j);
+  const W=[];Object.keys(MJW).forEach(w=>{const re=rgWre(w);const j=lowS.findIndex(t=>re.test(t));if(j<0)return;const id=P.id+'|'+w;if(s.w[id]!=null)return;const x=R[j];W.push({id,w,ko:MJW[w],en:x[0],sko:x[1],j,play:()=>{try{say(w,'en-US')}catch(e){}},src})});try{if(W.length<5){const X=rgXD();const seen=new Set(W.map(y=>y.w));const add=[];Object.keys(X).forEach(w=>{if(seen.has(w)||MJW[w]||w.length<4||/\s/.test(w))return;const id=P.id+'|'+w;if(s.w[id]!=null)return;try{if(pvKn(w))return}catch(e){}const re=rgWre(w);const j=lowS.findIndex(t=>re.test(t));if(j<0)return;const x=R[j];add.push({id,w,ko:X[w],en:x[0],sko:x[1],j,play:()=>{try{say(w,'en-US')}catch(e){}},src})});add.sort((p,q)=>p.j-q.j).slice(0,5-W.length).forEach(y=>W.push(y))}}catch(e){} /* 12/25 엄마: 어려운 단어(중학·수능 단어장) 3~5개 미리 보기 — shave·beard 같은 것 */
+  W.sort((p,q)=>p.j-q.j);
   const old=s.wr.filter(y=>y.t==='w'&&y.d<today()&&y.src!==src).slice(0,3).map(y=>({id:'old|'+y.w,w:y.w,ko:y.ko,en:'',sko:'',play:()=>{try{say(y.w,'en-US')}catch(e){}},src:y.src}));
   const C={};(P.tp||[]).forEach(t=>{if(t.k<a||t.k>=b)return;const x=P.s[t.k]||[];const k=rgKey(t.g,t.h,(x[6]||[]).map(o=>o[0]));if(k){C[k]=C[k]||{n:0,tp:0};C[k].tp=1;C[k].n++}});
   R.forEach(x=>{const ks=(x[6]||[]).map(o=>o[0]);(x[6]||[]).forEach(([g,h])=>{const k=rgKey(g,h,ks);if(k){C[k]=C[k]||{n:0,tp:0};C[k].n++}})});
