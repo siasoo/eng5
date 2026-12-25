@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.92</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.93</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.92"></script>
+<script src="data1.js?v11.12.93"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -956,7 +956,7 @@ function __kaStart(){try{if(window.__ka)return;const sr=8000,n=sr*2,b=new ArrayB
 function stopSeg(){segTok++;segA.pause();segA.volume=1;if(window.__segG)window.__segG.gain.value=SEGG();segPlaying=false;if('speechSynthesis' in window)speechSynthesis.cancel()}
 /* 폰 음성: 영어는 en-US 목소리를 직접 골라야 삼성폰에서도 영어로 읽어요 */
 let _vs=[];function loadV(){try{_vs=speechSynthesis.getVoices()||[]}catch(e){}}if(window.speechSynthesis){loadV();speechSynthesis.onvoiceschanged=loadV}
-function pickV(lang){if(!_vs.length)loadV();const p=lang.slice(0,2);return _vs.find(v=>v.lang.replace('_','-')===lang)||_vs.find(v=>v.lang.toLowerCase().startsWith(p))||null}
+function pickV(lang){if(!_vs.length)loadV();const p=lang.slice(0,2);if(p==='en'){const E=_vs.filter(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase());const g=E.find(v=>/google|natural|neural|samantha|enhanced/i.test(v.name))||E.find(v=>!/korea|ko-/i.test(v.name))||E[0];if(g)return g} /* 12/25 엄마: 영어를 한국식 목소리로 읽어요 → 영어 목소리(구글 등)부터 */return _vs.find(v=>v.lang.replace('_','-')===lang)||_vs.find(v=>v.lang.toLowerCase().startsWith(p))||null}
 function say(t,lang='en-US'){
   return new Promise(res=>{
     if(!('speechSynthesis' in window)){res();return}
@@ -1893,7 +1893,7 @@ function mgPwItems(){try{let A=JSON.parse(localStorage.getItem('eng5_kvwk')||'{}
 const mgPwSt=()=>{const s=mgSt();if(!s.pw||s.pw.d!==today())s.pw={d:today(),ok:{}};return s.pw};
 const mgPwN=()=>mgPwItems().length;const mgPwWB=()=>{const I=mgPwItems();return !!(I[0]&&I[0][4]==='wb')};const mgPwLeft=()=>{const I=mgPwItems();if(!I.length)return 0;const P=mgPwSt();return I.filter(x=>!P.ok[x[1]]).length};
 const mgPwNorm=t=>String(t||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/can't/g,'cannot').replace(/won't/g,'will not').replace(/n't/g,' not').replace(/'m\b/g,' am').replace(/'re\b/g,' are').replace(/'ll\b/g,' will').replace(/'ve\b/g,' have').replace(/'d\b/g,' would').replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim();
-const mgSay=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t||''));u.lang='en-US';u.rate=0.85;speechSynthesis.speak(u)}catch(e){}};
+let mgSayT='';const mgSay=t=>{try{t=String(t||'');if(speechSynthesis.speaking&&mgSayT===t)return;mgSayT=t;const u=new SpeechSynthesisUtterance(t);u.lang='en-US';try{const v=pickV('en-US');if(v)u.voice=v}catch(e){}u.rate=0.95;u.onend=()=>{if(mgSayT===t)mgSayT=''};speechSynthesis.speak(u)}catch(e){}}; /* 12/25 엄마: 목소리 이상해요 → 영어 목소리 · 0.95배 · 앞 문장을 끊지 않고 끝까지 읽은 뒤 다음 문장 */
 function mgDecoy(W){const SW={is:'are',are:'is',was:'were',were:'was',has:'have',have:'has',does:'do',do:'does',this:'these',these:'this',that:'those',those:'that',much:'many',many:'much',there:'their',me:'I',him:'he',her:'she',us:'we',them:'they',my:'me',your:'you'};
   for(let i=0;i<W.length;i++){const m=W[i].match(/^([A-Za-z']+)(.*)$/);if(!m)continue;const lw=m[1].toLowerCase();if(SW[lw]){let r=SW[lw];if(/^[A-Z]/.test(m[1]))r=r[0].toUpperCase()+r.slice(1);return {i,w:r+m[2]}}}
   let bi=-1,bl=0;W.forEach((w,i)=>{const m=w.match(/^([a-z]+)/);if(m&&i>0&&m[1].length>bl&&!/s$/.test(m[1])){bi=i;bl=m[1].length}});if(bi>=0){const m=W[bi].match(/^([a-z]+)(.*)$/);return {i:bi,w:m[1]+'s'+m[2]}}return {i:0,w:W[0].replace(/[.?!,]$/,'')+'s'}}
@@ -2356,7 +2356,7 @@ async function saySure(S,live,target,replay,lbl){const thr=LB().name==='민채'?
   const sim=a=>{const A=stcNorm(a).split(' ').filter(Boolean);if(!A.length||!T.length)return 0;const bag=A.slice();let h=0;T.forEach(w=>{const j=bag.indexOf(w);if(j>=0){h++;bag.splice(j,1)}});return h/T.length};
   for(let k=0;live();k++){S.innerHTML=`<div style="font-size:13px;color:#3f5e9c;font-weight:800;margin-top:4px">🎤 ${k?'다시 ':''}${lbl||'따라 말해요'}…${k>=3?' <span style="color:#c0392b">(말해야 넘어가요)</span>':''}</div>`;let a=null;try{a=await stcHear()}catch(e){}if(!live())return false; /* 12/25 엄마: 안 따라 하면 안 넘어가요 */
     if(a===null){return await sayWait(S,live)} /* 마이크를 못 쓰는 기기 */
-    const best=Math.max(0,...(a||[]).map(sim));if(best>=(k>=3?thr*0.6:thr)){S.innerHTML='<div style="font-size:13px;color:#2e7d4f;font-weight:800;margin-top:4px">⭕ 잘했어요</div>';if(k>=3)SAYMISS++;return true}
+    const best=Math.max(0,...(a||[]).map(sim));if(best>=(k>=3?thr*0.6:thr)||(k>=2&&a&&a.some(z=>String(z||'').trim().split(/\s+/).length>=Math.min(2,T.length)))){ /* 12/25 엄마: 발음 때문에 인식이 안 돼요 → 3번째부터는 말소리만 들리면 넘어가요 */S.innerHTML='<div style="font-size:13px;color:#2e7d4f;font-weight:800;margin-top:4px">⭕ 잘했어요</div>';if(k>=2&&best<thr)SAYMISS++;return true}
     S.innerHTML=`<div style="font-size:13px;color:#c27a12;font-weight:800;margin-top:4px">${a&&a.length?'🎧 들린 말: '+esc(a[0])+' · ':''}소리 내서 똑같이 말해요 — 한 번 더 들어요</div>`;await sleep(700);if(!live())return false;try{if(replay)await replay()}catch(e){}}
   SAYMISS++;S.innerHTML='<div style="font-size:13px;color:#c0392b;font-weight:800;margin-top:4px">🙊 안 따라했어요 (엄마에게 알려져요)</div>';return true}
 
@@ -2520,7 +2520,7 @@ async function rtDemoCut(H,head,box,x,A,live){try{const s=rtSt();s.cdm=s.cdm||[]
   let tries=0;for(;live();){st.innerHTML='🗣 <b>/ 에서 쉬면서 소리 내서 따라 읽어요</b><div style="font-size:12.5px;color:#888;margin-top:2px">말해야 넘어가요</div>';
     let a=null;try{a=await stcHear(Math.max(7000,String(x[0]).length*200),'en-US')}catch(e){a=null}if(!live())return;
     if(a===null){st.innerHTML='🗣 소리 내서 읽었으면 눌러요';await new Promise(r=>{const b=document.createElement('button');b.className='btn green';b.style.cssText='width:100%;margin-top:6px';b.textContent='다 읽었어요 ▶';b.onclick=r;st.appendChild(b)});return}
-    if(a.length&&rdHit(x[0],a,tries>=3?0.4:0.55)){st.innerHTML='👍 <b>잘 읽었어요!</b>';await sleep(900);return}
+    if(a.length&&(rdHit(x[0],a,tries>=3?0.4:0.55)||(tries>=2&&a.some(z=>String(z||'').trim().split(' ').length>=3)))){ /* 12/25 엄마: 발음 인식 → 3번째부터 문장을 읽은 소리만 들리면 통과 */st.innerHTML='👍 <b>잘 읽었어요!</b>';await sleep(900);return}
     tries++;st.innerHTML=`🙂 다시 또박또박 읽어요${a[0]?`<div style="font-size:12.5px;color:#888;margin-top:2px">들린 말: ${esc(String(a[0]).slice(0,60))}</div>`:''}`;await sleep(1400);if(tries%2===0)await pl()}}
 function rt2Parse(x){const raw=String(x[3]||x[0]).split(' / ');const ch=raw.map(c=>({t:rt2Plain(c).trim(),S:/\{S:/.test(c),V:/\{V:/.test(c)}));const ko=x[5]?String(x[5]).split(' / ').map(t=>t.trim()):[];
   const W=[],cw=[];ch.forEach((c,j)=>{c.t.split(/\s+/).filter(Boolean).forEach(w=>{W.push(w);cw.push(j)})});
@@ -3008,7 +3008,7 @@ function mcgPrDrill(L,m){return new Promise(res=>{const s=mcgSt();s.dr=s.dr||{n:
   const sayStep=async()=>{const line=R.slice(1,5).join(' – ');draw(`<div style="padding:10px;border-radius:12px;background:#eef8f0;text-align:center"><div style="font-size:15px;font-weight:800">✅ 다 채웠어요! 이제 소리 내서 읽어요</div><div style="font-family:Georgia,serif;font-size:22px;font-weight:800;margin-top:6px">${line}</div><div class="mcgDs" style="font-size:14px;color:#3f5e9c;margin-top:6px">🎤 말해야 넘어가요</div></div>`);
     const S=L.querySelector('.mcgDs');for(let t=0;document.body.contains(m);t++){let a=null;try{a=await stcHear(9000,'en-US')}catch(e){a=null}if(!document.body.contains(m))return res(false);
       if(a===null){S.innerHTML='';await new Promise(r=>{const b=document.createElement('button');b.className='btn green';b.style.cssText='width:100%;margin-top:6px';b.textContent='소리 내서 읽었어요 ▶';b.onclick=r;S.appendChild(b)});break}
-      if(a.length&&rdHit(line.replace(/–/g,' '),a,t>=3?0.35:0.5))break;S.innerHTML=`🙂 다시 또박또박 읽어요${a[0]?` <span style="color:#888">(들린 말: ${esc(String(a[0]).slice(0,40))})</span>`:''}`;try{say1(R.slice(1,5).join(', '))}catch(e){}}
+      if(a.length&&(rdHit(line.replace(/–/g,' '),a,t>=3?0.35:0.5)||(t>=2&&a.some(z=>String(z||'').trim().split(' ').length>=2))))break;S.innerHTML=`🙂 다시 또박또박 읽어요${a[0]?` <span style="color:#888">(들린 말: ${esc(String(a[0]).slice(0,40))})</span>`:''}`;try{say1(R.slice(1,5).join(', '))}catch(e){}}
     s.dr={n:s.dr.n+1,d:today()};save();try{alog('✏️ 문법 (대명사 표)',R[0]+' 표 채우기',miss?`${miss}번 틀림`:'한 번에',R.slice(1,5).join(' '),!miss)}catch(e){}
     L.querySelector('.mcgDs').innerHTML='<b style="color:#2e7d4f">👍 잘 읽었어요! 문제 풀러 가요</b>';setTimeout(()=>res(true),1000)};
   const say1=t=>{try{say(t,'en-US')}catch(e){}};draw()})}
