@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.91</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.92</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.91"></script>
+<script src="data1.js?v11.12.92"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -3023,7 +3023,19 @@ function mcgPicCheck(host,P,PP){return new Promise(done=>{const A=MCGA[P[0]];con
   const lock=sec=>new Promise(r=>{B.forEach(b=>{b.disabled=true;b.style.opacity=.5});let t=sec;const tk=()=>{if(t<=0){B.forEach(b=>{if(!b.dataset.x){b.disabled=false;b.style.opacity=1}});M.textContent='';return r()}M.textContent=`👀 그림 보는 중… ${t}`;t--;setTimeout(tk,1000)};tk()});
   lock(3);B.forEach(b=>b.onclick=async()=>{if(b.disabled)return;if(b.dataset.v===ans){B.forEach(z=>z.disabled=true);b.style.background='#e3f4ea';b.style.borderColor='#2e7d6b';M.innerHTML='<b style="color:#2e7d6b">⭕ 맞았어요!</b>';setTimeout(done,900)}
     else{b.dataset.x=1;B.forEach(z=>{z.disabled=true});b.style.background='#fde8e6';b.style.borderColor='#d9534f';M.innerHTML='❌ 그림을 다시 잘 봐요';try{w.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}await new Promise(r=>setTimeout(r,1200));await lock(2)}})})}
-function mcgQuiz(day){const s=mcgSt(),m=stcBox();let stop=false;const close=()=>{stop=true;try{stopSeg()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
+/* 12/25 엄마: 민채 순서 맞추기 20% → 문제 전에 '누가 – 한다 – 누구를/무엇을 – 더' 틀에 덩어리 넣기 2문장 (순서 문제 있는 날 · 하루 한 번) */
+const MCGFR=[['I','miss','her','very much','나는 그녀를 매우 그리워한다'],['I','saved','this chocolate','for you','나는 이 초콜릿을 너를 위해 남겨두었다'],['Paul','helps','us','a lot','Paul은 우리를 많이 도와준다'],['She','likes','them','very much','그녀는 그들을 매우 좋아한다'],['We','visit','her','on weekends','우리는 주말마다 그녀를 방문한다'],['My father','cooks','dinner','for us','아빠는 우리를 위해 저녁을 요리하신다'],['They','know','him','well','그들은 그를 잘 안다'],['I','make','cookies','for her','나는 그녀를 위해 쿠키를 만든다']];
+const MCGFS=[['누가','#dfeaff','#2b56a8'],['한다','#ffe1e1','#b23a3a'],['누구를/무엇을','#e3f6e3','#2f7d4f'],['더 (얼마나·누구 위해·언제)','#f3eadb','#8a6a3a']];
+const mcgFrDue=day=>{try{if(mcgSt().frd===today())return false;return (day.ids||[]).some(id=>{const a=mcgQ(id);return a&&a[0]&&a[0].w})}catch(e){return false}};
+function mcgFrame(next){const s=mcgSt();const n0=s.frn||0;const L=[0,1].map(i=>MCGFR[(n0*2+i)%MCGFR.length]);let miss=0;const m=stcBox();const H=stcHead(m,'🧱 문장 틀 먼저');const B=document.createElement('div');H.appendChild(B);
+  (async()=>{for(let si=0;si<L.length&&m.isConnected;si++){const X=L[si];const ch=[0,1,2,3].sort(()=>Math.random()-.5);let k=0;
+    await new Promise(done=>{const draw=msg=>{B.innerHTML=`<div style="margin-top:10px;font-size:14px;color:#6a5a4a"><b>${si+1}/2</b> 영어는 <b>누가 → 한다 → 누구를 → 더</b> 순서예요</div><div style="font-size:16px;font-weight:800;margin:8px 0">🇰🇷 ${esc(X[4])}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${MCGFS.map((t,j)=>`<div style="border-radius:12px;padding:8px;background:${t[1]};border:2px ${j===k?'solid #f0a020':'dashed '+t[2]};min-height:62px"><div style="font-size:11.5px;color:${t[2]};font-weight:800">${j+1}. ${t[0]}</div><div style="font-family:Georgia,serif;font-size:19px;font-weight:800;margin-top:4px">${j<k?esc(X[j]):''}</div></div>`).join('')}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${ch.filter(j=>j>=k).map(j=>`<button class="btn ghost mfC" data-j="${j}" style="margin:0;font-family:Georgia,serif;font-size:18px;font-weight:700">${esc(X[j])}</button>`).join('')}</div><div style="margin-top:8px;font-weight:800">${msg||''}</div>`;
+      B.querySelectorAll('.mfC').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(j===k){k++;if(k>=4){B.querySelector('.mfC')&&0;draw(`<span style="color:#2e7d4f">⭕ ${esc(X.slice(0,4).join(' '))}.</span>`);try{say(X.slice(0,4).join(' '))}catch(e){}setTimeout(done,1500);return}draw('<span style="color:#2e7d4f">⭕</span>')}else{miss++;try{alog('✏️ 문법 (문장 틀)',X[4]+' → '+MCGFS[k][0],X[j],X[k],false)}catch(e){}draw(`<span style="color:#c0392b">❌ 다시! 지금은 <b>${MCGFS[k][0]}</b> 자리예요</span>`)}})};draw()})}
+    if(!m.isConnected)return;s.frd=today();s.frn=n0+1;save();try{alog('✏️ 문법 (문장 틀)',L.map(x=>x[4]).join(' | '),miss?miss+'번 틀림':'한 번에','',!miss)}catch(e){}
+    B.innerHTML='<div style="margin-top:12px;padding:12px;border-radius:14px;background:#eef8f0;text-align:center;font-weight:800">✅ 문장 틀 끝!<button class="btn" id="mfGo" style="width:100%;margin-top:8px">문제 풀러 가기 ▶</button></div>';B.querySelector('#mfGo').onclick=()=>{m.remove();document.body.style.overflow='';next()}})()}
+function mcgQuiz(day){if(mcgFrDue(day))return mcgFrame(()=>mcgQuiz(day));const s=mcgSt(),m=stcBox();let stop=false;const close=()=>{stop=true;try{stopSeg()}catch(e){}m.remove();document.body.style.overflow='';renderAll()};
   const H=stcHead(m,`<b>📘 문법 문제 ${day.ids.length}개</b> <span style="font-size:12px;color:#888">· 한 페이지에 쭉</span>`);m.querySelector('#stcQ').onclick=close;
   const box='padding:14px;border-radius:14px;background:#fff;border:2px solid #7f9bd6';
   const keepKo=u=>u&&(u.id==='dm');const showKo=(U)=>keepKo(U)||(s.pass[U.id]||0)<2;
@@ -6121,7 +6133,24 @@ function khcHint(x,ans){try{if(!khcOn(x))return '';const n=s=>String(s||'').repl
   const P=KHC[x.n].p.filter(p=>!p.q);let best=null,bs=0;P.forEach(p=>{const v=sc(p);if(v>bs){bs=v;best=p}});if(!best||bs<1)return '';
   return `<div style="margin-top:10px;font-size:13.5px;font-weight:800;color:#56658a">📖 만화에서 다시 보기</div>${khcPanel(x,best)}`}catch(e){return ''}}
 
-async function khRun(done){const st=khSt(),t=today(),dn=dnumT(t),m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:236;background:#fffaf2;color:#2b2b2b;overflow:auto;padding:14px';document.body.appendChild(m);
+/* 12/25 엄마: 민채 한국사 — 나라·세운 사람 헷갈림 → 퀴즈 전에 짝 맞추기 4쌍 (배운 장면까지만 · 맞혀야 넘어가요 · 하루 한 번) */
+const KHMP=[['고조선','단군왕검',4],['고구려','주몽',7],['백제','온조',7],['신라','박혁거세',7],['가야','김수로',7],['주몽의 고향 나라','부여',7],['가야에서 많이 난 것','철',10],['불교를 위해 목숨 바친 사람','이차돈',14],['백제 결사대 장군','계백',18],['살수 대첩 장군','을지문덕',19],['발해','대조영',24],['후백제','견훤',29],['후고구려','궁예',29],['고려','왕건',30]];
+const KHMC=['온조','주몽','부여','철','견훤','궁예','왕건'];
+function khMatch(next){const st=khSt();const av=KHMP.filter(x=>x[2]<=(st.i||1));if(av.length<4){st.mtd=today();save();return next()}
+  const sh=a=>a.slice().sort(()=>Math.random()-.5);const hard=sh(av.filter(x=>KHMC.includes(x[1]))).slice(0,2);const P=sh(hard.concat(sh(av.filter(x=>!hard.includes(x))).slice(0,4-hard.length)));
+  const m=stcBox();const H=stcHead(m,'🏛️ 한국사 짝 맞추기');const B=document.createElement('div');H.appendChild(B);
+  mkMatch(B,P.map(x=>[x[0],x[1]]),'왼쪽을 누르고 → 맞는 사람·답을 눌러요 · 다 맞혀야 오늘 한국사로 가요','🏛️ 한국사 (짝 맞추기)').then(ok=>{if(!ok||!m.isConnected)return;st.mtd=today();save();const b=document.createElement('button');b.className='btn';b.style.cssText='width:100%;margin-top:10px';b.textContent='오늘 한국사 시작 ▶';b.onclick=()=>{m.remove();document.body.style.overflow='';next()};B.appendChild(b)})}
+/* 짝 맞추기 공통: 왼쪽 → 오른쪽 · 다 맞히면 true */
+function mkMatch(B,P,sub,lg){return new Promise(res=>{const R=P.map((x,j)=>j).sort(()=>Math.random()-.5);let sel=-1,got=0,miss=0;
+  B.innerHTML=`<div style="font-size:13.5px;color:#6a5a4a;margin:8px 0">${esc(sub)}</div><div style="display:flex;gap:8px"><div style="flex:0 0 42%;display:flex;flex-direction:column;gap:8px">${P.map((x,j)=>`<button class="btn ghost mkL" data-j="${j}" style="margin:0;font-weight:800;font-size:15.5px;min-height:52px">${esc(x[0])}</button>`).join('')}</div><div style="flex:1;display:flex;flex-direction:column;gap:8px">${R.map(j=>`<button class="btn ghost mkR" data-j="${j}" style="margin:0;font-size:16px;min-height:52px">${esc(P[j][1])}</button>`).join('')}</div></div><div class="mkM" style="margin-top:10px;padding:10px;border-radius:12px;background:#f7f3ea;text-align:center;font-weight:800">👉 왼쪽부터 눌러요</div>`;
+  const M=B.querySelector('.mkM'),on=(b,c)=>{b.style.background=c||'';};
+  B.querySelectorAll('.mkL').forEach(b=>b.onclick=()=>{if(b.disabled)return;B.querySelectorAll('.mkL').forEach(q=>{if(!q.disabled)on(q)});on(b,'#fff3c4');sel=+b.dataset.j;M.textContent='👉 이제 오른쪽에서 골라요'});
+  B.querySelectorAll('.mkR').forEach(b=>b.onclick=()=>{if(b.disabled)return;if(sel<0){M.textContent='☝️ 왼쪽을 먼저 눌러요';return}const L=B.querySelector(`.mkL[data-j="${sel}"]`);
+    if(+b.dataset.j===sel){[L,b].forEach(q=>{q.disabled=true;q.style.opacity='1';on(q,'#d8f5dc')});got++;M.innerHTML=`⭕ <b>${esc(P[sel][0])}</b> — ${esc(P[sel][1])}`;sel=-1;
+      if(got>=P.length){try{alog(lg,P.map(x=>x[0]+'–'+x[1]).join(', '),miss?miss+'번 틀림':'한 번에','',!miss)}catch(e){}M.innerHTML='👍 다 맞혔어요!';res(true)}}
+    else{miss++;try{alog(lg,P[sel][0]+' → ?',P[+b.dataset.j][1],P[sel][1],false)}catch(e){}on(b,'#fbe0e0');setTimeout(()=>{if(!b.disabled)on(b)},700);M.innerHTML=`<span style="color:#c0392b">❌ 다시! <b>${esc(P[sel][0])}</b>의 짝을 찾아봐요</span>`}});
+  const t=setInterval(()=>{if(!document.body.contains(B)){clearInterval(t);res(false)}},500)})}
+async function khRun(done){if(LB().name==='민채'&&khSt().mtd!==today()&&!window.__khM)return khMatch(()=>{window.__khM=1;try{khRun(done)}finally{window.__khM=0}});const st=khSt(),t=today(),dn=dnumT(t),m=document.createElement('div');m.style.cssText='position:fixed;inset:0;z-index:236;background:#fffaf2;color:#2b2b2b;overflow:auto;padding:14px';document.body.appendChild(m);
   const box=document.createElement('div');box.style.cssText='max-width:520px;margin:0 auto';m.appendChild(box);try{opBox(box)}catch(e){}
   const head=sub=>`<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">🏛️ 한국사 흐름 잡기</b><button class="btn ghost sm" id="khX">닫기</button></div><div style="font-size:13px;color:#888;margin-top:2px">${sub}</div>`;
   const bindX=()=>{const x=$('khX');if(x)x.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}m.remove();done&&done()}};
@@ -10494,7 +10523,7 @@ function kgRun(done,n){const st=kgSt(),t=today(),rev=n!=null;if(!rev)n=st.log[t]
     try{S.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
     S.querySelector('#kgSs').onclick=()=>{try{mgrSayKo(X.sum.join('. '))}catch(e){}};try{mgrSayKo(X.sum.join('. '))}catch(e){}
     try{qWait(m,'#kgGo',4000)}catch(e){}
-    await new Promise(r=>S.querySelector('#kgGo').onclick=r);S.querySelector('#kgGo').remove();let sc=0;if(!rev&&LB().name==='민지'){await kgSplit(S,live);if(!live())return} /* 12/25 엄마: 민지 문장 나누기 (주어·서술어) 3문장 먼저 */
+    await new Promise(r=>S.querySelector('#kgGo').onclick=r);S.querySelector('#kgGo').remove();let sc=0;if(!rev){await kgSplit(S,live,LB().name==='민채'?2:3);if(!live())return} /* 12/25 엄마: 민채도 문장 나누기 (쉬운 2문장) */ /* 12/25 엄마: 민지 문장 나누기 (주어·서술어) 3문장 먼저 */
     const QS=LB().name==='민채'?X.qs.slice(0,1):X.qs; /* 12/18 엄마: 민채는 확인 문제 1개만 */
     for(let k=0;k<QS.length&&live();k++){const [q,o,a,w]=QS[k];const Q=document.createElement('div');Q.innerHTML=`<div style="margin-top:12px;padding:12px;border-radius:14px;background:#eef3ff"><b>${k+1}.</b> <span style="font-size:16.5px">${esc(q)}</span><div style="display:grid;gap:6px;margin-top:8px">${o.map((x,j)=>`<button class="btn ghost" data-j="${j}" style="text-align:left">${'①②③④'[j]} ${esc(x)}</button>`).join('')}</div><div class="kgM" style="margin-top:8px"></div></div>`;S.appendChild(Q);try{Q.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
       let first=true;while(live()){const j=await new Promise(r=>Q.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>r(+b.dataset.j)));const ok=j===a;
@@ -10510,10 +10539,10 @@ function kgRun(done,n){const st=kgSt(),t=today(),rev=n!=null;if(!rev)n=st.log[t]
 /* 12/25 엄마: 민지 국어 문법 — 문제 전에 문장 나누기: 각 덩어리에 주어/서술어/목적어/꾸미는 말 붙이기 (3문장, 맞혀야 다음) */
 const KGSP=[[['강아지가','주'],['짖는다','서']],[['하늘이','주'],['정말','꾸'],['파랗다','서']],[['이','꾸'],['상자는','주'],['아주','꾸'],['크다','서']],[['동생이','주'],['우유를','목'],['마신다','서']],[['민지는','주'],['책을','목'],['읽는다','서']],[['새','꾸'],['신발이','주'],['예쁘다','서']],[['엄마가','주'],['맛있는','꾸'],['밥을','목'],['만드셨다','서']],[['우리','꾸'],['반','꾸'],['친구들이','주'],['노래를','목'],['부른다','서']],[['바람이','주'],['세게','꾸'],['분다','서']],[['아빠는','주'],['신문을','목'],['천천히','꾸'],['읽으신다','서']],[['꽃이','주'],['활짝','꾸'],['피었다','서']],[['민채가','주'],['그림을','목'],['그렸다','서']],[['작은','꾸'],['새가','주'],['날아간다','서']],[['선생님께서','주'],['숙제를','목'],['내주셨다','서']],[['고양이가','주'],['조용히','꾸'],['잔다','서']]];
 const KGSN={주:['주어','누가/무엇이','#dfeaff','#2b56a8'],서:['서술어','어찌하다/어떠하다','#ffe1e1','#b23a3a'],목:['목적어','무엇을/누구를','#e3f6e3','#2f7d4f'],꾸:['꾸미는 말','어떤/어떻게','#f3eadb','#8a6a3a']};
-async function kgSplit(S,live){let st0={};try{st0=kgSt()}catch(e){}const n0=(st0.spN=st0.spN||0);const L3=[0,1,2].map(i=>KGSP[(n0*3+i)%KGSP.length]);let miss=0;
+async function kgSplit(S,live,NN){NN=NN||3;let st0={};try{st0=kgSt()}catch(e){}const n0=(st0.spN=st0.spN||0);const L3=Array.from({length:NN},(_,i)=>(NN<3?KGSP.filter(x=>x.length<=3):KGSP)).map((P,i)=>P[(n0*NN+i)%P.length]);let miss=0;
   const W=document.createElement('div');S.appendChild(W);
   for(let si=0;si<L3.length&&live();si++){const L=L3[si];for(let k=0;k<L.length&&live();k++){
-    W.innerHTML=`<div style="margin-top:12px;padding:12px;border-radius:14px;background:#f7f3ff;border:2px solid #c9b6ee"><b>✂️ 문장 나누기 ${si+1}/3</b> <span style="font-size:13px;color:#6a5a8a">각 덩어리가 무슨 역할인지 골라요</span>
+    W.innerHTML=`<div style="margin-top:12px;padding:12px;border-radius:14px;background:#f7f3ff;border:2px solid #c9b6ee"><b>✂️ 문장 나누기 ${si+1}/${L3.length}</b> <span style="font-size:13px;color:#6a5a8a">각 덩어리가 무슨 역할인지 골라요</span>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;font-size:19px;font-weight:800">${L.map((c,j)=>{const t=KGSN[c[1]];return j<k?`<span style="padding:5px 9px;border-radius:10px;background:${t[2]};color:${t[3]}">${esc(c[0])}<div style="font-size:11px">${t[0]}</div></span>`:j===k?`<span style="padding:5px 9px;border-radius:10px;background:#fff3c4;border:2px solid #f0a020">${esc(c[0])}<div style="font-size:11px">?</div></span>`:`<span style="padding:5px 9px;color:#aaa">${esc(c[0])}</span>`}).join(' / ')}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">${Object.keys(KGSN).map(r=>`<button class="btn ghost kgR" data-r="${r}" style="margin:0;padding:8px 4px"><b>${KGSN[r][0]}</b><div style="font-size:11.5px;color:#777">${KGSN[r][1]}</div></button>`).join('')}</div><div class="kgRm" style="margin-top:8px;font-weight:800"></div></div>`;
     try{W.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}
