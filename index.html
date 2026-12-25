@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.89</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.90</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.89"></script>
+<script src="data1.js?v11.12.90"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2970,12 +2970,30 @@ function mcgConcept(day,next){const u=mcgAll().find(x=>x.id===day.u);const m=stc
   const tab=u.tab?`<table style="border-collapse:collapse;width:100%;margin-top:10px;font-size:14.5px;text-align:center;background:#fff;border-radius:12px;overflow:hidden">${[['','~는','~의','~를','~의 것'],['나','I','my','me','mine'],['너','you','your','you','yours'],['그','he','his','him','his'],['그녀','she','her','her','hers'],['그것','it','its','it','-'],['우리','we','our','us','ours'],['그들','they','their','them','theirs']].map((r,i)=>`<tr>${r.map(c=>`<${i?'td':'th'} style="border:1px solid #e4ddd0;padding:5px;${i?'':'background:#efe8f8;color:#5b3c8c'}">${c}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</table>`:'';
   const PP=MCGP[u.id]||[];
   L.innerHTML=`${gpnTag(u.id,u.g||[])}${PP.length?`<div style="font-size:14px;color:#56658a;margin-top:6px">👀 두 그림에서 <b>다른 곳</b>을 찾아봐요 · 빨간 글자!</div><div id="mcgPQ"></div>`:''}<div id="mcgRest" ${PP.length?'hidden':''}><div style="margin:12px 0;padding:14px;border-radius:14px;background:#fff;border:2px solid #3d5a9e">${u.rule.map(l=>`<div style="font-size:16px;line-height:1.65;margin:4px 0">• ${l}</div>`).join('')}</div>${tab}<button class="btn" id="mcgN" style="width:100%;margin-top:14px">알겠어요 ▶</button></div>`;
-  try{gpFill()}catch(e){}try{mcgGcFill()}catch(e){}L.querySelector('#mcgN').onclick=()=>{m.remove();document.body.style.overflow='';next()};
+  try{gpFill()}catch(e){}try{mcgGcFill()}catch(e){}L.querySelector('#mcgN').onclick=async()=>{if(u.tab&&!mcgDrDone()){const ok=await mcgPrDrill(L,m);if(!ok)return}m.remove();document.body.style.overflow='';next()};
   /* 12/12 엄마: 그림을 안 보고 넘어가요 → 그림 한 쌍씩 · 3초 보고 · 그림 보고 고르기 (맞힐 때까지) */
   const R0=L.querySelector('#mcgRest');const CM=document.createElement('div');CM.id='mcgCm';R0.parentNode.insertBefore(CM,R0);const useC=typeof mgrComic==='function'&&(u.rule||[]).length;if(useC){R0.hidden=true}
   const comic=async()=>{if(!useC)return;let items=[];try{items=(day.ids||[]).map(id=>mcgQ(id)).filter(a=>a&&a[0]&&a[1]&&a[1].id===u.id&&a[0].s&&a[0].k!=='mc').map(([q,U])=>[q.ko||'',q.s,[],U.id])}catch(e){}
     await mgrComic(m,CM,[{id:u.id,t:u.t,x:u.rule,raw:1}],items,()=>!document.body.contains(L));CM.innerHTML='<div style="margin:10px 0;padding:10px;border-radius:12px;background:#eef8f0;font-weight:800;text-align:center">✅ 그림 규칙 다 봤어요</div>';const R=L.querySelector('#mcgRest');R.hidden=false;const rb=R.firstElementChild;if(rb&&!rb.id)rb.style.display='none';setTimeout(()=>{try{R.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},200)};
   if(PP.length)(async()=>{const Q=L.querySelector('#mcgPQ');for(const P of PP){if(!document.body.contains(L))return;await mcgPicCheck(Q,P,PP)}if(useC)return comic();const R=L.querySelector('#mcgRest');R.hidden=false;setTimeout(()=>{try{R.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},200)})();else if(useC)comic()}
+/* 12/25 엄마: 민채 대명사 2주째 → 표를 보기만 하지 말고 직접 채우기 (매일 사람 바꿔서 · 4칸 다 맞혀야) → 소리 내서 한 줄 읽기 (말해야 넘어가요) */
+const MCG_PR=[['나','I','my','me','mine','나는','나의','나를','나의 것'],['그녀','she','her','her','hers','그녀는','그녀의','그녀를','그녀의 것'],['우리','we','our','us','ours','우리는','우리의','우리를','우리의 것'],['그들','they','their','them','theirs','그들은','그들의','그들을','그들의 것'],['그','he','his','him','his','그는','그의','그를','그의 것'],['너','you','your','you','yours','너는','너의','너를','너의 것']];
+const mcgDrDone=()=>{try{return (mcgSt().dr||{}).d===today()}catch(e){return false}};
+function mcgPrDrill(L,m){return new Promise(res=>{const s=mcgSt();s.dr=s.dr||{n:0};const R=MCG_PR[s.dr.n%MCG_PR.length];const H=['~는','~의','~를','~의 것'];let k=0,miss=0;
+  const pool=[...new Set(MCG_PR.flatMap(r=>r.slice(1,5)))];const chips=[...new Set(R.slice(1,5).concat(pool.filter(w=>!R.slice(1,5).includes(w)).sort(()=>Math.random()-.5).slice(0,4)))].sort(()=>Math.random()-.5);
+  const draw=msg=>{L.innerHTML=`<div style="padding:10px 2px"><div style="font-size:13px;color:#56658a;font-weight:800">✍️ 표 직접 채우기 · 오늘은 <b style="font-size:16px;color:#3d5a9e">${R[0]}</b></div>
+    <table style="border-collapse:collapse;width:100%;margin-top:10px;text-align:center;background:#fff;border-radius:12px;overflow:hidden"><tr>${H.map(h=>`<th style="border:1px solid #e4ddd0;padding:6px;background:#efe8f8;color:#5b3c8c;font-size:14px">${h}</th>`).join('')}</tr>
+    <tr>${[1,2,3,4].map((c,i)=>`<td style="border:1px solid #e4ddd0;padding:10px 4px;font-size:19px;font-weight:800;${i===k?'background:#fff3c4;':''}">${i<k?`<span style="color:#2e7d4f">${R[c]}</span>`:i===k?'<span style="color:#c0602a">?</span>':'<span style="color:#ccc">__</span>'}</td>`).join('')}</tr>
+    <tr>${[5,6,7,8].map(c=>`<td style="border:1px solid #e4ddd0;padding:5px;font-size:13px;color:#66736d">${R[c]}</td>`).join('')}</tr></table>
+    ${k<4?`<div style="margin:12px 0 6px;font-size:16px;font-weight:800">👉 <b style="color:#3d5a9e">${R[k+5]}</b> 은/는 영어로?</div><div style="display:flex;flex-wrap:wrap;gap:8px">${chips.map(w=>`<button class="btn ghost mcgDc" data-w="${w}" style="margin:0;flex:1 0 28%;font-size:18px">${w}</button>`).join('')}</div>`:''}<div class="mcgDm" style="margin-top:10px">${msg||''}</div></div>`;try{m.scrollTop=0;L.scrollIntoView({block:'start'})}catch(e){}
+    L.querySelectorAll('.mcgDc').forEach(b=>b.onclick=()=>{if(b.dataset.w===R[k+1]){k++;if(k<4)return draw('<div style="color:#2e7d4f;font-weight:800">⭕ 맞아요!</div>');return sayStep()}miss++;try{alog('✏️ 문법 (대명사 표)',R[k+5]+' = ?',b.dataset.w,R[k+1],false)}catch(e){}draw(`<div style="color:#c0392b;font-weight:800">❌ 다시! <b>${R[k+5]}</b> → ${H[k]} 자리예요</div>`)})};
+  const sayStep=async()=>{const line=R.slice(1,5).join(' – ');draw(`<div style="padding:10px;border-radius:12px;background:#eef8f0;text-align:center"><div style="font-size:15px;font-weight:800">✅ 다 채웠어요! 이제 소리 내서 읽어요</div><div style="font-family:Georgia,serif;font-size:22px;font-weight:800;margin-top:6px">${line}</div><div class="mcgDs" style="font-size:14px;color:#3f5e9c;margin-top:6px">🎤 말해야 넘어가요</div></div>`);
+    const S=L.querySelector('.mcgDs');for(let t=0;document.body.contains(m);t++){let a=null;try{a=await stcHear(9000,'en-US')}catch(e){a=null}if(!document.body.contains(m))return res(false);
+      if(a===null){S.innerHTML='';await new Promise(r=>{const b=document.createElement('button');b.className='btn green';b.style.cssText='width:100%;margin-top:6px';b.textContent='소리 내서 읽었어요 ▶';b.onclick=r;S.appendChild(b)});break}
+      if(a.length&&rdHit(line.replace(/–/g,' '),a,t>=3?0.35:0.5))break;S.innerHTML=`🙂 다시 또박또박 읽어요${a[0]?` <span style="color:#888">(들린 말: ${esc(String(a[0]).slice(0,40))})</span>`:''}`;try{say1(R.slice(1,5).join(', '))}catch(e){}}
+    s.dr={n:s.dr.n+1,d:today()};save();try{alog('✏️ 문법 (대명사 표)',R[0]+' 표 채우기',miss?`${miss}번 틀림`:'한 번에',R.slice(1,5).join(' '),!miss)}catch(e){}
+    L.querySelector('.mcgDs').innerHTML='<b style="color:#2e7d4f">👍 잘 읽었어요! 문제 풀러 가요</b>';setTimeout(()=>res(true),1000)};
+  const say1=t=>{try{say(t,'en-US')}catch(e){}};draw()})}
 const MCGA={1:['I','my'],3:['me','mine'],5:['This is','These are'],7:['That is','Those are'],9:['It is','It is'],11:['She is','They are'],13:['He is',"He isn't"],15:['You are','Are you?'],17:['I am','I was'],19:['He was','They were'],21:['I play','He plays'],23:["I don't","She doesn't"],25:['play','played'],27:["didn't",'Did ~?'],29:['read','am reading'],31:['is running','are running']};
 function mcgPicCheck(host,P,PP){return new Promise(done=>{const A=MCGA[P[0]];const K=String(P[4]||'').split('↔').map(x=>x.trim());
   const w=document.createElement('div');w.innerHTML=mcgPairH(P,1);host.appendChild(w);try{mcgGcFill()}catch(e){}setTimeout(()=>{try{w.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},150);
