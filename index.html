@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.115</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.117</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.115"></script>
+<script src="data1.js?v11.12.117"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2912,7 +2912,7 @@ function wkOn(b){try{if(!b||!AMK[b.name])return false;const t=today(),w=new Date
 function amMoneyOk(b){if(!amOn(b))return true;return !!(b.amt&&b.amt.d===today()&&b.amt.t<=amCut())}
 
 /* 12/10 엄마: 평일 돈 — 오전 9시 전 ✅: 다 끝 3,000 / 1개 빠짐 2,000 / 2개 이상 1,500 · 오전 늦음: 다 끝 2,000 / 1~2개 빠짐 1,000 / 3개 이상 0 */
-function amAdd(d,k,title,amt){const p=piggy();if(p.log.some(x=>x.d===d&&x.k===k))return false;try{if(typeof MB0!=='undefined'&&d>=MB0&&MB_K.includes(k))amt=Math.max(0,Math.min(amt,MB_CAP-mbMon(d.slice(0,7))))}catch(e){}p.sum+=amt;p.log.push({d,title,ch:0,note:'',k,amt});if(p.log.length>400)p.log=p.log.slice(-400);save();try{if(typeof MB_F!=='undefined'&&MB_F.includes(k))mbCheck(d)}catch(e){}return true}
+function amAdd(d,k,title,amt){const p=piggy();if(p.log.some(x=>x.d===d&&x.k===k))return false;try{if(typeof MB0!=='undefined'&&d>=MB0&&MB_K.includes(k))amt=Math.max(0,Math.min(amt,MB_CAP-mbMon(mbK(d))))}catch(e){}p.sum+=amt;p.log.push({d,title,ch:0,note:'',k,amt});if(p.log.length>400)p.log=p.log.slice(-400);save();try{if(typeof MB_F!=='undefined'&&MB_F.includes(k))mbCheck(d)}catch(e){}return true}
 function amSettle(b){try{const M=b.amMiss;if(!M||M.d>=today()||M.st)return;const p=piggy(),has=k=>p.log.some(x=>x.d===M.d&&x.k===k);
   if(has('am')&&!has('pm')){if(M.n<=1)amAdd(M.d,'pmx','🌙 1개만 빼고 다 함 +500',500)}else if(M.n>=1&&!has('am')&&!has('day2')&&!has('wk3')&&!has('day')&&M.n<=2)amAdd(M.d,'day1',M.wk?'✅ 1~2개 빼고 다 함 (주말)':'✅ 1~2개 빼고 다 함 (오전 늦음)',1000);M.st=1;save()}catch(e){}}
 function amPay(b,allDone){try{if(window.__dOff||!isKidN())return;amFix1210(b);amSettle(b);const t=today(),p=piggy(),has=k=>p.log.some(x=>x.d===t&&x.k===k);const amOK=!!(b.amt&&b.amt.d===t&&b.amt.t<=amCut());
@@ -6719,21 +6719,21 @@ function pigToday(){const b=LB(),t=today(),dw=new Date().getDay(),wk=dw===0||dw=
 function pigBal(){const p=piggy();return p.sum-p.out}
 /* 12/29 엄마: 🐷 공부 돈(다 보임) · 💰 용돈(가림) 나누기 — 공부 돈은 2027-01-01부터 0원 시작 · 한 달 최대 12만 원 · 5회마다 보너스 · 지금까지 모인 돈은 전부 용돈 */
 const MB0='2026-12-29' /* 12/29 엄마: 오늘부터 바로 */,MB_K=['am','pm','pmx','day','day1','day2','wk3','hd','hd2','mb'],MB_F=['pm','day2','wk3','hd','hd2','day'],MB_CAP=120000,MB_B={5:5000,10:5000,15:10000,20:10000,25:15000};
-const mbIs=x=>x&&x.d>=MB0&&MB_K.includes(x.k);
+const mbK=d=>d<'2027-01-01'?'2027-01':String(d).slice(0,7); /* 12/29 엄마: 12/29~31은 1월 횟수에 이어서 */const mbIs=x=>x&&x.d>=MB0&&MB_K.includes(x.k);
 function stBal(){try{return piggy().log.filter(mbIs).reduce((a,x)=>a+(x.amt||0),0)}catch(e){return 0}}
 function ydBal(){return pigBal()-stBal()}
 function stSum(a,b){try{return piggy().log.filter(x=>mbIs(x)&&x.d>=a&&x.d<=b).reduce((s,x)=>s+(x.amt||0),0)}catch(e){return 0}}
-function mbMon(m){try{return piggy().log.filter(x=>mbIs(x)&&x.d.slice(0,7)===m).reduce((a,x)=>a+(x.amt||0),0)}catch(e){return 0}}
-function mbCnt(m){try{return new Set(piggy().log.filter(x=>x.d>=MB0&&x.d.slice(0,7)===m&&MB_F.includes(x.k)).map(x=>x.d)).size}catch(e){return 0}}
+function mbMon(m){try{return piggy().log.filter(x=>mbIs(x)&&mbK(x.d)===m).reduce((a,x)=>a+(x.amt||0),0)}catch(e){return 0}}
+function mbCnt(m){try{return new Set(piggy().log.filter(x=>x.d>=MB0&&mbK(x.d)===m&&MB_F.includes(x.k)).map(x=>x.d)).size}catch(e){return 0}}
 function mbNext(n){const k=Object.keys(MB_B).map(Number).find(v=>v>n);return k?{k,a:MB_B[k],left:k-n}:null}
 /* 12/29 엄마: ⏰ 오늘 안 하면 사라지는 돈 · 이번 달 놓친 돈 (하루 최대 3,000원 · 쉬는 날 빼요) */
 const MB_DAY=3000;function mbDay(d){try{return piggy().log.filter(x=>mbIs(x)&&x.k!=='mb'&&x.d===d).reduce((a,x)=>a+(x.amt||0),0)}catch(e){return 0}}
-function mbMiss(){const t=today();if(t<MB0)return null;const off=d=>{try{return typeof isOff==='function'&&isOff(d)}catch(e){return false}};let m=0;let d=t.slice(0,8)+'01';if(d<MB0)d=MB0;while(d<t){if(!off(d))m+=Math.max(0,MB_DAY-mbDay(d));d=addDays(d,1)}return {today:off(t)?0:Math.max(0,MB_DAY-mbDay(t)),month:m}}
+function mbMiss(){const t=today();if(t<MB0)return null;const off=d=>{try{return typeof isOff==='function'&&isOff(d)}catch(e){return false}};let m=0;let d=t.slice(0,8)+'01';if(d<MB0||mbK(t)==='2027-01')d=MB0;while(d<t){if(!off(d))m+=Math.max(0,MB_DAY-mbDay(d));d=addDays(d,1)}return {today:off(t)?0:Math.max(0,MB_DAY-mbDay(t)),month:m}}
 function mbMissLine(){const x=mbMiss();if(!x)return '';return `<div style="margin-top:3px;color:#c0392b;font-weight:700">${x.today?`⏰ 오늘 안 하면 ${x.today.toLocaleString()}원이 사라져요`:'✅ 오늘 공부 돈 다 받았어요'} · 이번 달 놓친 돈 ${x.month.toLocaleString()}원</div>`}
-function mbList(){const M={};try{piggy().log.filter(mbIs).forEach(x=>{const m=x.d.slice(0,7);M[m]=(M[m]||0)+(x.amt||0)})}catch(e){}return Object.keys(M).sort().map(m=>[m,M[m]])}
-function mbCheck(d){try{if(d<MB0)return;const m=d.slice(0,7),n=mbCnt(m),p=piggy();for(const k of Object.keys(MB_B).map(Number)){if(n>=k&&!p.log.some(x=>x.k==='mb'&&x.n===k&&x.d.slice(0,7)===m)){const a=Math.max(0,Math.min(MB_B[k],MB_CAP-mbMon(m)));p.sum+=a;p.log.push({d,title:`🎁 이번 달 ${k}회 보너스`,ch:0,note:'',k:'mb',n:k,amt:a});save();setTimeout(()=>{try{toast(`🎁 이번 달 ${k}회 성공! 보너스 +${a.toLocaleString()}원`)}catch(e){}},1200)}}}catch(e){}}
+function mbList(){const M={};try{piggy().log.filter(mbIs).forEach(x=>{const m=mbK(x.d);M[m]=(M[m]||0)+(x.amt||0)})}catch(e){}return Object.keys(M).sort().map(m=>[m,M[m]])}
+function mbCheck(d){try{if(d<MB0)return;const m=mbK(d),n=mbCnt(m),p=piggy();for(const k of Object.keys(MB_B).map(Number)){if(n>=k&&!p.log.some(x=>x.k==='mb'&&x.n===k&&mbK(x.d)===m)){const a=Math.max(0,Math.min(MB_B[k],MB_CAP-mbMon(m)));p.sum+=a;p.log.push({d,title:`🎁 이번 달 ${k}회 보너스`,ch:0,note:'',k:'mb',n:k,amt:a});save();setTimeout(()=>{try{toast(`🎁 이번 달 ${k}회 성공! 보너스 +${a.toLocaleString()}원`)}catch(e){}},1200)}}}catch(e){}}
 const ydH=(v,big)=>`<span style="white-space:nowrap">💰 용돈 <b class="pigSv" data-v="${v}" style="letter-spacing:1px">●●●●●원</b> <button type="button" class="pigSb" style="margin:0 0 0 2px;padding:${big?'5px 12px':'2px 9px'};border-radius:999px;border:1.5px solid #d9b25a;background:#fff;color:#8a5a00;font-weight:800;font-size:${big?'14px':'12.5px'};cursor:pointer">보기</button></span>`;
-function mbLine(){const t=today(),m=t.slice(0,7);if(t<MB0)return '🎁 1월 1일부터 공부 돈을 새로 모아요 · 5회마다 보너스';const n=mbCnt(m),x=mbNext(n);return `이번 달 <b>${n}회</b> 다 끝${x?` · ${x.left}번 더 하면 <b>+${x.a.toLocaleString()}원</b> 🎁`:' · 보너스 다 받았어요 🎉'}`}
+function mbLine(){const t=today(),m=mbK(t);if(t<MB0)return '🎁 1월 1일부터 공부 돈을 새로 모아요 · 5회마다 보너스';const n=mbCnt(m),x=mbNext(n);return `이번 달 <b>${n}회</b> 다 끝${x?` · ${x.left}번 더 하면 <b>+${x.a.toLocaleString()}원</b> 🎁`:' · 보너스 다 받았어요 🎉'}`}
 /* 12/23 엄마: 아이 화면은 만 원 단위를 🔒 세이프박스로 숨기고, 아이가 [보기]를 누르면 5초 동안 보여요 (돈 기록은 그대로) */
 const pigKid=()=>{try{return isKidN()}catch(e){return false}};const pigLo=v=>v>=0?v%10000:v;const pigSf=v=>v>=0?v-v%10000:0;
 const pigSfH=(v,big)=>`<span class="pigSf" style="white-space:nowrap">🔒 세이프박스 <b class="pigSv" data-v="${v}" style="letter-spacing:1px">●●●●●원</b> <button type="button" class="pigSb" style="margin:0 0 0 2px;padding:${big?'5px 12px':'2px 9px'};border-radius:999px;border:1.5px solid #d9b25a;background:#fff;color:#8a5a00;font-weight:800;font-size:${big?'14px':'12.5px'};cursor:pointer">보기</button></span>`;
