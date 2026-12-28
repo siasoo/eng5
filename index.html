@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.109</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.110</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.109"></script>
+<script src="data1.js?v11.12.110"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2868,7 +2868,7 @@ function kidMerge(box){if(!isKidN()){if(LB().name==='나')try{kmMomBox(box)}catc
       items.push({g:1,k:id,el:row,d});continue}if(id==='stcCard'&&d){el.style.display='none';continue}const row=kmRow(el,id,d);el.style.display='none';xn++;if(d)xd++;items.push({g:1,k:id,el:row,d})}
   const RK={fxCard:-1,stcCard:0,pvCard:1,mcgCard:1.5,dl:2,gw:3,gj:4,wd:5,tbr:6,mje:6,rd:6,eng:7,lsCard:8,mgCard:9,rtCard:10};items.forEach((x,i)=>x.o=i);
   items.sort((a,b)=>a.g-b.g||(a.g===1?((RK[a.k]??11)-(RK[b.k]??11)||a.o-b.o):a.o-b.o));
-  /* 12/29 엄마: 민지·민채 모두 중요한 과목부터 (틀린 곳 다시 공부는 맨 위 그대로) */try{const IMP=LB().name==='민지'?{fxCard:-1,stcCard:0,mgCard:1,pvCard:2,rtCard:3,dk:4,sc:5,lsCard:6,mje:7,kh:8}:LB().name==='민채'?{fxCard:-1,stcCard:0,pvCard:1,kr:2,mcgCard:3,gw:4,gj:4,tbr:4.5,rd:4.5,kh:5,lsCard:6}:null;if(IMP)items.sort((a,b)=>(IMP[a.k]??9)-(IMP[b.k]??9)||a.o-b.o)}catch(e){}
+  /* 12/29 엄마: 민지·민채 모두 중요한 과목부터 (틀린 곳 다시 공부는 맨 위 그대로) */try{const IMP=LB().name==='민지'?{fxCard:-1,stcCard:0,mgCard:1,pvCard:2,rtCard:3,dk:4,sc:5,lsCard:6,mje:7,kh:8}:LB().name==='민채'?{fxCard:-1,stcCard:0,pvCard:1,kr:2,mcgCard:3,gw:4,gj:4,tbr:4.5,rd:4.5,kh:5,sc:5,so:5,lsCard:6}:null;if(IMP)items.sort((a,b)=>(IMP[a.k]??9)-(IMP[b.k]??9)||a.o-b.o)}catch(e){}
   /* 12/10 엄마: 🌅 오전 미션 = 9시 전에 아무 과정 3개 이상 (민지는 📐 문법 문제 꼭 · 입영작은 오후) — 평일·학기 중만 */
   const AMO=amOn(LB())&&!((typeof hardOn==='function')&&hardOn(LB()));const amBox=null,pmBox=null,amLock=false;
   if(AMO){const b0=LB(),t=today(),now=new Date().toTimeString().slice(0,5);b0.amd=b0.amd&&b0.amd.d===t?b0.amd:{d:t,k:{}};
