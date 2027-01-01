@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.124</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.125</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.124"></script>
+<script src="data1.js?v11.12.125"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2917,7 +2917,7 @@ function amMoneyOk(b){if(!amOn(b))return true;return !!(b.amt&&b.amt.d===today()
 function amAdd(d,k,title,amt){const p=piggy();if(p.log.some(x=>x.d===d&&x.k===k))return false;try{if(typeof MB0!=='undefined'&&d>=MB0&&MB_K.includes(k))amt=Math.max(0,Math.min(amt,MB_CAP-mbMon(mbK(d))))}catch(e){}p.sum+=amt;p.log.push({d,title,ch:0,note:'',k,amt});if(p.log.length>400)p.log=p.log.slice(-400);save();try{if(typeof MB_F!=='undefined'&&MB_F.includes(k))mbCheck(d)}catch(e){}return true}
 function amSettle(b){try{const M=b.amMiss;if(!M||M.d>=today()||M.st)return;const p=piggy(),has=k=>p.log.some(x=>x.d===M.d&&x.k===k);
   if(has('am')&&!has('pm')){if(M.n<=1)amAdd(M.d,'pmx','🌙 1개만 빼고 다 함 +500',500)}else if(M.n>=1&&!has('am')&&!has('day2')&&!has('wk3')&&!has('day')&&M.n<=2)amAdd(M.d,'day1',M.wk?'✅ 1~2개 빼고 다 함 (주말)':'✅ 1~2개 빼고 다 함 (오전 늦음)',1000);M.st=1;save()}catch(e){}}
-function amPay(b,allDone){try{if(window.__dOff||!isKidN())return;amFix1210(b);amSettle(b);const t=today(),p=piggy(),has=k=>p.log.some(x=>x.d===t&&x.k===k);const amOK=!!(b.amt&&b.amt.d===t&&b.amt.t<=amCut());
+function amPay(b,allDone){try{if(window.__dOff||!isKidN())return;amFix1210(b);amSettle(b);const t=today(),p=piggy(),has=k=>p.log.some(x=>x.d===t&&x.k===k);if(allDone&&OV5[t]&&OV1[t]&&OV1[t][b.name])setTimeout(()=>{try{const g=OV5[t]-mbDay(t);if(g>0&&!has('hd2')&&amAdd(t,'hd2','✈️ 여행 날 3개 다 끝 (오늘 '+OV5[t].toLocaleString()+'원)',g)){toast('✈️ 오늘 3개 다 끝! 🐷 오늘 '+OV5[t].toLocaleString()+'원');try{renderKidToday()}catch(e){}}}catch(e){}},80); /* 1/1 엄마: 오늘 3개 완료 5천원 */const amOK=!!(b.amt&&b.amt.d===t&&b.amt.t<=amCut());
   if(wkOn(b)){if(allDone&&!has('wk3')&&!has('day2')){const hm=new Date().toTimeString().slice(0,5);if(hm<'12:00'){if(amAdd(t,'wk3','☀️ 주말 12시 전에 다 끝',3000))toast('☀️ 12시 전에 다 끝! 🐷 +3,000원')}else if(amAdd(t,'day2','✅ 주말 공부 다 끝',2000))toast('✅ 오늘 공부 다 끝! 🐷 +2,000원')}return}
   if(amOK&&!has('am')&&amAdd(t,'am',`${amIc()} ${amH()} 전에 3개 끝`,1500))toast(`${amIc()} ${amH()} 전 3개 성공! 🐷 +1,500원`);
   if(allDone){const dl=amDl(),hm=new Date().toTimeString().slice(0,5),inT=!dl||hm<=dl,lab=dl==='18:00'?'6시':'8시 30분';if(amOK){if(!has('pm')){const a=inT?1500:500;if(amAdd(t,'pm',inT?'🌙 '+lab+' 전에 다 끝':'🌙 다 끝 ('+lab+' 지나서)',a))toast(inT?'🌙 '+lab+' 전에 다 끝! 🐷 +1,500원 (오늘 3,000원)':'🌙 다 끝! 🐷 +500원 ('+lab+' 지나서 1,000원 덜)')}}else if(!has('day2')){const a=inT?2000:1000;if(amAdd(t,'day2',inT?'✅ '+lab+' 전에 다 끝 (오전 늦음)':'✅ 다 끝 (오전 늦음 · '+lab+' 지나서)',a))toast('✅ 오늘 공부 다 끝! 🐷 +'+a.toLocaleString()+'원')}}}catch(e){}}
@@ -5702,7 +5702,7 @@ const lsJ=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')||{}}catch(e){
 const curList0=b=>b&&b.dayList&&b.dayList.d===today()&&Array.isArray(b.dayList.l)?b.dayList.l:(b&&b.todayList)||[]; // 오늘만 바꾼 목록이 있으면 그것
 /* 11/10 엄마: 한국사 ↔ 과학 번갈아 — 민지: 중1 과학 끝날 때까지 한국사는 하루 건너 · 민채: 과학 시작(1월)부터 한국사 끝날 때까지 하루씩 번갈아 */
 /* 1/1 엄마: ✈️ 여행 가는 날 — 엄마가 오늘 할 것만 고르기 (그것만 다 하면 '다 끝') */
-const OV1={'2027-01-01':{'민지':['mgCard','pvCard','rtCard'],'민채':['kr','pvCard','mcgCard']}};
+const OV5={'2027-01-01':5000};const OV1={'2027-01-01':{'민지':['mgCard','pvCard','rtCard'],'민채':['kr','pvCard','mcgCard']}};
 function ovFor(b){try{if(window.__ovOff||!b)return null;const t=today();if(b.ov&&b.ov.d===t)return b.ov.k;const o=OV1[t];return o&&o[b.name]||null}catch(e){return null}}
 const ovOK=k=>{try{const L=ovFor(LB());return !L||L.includes(k)}catch(e){return true}};
 function ovF(b,L){const o=ovFor(b);return o?L.filter(c=>o.includes(c)||(typeof CHK!=='undefined'&&CHK.includes(c))):L}
