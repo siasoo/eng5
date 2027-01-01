@@ -241,7 +241,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.121</span></div>
+    <div class="brand"><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="logoG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f08a4b"/><stop offset="1" stop-color="#d9572b"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logoG)"/><path d="M14 13h20a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5h-9l-6.5 5.2a.8.8 0 0 1-1.3-.6V33H14a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5z" fill="#fff"/><g stroke="#2f7d6d" stroke-width="2.6" stroke-linecap="round"><path d="M17 21v4"/><path d="M21.5 18.5v9"/><path d="M26 20v6"/><path d="M30.5 21.5v3"/></g></svg><i class="ttl">말하는 <b>영어방</b></i></h1><span>소리 내서 말해야 넘어가요 · v11.12.122</span></div>
     <div class="learners" id="learners"></div>
   </header>
   <div id="kidToday"></div>
@@ -565,7 +565,7 @@ textarea{width:100%;min-height:80px;margin-top:6px;padding:10px;border:1px solid
 <div class="modal hide" id="modal"><div class="box"><button class="x" id="modalX">✕</button><div id="modalBody"></div></div></div>
 <audio id="audio" preload="auto"></audio>
 
-<script src="data1.js?v11.12.121"></script>
+<script src="data1.js?v11.12.122"></script>
 <script>/* 12/5 엄마: 민지가 독해를 끝내면 민채 독해도 끝난 걸로 보여서 민채 독해가 건너뛰어졌어요 → '오늘 다 했어요' 기록을 아이마다 따로 */
 (function(){try{const P=Storage.prototype,gi=P.getItem,si=P.setItem,K='eng5_bridge',K2='eng5_bridge2';
 const me=()=>{try{return (typeof LB==='function'&&LB()&&LB().name)||''}catch(e){return ''}};
@@ -2981,7 +2981,7 @@ function mcgCard(box){if(!mcgOn()||!box)return;const day=mcgToday();if(!day)retu
   if(day.done&&today()>='2027-01-01'&&!day.wp&&!ovFor(LB())){el.insertAdjacentHTML('beforeend',`<div style="margin-top:8px;padding:8px;border-radius:10px;background:#fff;text-align:left;font-size:14px">${day.pp?'✅ 🖨 인쇄했어요 → ✏️ 손으로 쓰고 📷 사진 보내기':'▶ 🖨 손영작 프린트 (오늘 문장 '+day.ids.length+'개)'}</div><button class="btn" id="mcgPr" style="width:100%;margin-top:6px">${day.pp?'✅ 다 쓰고 사진 보냈어요':'🖨 손영작 프린트'}</button>${day.pp?'<button class="btn ghost" id="mcgPr2" style="width:100%;margin-top:6px">🖨 다시 인쇄</button>':''}`);
     const pr=el.querySelector('#mcgPr');pr.onclick=()=>{if(!day.pp)return mcgPrint(day);if(!confirm('손영작 프린트를 손으로 다 쓰고 사진도 보냈어요?'))return;day.wp=1;save();renderAll()};const p2=el.querySelector('#mcgPr2');if(p2)p2.onclick=()=>mcgPrint(day)}
   else if(day.wp)el.insertAdjacentHTML('beforeend','<div style="font-size:14px;margin-top:4px">✅ 손영작 프린트도 끝!</div>')}
-const mcgDn=()=>{const d=mcgToday();return !!(d&&d.done&&(today()<'2027-01-01'||d.wp))}; /* 12/22 엄마: 방학부터는 손영작 프린트까지 해야 끝 */
+const mcgDn=()=>{const d=mcgToday();return !!(d&&d.done&&(today()<'2027-01-01'||d.wp||ovFor(LB())))}; /* 1/1 엄마: ✈️ 여행 가는 날은 프린트 없이 끝 */ /* 12/22 엄마: 방학부터는 손영작 프린트까지 해야 끝 */
 function mcgPrint(day){let st=document.getElementById('mgCss');if(!st){st=document.createElement('style');st.id='mgCss';st.textContent=MG_CSS;document.head.appendChild(st)}
   const u=mcgAll().find(x=>x.id===day.u)||{};const all=[];mcgAll().forEach(v=>(v.q||[]).forEach(q=>all.push(q)));const I=day.ids.map(i=>all.find(q=>q.id===i)).filter(q=>q&&q.s&&q.ko);
   const m=document.createElement('div');m.id='mgPrintWrap';m.style.cssText='position:fixed;inset:0;z-index:9999;background:#e9edf5;overflow:auto;padding:10px';document.body.appendChild(m);document.body.style.overflow='hidden';
